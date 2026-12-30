@@ -140,7 +140,7 @@ export const flightScenes: FlightScene[] = [
 ]
 
 /** Cumulative weight boundaries, used to map --flight onto a scene index. */
-export const TOTAL_WEIGHT = flightScenes.reduce((sum, s) => sum + s.weight, 0)
+const TOTAL_WEIGHT = flightScenes.reduce((sum, s) => sum + s.weight, 0)
 
 export const SCENE_BOUNDS = flightScenes.reduce<number[]>((acc, s) => {
   acc.push((acc.length ? acc[acc.length - 1] : 0) + s.weight / TOTAL_WEIGHT)

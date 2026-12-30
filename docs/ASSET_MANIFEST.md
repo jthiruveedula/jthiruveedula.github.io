@@ -30,7 +30,7 @@ mounted, so a visitor only ever downloads the stations they actually fly through
 station 1 (214K) is on the critical path; the rest stream in as the flight approaches
 them.
 
-Station IDs map to copy and accent colour in [`src/data/scenes.ts`](./src/data/scenes.ts).
+Station IDs map to copy in [`src/data/scenes.ts`](./src/data/scenes.ts).
 
 ## Re-rolls
 

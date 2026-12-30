@@ -4,22 +4,15 @@ node_modules/
 .pnp.js
 
 # Build output
-.next/
 out/
 dist/
 build/
 
 # Cache
 .cache/
-.parcel-cache/
-.turbo/
-.astro/
-.vercel/
-.netlify/
 
 # TypeScript
 *.tsbuildinfo
-next-env.d.ts
 
 # Logs
 logs/
@@ -43,7 +36,6 @@ Desktop.ini
 *.swp
 *.swo
 *~
-.DS_Store
 
 # Env files
 .env

@@ -40,7 +40,7 @@ const categoryCounts: Record<Filter, number> = CATEGORIES.reduce(
 /** Splits a metric's display value into prefix / number / suffix, and derives
  *  the count-up's decimal precision from the number string itself (so "99.9%"
  *  animates with 1 decimal and everything else with 0) — reading it straight
- *  from `value` keeps this in sync even if numeric/prefix/suffix drift. */
+ *  from `value` means there is no second copy of the number to keep in sync. */
 function parseValue(value: string): { prefix: string; number: string; suffix: string; decimals: number } {
   const match = /^([^0-9]*)([0-9.]+)(.*)$/.exec(value)
   if (!match) return { prefix: '', number: value, suffix: '', decimals: 0 }

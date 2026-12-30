@@ -11,14 +11,11 @@ export interface PointerState {
   /** Normalized viewport position, -1..1 (0 = centre). */
   x: number
   y: number
-  /** Normalized units moved since the previous event (not time-scaled). */
-  vx: number
-  vy: number
   /** True once a fine pointer has moved and TRACK is allowed. */
   active: boolean
 }
 
-const state: PointerState = { x: 0, y: 0, vx: 0, vy: 0, active: false }
+const state: PointerState = { x: 0, y: 0, active: false }
 const subs = new Set<(s: PointerState) => void>()
 let attached = false
 let mqCoarse: MediaQueryList | null = null
@@ -27,7 +24,7 @@ let mqReduced: MediaQueryList | null = null
 const allowed = () => !COMPACT && !!mqCoarse && !!mqReduced && !mqCoarse.matches && !mqReduced.matches
 
 function reset() {
-  state.x = state.y = state.vx = state.vy = 0
+  state.x = state.y = 0
   state.active = false
 }
 
@@ -35,8 +32,6 @@ function onMove(e: PointerEvent) {
   if (!allowed() || e.pointerType === 'touch') return
   const x = (e.clientX / window.innerWidth) * 2 - 1
   const y = (e.clientY / window.innerHeight) * 2 - 1
-  state.vx = x - state.x
-  state.vy = y - state.y
   state.x = x
   state.y = y
   state.active = true

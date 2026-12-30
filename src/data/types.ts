@@ -3,10 +3,6 @@ export type Era = 'legacy' | 'cloud' | 'ai'
 export interface Metric {
   label: string
   value: string
-  /** Numeric part for count-up animations; omit when not animatable. */
-  numeric?: number
-  prefix?: string
-  suffix?: string
   /** Where the number came from — shown under the label in the Index grid. */
   source?: string
   /** Filter categories this metric belongs to; groups[0] is the "primary" one used
@@ -94,7 +90,7 @@ export interface FeaturedProject {
   stages: ProjectStage[]
 }
 
-export interface Chapter {
+interface Chapter {
   id: Era
   title: string
   /** The era's thesis — what the problem was and what capability it built. Metrics
@@ -108,7 +104,7 @@ export interface Chapter {
   carry?: string
 }
 
-export interface Profile {
+interface Profile {
   name: string
   title: string
   summary: string
@@ -125,13 +121,13 @@ export interface Profile {
 
 /** One of the three shapes a client engagement can take — rendered in Contact's
  *  "How I work" block. Exactly 3 entries: Assessment, Build, Embedded. */
-export interface EngagementShape {
+interface EngagementShape {
   name: string
   description: string
   duration: string
 }
 
-export interface Testimonial {
+interface Testimonial {
   quote: string
   attribution: string
 }

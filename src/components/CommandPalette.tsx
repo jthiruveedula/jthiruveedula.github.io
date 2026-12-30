@@ -24,9 +24,9 @@ const CommandPaletteBody = lazy(() => import('@/components/CommandPaletteBody'))
  * dialog paints, not a lost keystroke; every open after that is instant.
  *
  * No new motion verb: the dialog is a plain fade + scale on the toggle clock,
- * the same tokens (`DUR`/`EASE`) every other piece of chrome on the page
- * already uses — see the .cmdk rules in globals.css — collapsed to 0.01ms
- * under reduced motion like everything else here.
+ * the same CSS motion tokens as the rest of the page chrome — see the .cmdk
+ * rules in globals.css — collapsed to 0.01ms under reduced motion like
+ * everything else here.
  */
 export default function CommandPalette() {
   const [open, setOpen] = useState(false)
