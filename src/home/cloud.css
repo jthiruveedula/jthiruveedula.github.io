@@ -1,0 +1,89 @@
+/* Scenes 4 and 5: the move to the cloud, then the meaning test */
+#cloud .slate__title { max-width:none; }
+.cl-stops { display:grid; grid-template-columns:minmax(0,1fr); gap:var(--s7); }
+.cl-stop { position:relative; min-width:0; display:grid; grid-template-columns:minmax(0,1fr); gap:var(--s3); align-content:start; }
+.cl-stop::before { content:""; position:absolute; top:.8em; left:calc(var(--spine-x) - var(--lane-start)); width:calc(var(--lane-start) - var(--spine-x) - 8px); height:var(--w-line); background:var(--c); }
+.cl-text h3, .cl-def h3 { font-size:var(--fs-h3); line-height:var(--lh-snug); }
+.cl-role { font:var(--fs-small)/var(--lh-snug) var(--font-mono); color:var(--c); margin:var(--s1) 0 var(--s2); }
+.cl-text h4 { font-size:var(--fs-body); margin-bottom:var(--s1); }
+.cl-text p:last-child { color:var(--ink-2); max-width:42ch; line-height:var(--lh-snug); }
+.cl-fig { width:100%; max-width:460px; align-self:end; }
+.cl-fig svg, .cl-fork { display:block; width:100%; height:auto; overflow:visible; }
+@media (min-width:700px) and (max-width:1099.98px) {
+  .cl-stop { grid-template-columns:minmax(0,1fr) minmax(0,1.25fr); gap:var(--s5); align-items:center; }
+  .cl-fig { align-self:center; }
+}
+@media (min-width:1100px) {
+  .cl-stops { grid-template-columns:repeat(3,minmax(0,1fr)); grid-template-rows:auto auto; gap:var(--s3) 28px; }
+  .cl-stop { grid-row:span 2; grid-template-rows:subgrid; }
+  .cl-stop::before { content:none; }
+}
+#cloud svg text { font-family:var(--font-sans); font-size:15px; font-weight:var(--fw-label); fill:var(--ink); text-anchor:middle; }
+#cloud svg .cl-big { font-size:60px; font-weight:var(--fw-display); letter-spacing:var(--tr-display); fill:var(--c); }
+#cloud .cl-hca svg .cl-big { font-size:50px; }
+#cloud svg .cl-sub { fill:var(--ink-2); }
+.cl-box { fill:var(--surface); stroke:var(--c); stroke-width:2; }
+.cl-target { fill:var(--c-tint); }
+.cl-thin { fill:none; stroke:var(--c); stroke-width:1.5; stroke-linecap:round; }
+.cl-pipe { fill:none; stroke:var(--c); stroke-width:6; stroke-linejoin:round; }
+.cl-lock rect, .cl-lock path { fill:var(--surface); stroke:var(--c); stroke-width:3; stroke-linecap:round; }
+.cl-lock path:first-child { fill:none; }
+.cl-isle { fill:var(--c-tint); stroke:var(--c); stroke-width:2; }
+.cl-stack path { fill:none; stroke:var(--c); stroke-width:3; stroke-linejoin:round; }
+.cl-stack path:first-child { fill:var(--surface); }
+.cl-back { fill:none; stroke:var(--ink-2); stroke-width:3; stroke-linecap:round; stroke-linejoin:round; }
+.cl-tick circle { fill:var(--surface); stroke:var(--pass); stroke-width:2; }
+.cl-tick path { fill:none; stroke:var(--pass); stroke-width:2.5; }
+/* GRADE: the old island is grey once every phase is ticked */
+.cl-aws { --c:var(--rule); --c-tint:var(--surface-2); }
+.cl-aws.is-live { --c:var(--cloud); --c-tint:var(--cloud-tint); }
+.cl-aws * { transition:fill var(--t-slow), stroke var(--t-slow); }
+
+/* the record rides the pipe and stops at the diamond */
+.cl-track { margin-top:var(--s5); }
+.cl-rail { position:relative; display:flex; align-items:center; justify-content:flex-end; height:44px; }
+.cl-rail::before { content:""; position:absolute; left:calc(var(--spine-x) - var(--lane-start)); right:20px; top:calc(50% - var(--w-pipe) / 2); height:var(--w-pipe); background:var(--c); }
+.cl-row { position:relative; display:flex; background:var(--surface); border:var(--w-line) solid var(--c); border-radius:var(--r-cloud); box-shadow:var(--glow); margin-right:var(--s2);
+  font:var(--fw-label) var(--fs-micro)/1.4 var(--font-mono); white-space:nowrap; }
+.cl-row span { padding:6px 10px; }
+.cl-row span + span { border-left:var(--w-hair) solid var(--c); }
+@media (max-width:420px) { .cl-row span { padding:6px 5px; } }
+.cl-end { position:relative; flex:none; width:40px; height:40px; }
+.cl-end path { fill:var(--ai-tint); stroke:var(--ai); stroke-width:3; }
+.cl-next { text-align:right; font-size:var(--fs-lede); line-height:var(--lh-snug); margin-top:var(--s2); }
+
+/* Definity */
+.cl-gate2 { padding-top:var(--scene-pad); }
+.cl-def { display:grid; gap:var(--s5); }
+.cl-defhead { display:grid; grid-template-columns:minmax(0,1fr); gap:var(--s4) 48px; align-items:end; }
+@media (min-width:900px) { .cl-defhead { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+.cl-defhead .slate__title { margin:var(--s1) 0 var(--s4); }
+.cl-defhead .cl-role { margin-bottom:0; }
+.cl-number { max-width:17ch; font-size:var(--fs-num); font-weight:var(--fw-display); line-height:var(--lh-tight); color:var(--c); }
+.cl-streams { display:flex; gap:4px; max-width:360px; margin:var(--s2) 0 var(--s3); }
+.cl-streams i { flex:1; height:10px; background:var(--c); border-radius:var(--r-pill); }
+.cl-defhead p:last-child { color:var(--ink-2); max-width:52ch; line-height:var(--lh-snug); }
+.cl-judge { width:100%; margin:0; }
+.cl-fork--t { display:none; max-width:400px; margin-inline:auto; }
+@media (max-width:899.98px) { .cl-fork--w { display:none; } .cl-fork--t { display:block; } }
+#cloud .cl-fork text { font-size:17px; }
+.cl-blue { stroke:var(--cloud); }
+.cl-fork .cl-old { stroke:var(--cloud); }
+.cl-llm { fill:var(--c-tint); stroke-width:3; }
+.cl-gate path { fill:var(--surface); stroke:var(--c); stroke-width:4; }
+.cl-out rect { fill:var(--surface); stroke-width:2.5; }
+.cl-out path { fill:none; stroke-width:3; stroke-linecap:round; }
+.cl-yes rect, .cl-yes path { stroke:var(--pass); }
+.cl-no rect, .cl-no path { stroke:var(--stop); }
+#cloud .cl-yes text { fill:var(--pass); }
+#cloud .cl-no text { fill:var(--stop); }
+.cl-bar { stroke:var(--stop); stroke-width:6; stroke-linecap:round; }
+.cl-tok rect { fill:var(--surface); stroke-width:2.5; }
+.cl-tok path { stroke-width:1.5; }
+.cl-t1 rect, .cl-t1 path { stroke:var(--pass); }
+.cl-t2 rect, .cl-t2 path { stroke:var(--stop); }
+.cl-play { font-size:var(--fs-lede); line-height:var(--lh-snug); border-left:var(--w-pipe) solid var(--c); padding-left:var(--s4); }
+:root[data-theme="dark"] :is(.cl-pipe, .cl-target, .cl-llm, .cl-gate) { filter:drop-shadow(0 0 5px color-mix(in srgb, var(--c) 45%, transparent)); }
+
+/* the spine already carries the handover into this scene */
+#cloud .slate::before { display:none; }

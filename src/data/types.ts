@@ -1,6 +1,6 @@
-export type Era = 'legacy' | 'cloud' | 'ai'
+type Era = 'legacy' | 'cloud' | 'ai'
 
-export interface Metric {
+interface Metric {
   label: string
   value: string
   /** Where the number came from — shown under the label in the Index grid. */
@@ -10,7 +10,7 @@ export interface Metric {
   groups?: string[]
 }
 
-export interface Skill {
+interface Skill {
   name: string
   domain: SkillDomain
   years?: number
@@ -18,7 +18,7 @@ export interface Skill {
   tier: 1 | 2 | 3
 }
 
-export type SkillDomain =
+type SkillDomain =
   | 'Cloud Data Platforms'
   | 'GenAI & LLM'
   | 'Data Engineering'
@@ -28,7 +28,7 @@ export type SkillDomain =
   | 'DevOps & IaC'
   | 'Governance & Quality'
 
-export interface Experience {
+interface Experience {
   company: string
   client?: string
   title: string
@@ -51,9 +51,9 @@ export interface Experience {
  * - gate: dwell at the midpoint — a checkpoint/eval gate the flow must clear.
  * - stream: a single continuous sweep — real-time/streaming ingestion.
  */
-export type ProjectFlow = 'roundtrip' | 'batch' | 'gate' | 'stream'
+type ProjectFlow = 'roundtrip' | 'batch' | 'gate' | 'stream'
 
-export interface ProjectStage {
+interface ProjectStage {
   step: number
   /** Short kind label under the node, e.g. "Source", "Govern", "Serve". */
   kind: string
@@ -61,7 +61,7 @@ export interface ProjectStage {
   detail: string
 }
 
-export interface FeaturedProject {
+interface FeaturedProject {
   id: string
   name: string
   client?: string
@@ -145,17 +145,4 @@ export interface PortfolioData {
   /** Third-party quotes attributed to a former stakeholder. Empty until Jagadeesh
    *  has real ones in hand — see issue #219; never fill with placeholder text. */
   testimonials?: Testimonial[]
-}
-
-/**
- * Era → design-token color (resolves the globals.css @theme variable).
- * v5 redesign: the story is no longer color-coded by era (amber/cyan/violet) —
- * it's a single cyan accent against a grayscale ground. Legacy/cloud read as
- * neutral gray steps that resolve into the accent for the AI era, matching the
- * Timeline's era-band legend (Legacy → Cloud → Enterprise AI).
- */
-export const ERA_COLORS: Record<Era, string> = {
-  legacy: 'var(--color-legacy)',
-  cloud: 'var(--color-cloud)',
-  ai: 'var(--color-ai)',
 }

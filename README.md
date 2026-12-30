@@ -82,36 +82,33 @@ The first test run on a new machine needs `npx playwright install chromium`.
 index.html               Main page entry
 journey/index.html       3D career journey entry (a separate page)
 src/
-  App.tsx                Page order
-  components/            Page sections, navigation, command palette, backgrounds
-  data/portfolio.ts      Main content source: profile, roles, projects, skills, metrics
-  data/scenes.ts         Career chapters on the main page
-  data/flight.ts         Opening film scenes
+  home/                  Main page: one HTML, CSS and JS file per scene
   journey/               The 3D skyline and its chapters
-  lib/                   Shared hooks, pointer and motion helpers
-  styles/                Design tokens (globals.css) and section styles
-scene-sources/           Original stills, used only at build time
-scripts/                 Image grading, sitemap date, project board sync
+  data/portfolio.ts      Career facts used by the 3D journey
+  components/, lib/      Shared pieces of the journey
+  styles/globals.css     Journey design tokens
+scripts/                 Page assembly, sitemap date, project board sync
 public/                  Résumé, link preview image, robots.txt, llms.txt
 tests/e2e/               Browser tests
 ```
 
-**To change content,** edit `src/data/portfolio.ts`; the types in `src/data/types.ts` check its shape. Some facts are repeated in other files, so update these too:
+**To change the main page,** edit the scene files in `src/home/`. The story runs in order: `opening`, `legacy`, `cloud`, `ai`, `closing`. `journey.html` holds the shared menu, icons and dialog. `scripts/assemble-home.mjs` joins them into `index.html` at build time.
 
+Some facts are repeated by hand. When one changes, update these too:
+
+- `src/data/portfolio.ts` and `src/journey/chapters.ts`
 - `public/resume.html`
 - `public/llms.txt`
 - `index.html` (title, description and structured data)
-- `src/journey/chapters.ts`
-- `src/components/LiveAI.tsx` (current work)
 
 ## Design rules
 
-- **Content first.** The opening film can be skipped, and its story is repeated as text below it.
-- **One main accent.** Azure on a near-black ground. Coral is reserved for a single word in a headline.
-- **Three typefaces.** Bricolage Grotesque for display, Geist for body text, JetBrains Mono for labels.
-- **Five motion verbs.** Cut, draw, settle, track and grade. Anything else stays still. The rules are at the top of [`globals.css`](src/styles/globals.css).
-- **3D is optional.** The dust field and the journey skyline need WebGL and are skipped when a visitor prefers reduced motion. The content is complete without them.
-- **Film stills are graded at build time.** `scripts/grade-scenes.mjs` matches them to the page colors, so changing the palette means running it again.
+- **One line runs through the page.** It starts as an old warehouse pipe and ends as a working AI system.
+- **Readable without JavaScript.** All content is in the HTML. Motion only adds to it.
+- **Light and dark** are both designed, and the visitor's choice is remembered.
+- **Five motion verbs.** Cut, draw, settle, track and grade. Visitors who prefer reduced motion get the finished drawing.
+- **Samples are labelled.** Any sample value, chart or chat is marked "Illustrative".
+- **3D stays on `/journey/`.** The main page never loads it.
 
 ## Release and rollback
 

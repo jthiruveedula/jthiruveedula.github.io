@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
+import { useEffect, type ReactNode } from 'react'
 import Lenis from 'lenis'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
@@ -6,14 +6,8 @@ import { useReducedMotion } from '@/lib/hooks'
 
 gsap.registerPlugin(ScrollTrigger)
 
-/** Sticky-header clearance for every programmatic jump (anchors, palette, deep links). */
-export const HEADER_OFFSET = 72
-
-const LenisContext = createContext<Lenis | null>(null)
-
-export function useLenis(): Lenis | null {
-  return useContext(LenisContext)
-}
+/** Sticky-header clearance for every programmatic jump (anchors, deep links). */
+const HEADER_OFFSET = 72
 
 interface SmoothScrollProps {
   children: ReactNode
@@ -26,12 +20,9 @@ interface SmoothScrollProps {
  * - Integrates with GSAP ScrollTrigger via scrollerProxy/ticker.
  * - Adds a global click listener so anchor links (href="#id") scroll smoothly.
  * - Adds `html.lenis` styling hooks.
- * - Exposes the live Lenis instance through `useLenis()` so progress bars, nav,
- *   and signal-path can subscribe to the smoothed scroll position.
  */
 export default function SmoothScroll({ children }: SmoothScrollProps) {
   const reduced = useReducedMotion()
-  const [lenis, setLenis] = useState<Lenis | null>(null)
 
   useEffect(() => {
     if (reduced) return
@@ -48,7 +39,6 @@ export default function SmoothScroll({ children }: SmoothScrollProps) {
       wheelMultiplier: 0.9,
       touchMultiplier: 1.2,
     })
-    setLenis(instance)
 
     instance.on('scroll', ScrollTrigger.update)
 
@@ -107,11 +97,10 @@ export default function SmoothScroll({ children }: SmoothScrollProps) {
       gsap.ticker.remove(tick)
       document.removeEventListener('click', handleAnchorClick)
       instance.destroy()
-      setLenis(null)
       html.classList.remove('lenis', 'lenis-smooth')
       ScrollTrigger.update()
     }
   }, [reduced])
 
-  return <LenisContext.Provider value={lenis}>{children}</LenisContext.Provider>
+  return <>{children}</>
 }
