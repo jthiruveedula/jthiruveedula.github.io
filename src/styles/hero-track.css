@@ -129,6 +129,7 @@
 }
 html[data-section='arc'] .atmos__room[data-room='02'],
 html[data-section='ledger'] .atmos__room[data-room='03'],
+html[data-section='live-ai'] .atmos__room[data-room='06'],
 html[data-section='systems'] .atmos__room[data-room='04'],
 html[data-section='skills'] .atmos__room[data-room='05'],
 html[data-section='index'] .atmos__room[data-room='06'] {

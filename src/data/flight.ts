@@ -33,7 +33,7 @@ export const flightScenes: FlightScene[] = [
     plate: '01-ingress',
     weight: 1.0,
     year: '2015 — present',
-    eyebrow: 'Jagadeesh Thiruveedula · Data & AI Architect · Dallas–Fort Worth, TX',
+    eyebrow: 'Jagadeesh Thiruveedula · Forward Deployed AI Architect · Dallas–Fort Worth, TX',
     headline: 'I automated the job I used to do by hand.',
     verb: 'automated',
     readings: [
@@ -110,7 +110,7 @@ export const flightScenes: FlightScene[] = [
     id: 'grounded',
     plate: '06-grounded-mind',
     weight: 1.2,
-    year: '2025 — present',
+    year: '2025 — 2026',
     eyebrow: 'John Wiley & Sons · Forward Deployed',
     headline: 'Fifty million documents. 95% grounded — measured, not claimed.',
     verb: 'measured',

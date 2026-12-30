@@ -56,19 +56,19 @@ export const chapters: Chapter[] = [
     id: 'genai-accelerators',
     era: 'cloud',
     years: '2022 – 2024',
-    roles: 'Lead Data Engineer · HCA Healthcare',
+    roles: 'Associate Data Architect · HCA Healthcare',
     title: 'GenAI accelerators',
-    body: 'Custom GenAI accelerators automated legacy Talend/SQL to PySpark conversion, cutting delivery timelines 50% — alongside a 100+ TB HIPAA-governed migration to GCP. The towers gain their first glowing crowns.',
+    body: 'Custom GenAI accelerators automated legacy Talend/SQL to PySpark conversion, cutting delivery timelines 50% — alongside a 500 TB HIPAA-governed migration to GCP. The towers gain their first glowing crowns.',
     metrics: [
       { label: 'Delivery timelines cut', value: '50%' },
-      { label: 'Migrated under HIPAA', value: '100+ TB' },
+      { label: 'Migrated under HIPAA', value: '500 TB' },
     ],
   },
   {
     id: 'forward-deployed',
     era: 'cloud',
     years: '2024',
-    roles: 'Cloud Data Architect · NRG Energy  →  Data & GenAI Architect · Definity',
+    roles: 'Forward Deployed Data Architect · NRG Energy  →  Definity',
     title: 'Forward deployed',
     body: 'A phased AWS → GCP Databricks cutover at NRG Energy landed in under 30 minutes of downtime. At Definity, a GenAI pipeline translated COBOL into governed BigQuery SQL and PySpark across 12 triaged workstreams. Bridges now reach out to other districts — the customers.',
     metrics: [
@@ -79,8 +79,8 @@ export const chapters: Chapter[] = [
   {
     id: 'applied-genai',
     era: 'ai',
-    years: '2025 – present',
-    roles: 'Data & GenAI Architect (Forward Deployed) · John Wiley & Sons',
+    years: '2025 – 2026',
+    roles: 'Forward Deployed AI Architect · John Wiley & Sons',
     title: 'Applied GenAI',
     body: 'Production RAG over 50M+ documents at 95% grounded accuracy, and a support agent deflecting 60% of tier-1 tickets. A central spire rises above the skyline, and data flows in from every district it was built on.',
     metrics: [

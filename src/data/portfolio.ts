@@ -5,13 +5,13 @@ import type { PortfolioData } from './types'
 export const portfolio: PortfolioData = {
   "profile": {
     "name": "Jagadeesh Thiruveedula",
-    "title": "Data & AI Architect | GCP · BigQuery · Vertex AI · RAG · Agents | Legacy → Cloud → Enterprise AI",
-    "summary": "Data & AI Architect with 11+ years taking Fortune 500 enterprises from legacy systems through cloud modernization to production GenAI. Delivered $2M+ in cost savings, 500+ TiB of cloud migrations, and 1B+ daily events at 99.9% uptime — then shipped private LLM applications serving 50M+ documents at 95% grounded accuracy. Strong on evaluation, guardrails, and governance: the work that turns a demo into a production system.",
+    "title": "Forward Deployed AI Architect | GCP · BigQuery · Vertex AI · RAG · Agents | Legacy → Cloud → Enterprise AI",
+    "summary": "Forward Deployed AI Architect with 11+ years taking Fortune 500 enterprises from legacy systems through cloud modernization to production GenAI. Delivered $2M+ in cost savings, 500+ TiB of cloud migrations, and 1B+ daily events at 99.9% uptime — then shipped private LLM applications serving 50M+ documents at 95% grounded accuracy. Strong on evaluation, guardrails, and governance: the work that turns a demo into a production system.",
     "email": "jagadeeshthiruveedula77@gmail.com",
-    "linkedin": "https://www.linkedin.com/in/jthiruveedula",
+    "linkedin": "https://www.linkedin.com/in/jagadeesh-thiruveedula",
     "github": "https://github.com/jthiruveedula",
     "location": "DFW (Dallas Fort Worth), TX · Open to relocation · 50% travel",
-    "availability": "Open to Principal/Staff Data & AI Architect roles and embedded consulting engagements."
+    "availability": "Open to Principal/Staff AI Architect roles and embedded consulting engagements."
   },
   "skills": [
     {
@@ -953,11 +953,29 @@ export const portfolio: PortfolioData = {
   ],
   "experience": [
     {
+      "company": "US healthcare leader",
+      "client": "One of the largest US healthcare companies",
+      "title": "Forward Deployed AI Architect",
+      "start": "2026-06",
+      "end": "present",
+      "era": "ai",
+      "summary": "Building internal AI for customer care: a knowledge assistant that answers with citations, and agents that use the right tool for the job.",
+      "highlights": [
+        "Customer care knowledge assistant: SharePoint data and articles in a Gemini Enterprise data store on GCP, with LLM summaries that show their sources.",
+        "Model Armor screening on both sides of the model: the question going in and the answer coming out.",
+        "Google ADK agents that call RAG pipelines as tools, reach backend apps through MCP with managed auth, and run calculations in Rust containers.",
+        "A research agent for another internal team.",
+        "An improvement loop of user feedback, evaluation datasets and system prompt updates, with a dashboard for usage, adoption and technical metrics."
+      ],
+      "metrics": [],
+      "tech": ["Gemini Enterprise", "Google ADK", "Model Armor", "MCP", "RAG", "Rust", "GCP"]
+    },
+    {
       "company": "John Wiley & Sons",
       "client": "Wiley CXO & platform leadership (embedded engagement, Remote)",
-      "title": "Data & GenAI Architect (Forward Deployed)",
+      "title": "Forward Deployed AI Architect",
       "start": "2025-05",
-      "end": "present",
+      "end": "2026-06",
       "era": "ai",
       "summary": "Embedded with Wiley leadership to ship private LLM applications end-to-end and deliver a 500+ TiB Snowflake→BigQuery modernization with GenAI-accelerated tooling.",
       "highlights": [
@@ -1048,7 +1066,7 @@ export const portfolio: PortfolioData = {
     {
       "company": "Definity",
       "client": "Definity mainframe operations (Remote)",
-      "title": "Data & GenAI Architect",
+      "title": "Forward Deployed Data Architect",
       "start": "2024-11",
       "end": "2025-05",
       "era": "ai",
@@ -1089,7 +1107,7 @@ export const portfolio: PortfolioData = {
     {
       "company": "NRG Energy",
       "client": "Energy operations analytics (Remote)",
-      "title": "Cloud Data Architect",
+      "title": "Forward Deployed Data Architect",
       "start": "2024-08",
       "end": "2024-10",
       "era": "cloud",
@@ -1135,14 +1153,14 @@ export const portfolio: PortfolioData = {
     {
       "company": "HCA Healthcare",
       "client": "Nashville, TN",
-      "title": "Lead Data Engineer",
+      "title": "Associate Data Architect",
       "start": "2022-09",
       "end": "2024-07",
       "era": "cloud",
-      "summary": "Led HIPAA-governed cloud modernization and real-time streaming at healthcare scale, seeding GenAI accelerators adopted across 10+ programs.",
+      "summary": "Delivered HIPAA-governed cloud modernization and real-time streaming at healthcare scale, seeding GenAI accelerators adopted across 10+ programs.",
       "highlights": [
         "Developed custom Generative AI accelerators automating legacy Talend ETL + SQL → PySpark conversion — 50% cut in project delivery timelines; codified as a reusable framework adopted across 10+ programs.",
-        "Migrated 100+ TB of on-premise warehouses and data lakes to GCP under HIPAA compliance; reduced infrastructure costs and boosted ETL performance 30%.",
+        "Migrated 500 TB of on-premise warehouses and data lakes to GCP under HIPAA compliance; reduced infrastructure costs and boosted ETL performance 30%.",
         "Architected real-time streaming with Kafka and Pub/Sub for 50+ data sources, ensuring 100% data accuracy and audit compliance under healthcare governance; built Power BI dashboards for executive reporting.",
         "Led high-level design reviews, standardized AI-assisted coding tools across the engineering team, and mentored 5 junior engineers to senior roles."
       ],
@@ -1155,9 +1173,9 @@ export const portfolio: PortfolioData = {
         },
         {
           "label": "Migrated to GCP under HIPAA",
-          "value": "100+ TB",
-          "numeric": 100,
-          "suffix": "+ TB"
+          "value": "500 TB",
+          "numeric": 500,
+          "suffix": " TB"
         },
         {
           "label": "ETL performance boost",
@@ -1268,7 +1286,7 @@ export const portfolio: PortfolioData = {
     {
       "company": "DSO MCS Group",
       "client": "Mauritius",
-      "title": "Data Engineer",
+      "title": "Data & ETL Engineer",
       "start": "2018-08",
       "end": "2019-03",
       "era": "legacy",
@@ -1290,7 +1308,7 @@ export const portfolio: PortfolioData = {
     {
       "company": "InnoMinds",
       "client": "CROMA (Hyderabad, India)",
-      "title": "Data Engineer",
+      "title": "Data & ETL Engineer",
       "start": "2015-06",
       "end": "2018-07",
       "era": "legacy",
@@ -1347,7 +1365,7 @@ export const portfolio: PortfolioData = {
       "before": "12 COBOL/legacy workstreams with decades of business logic locked in mainframe code that no modern team could safely rewrite by hand.",
       "after": "Automated COBOL → BigQuery SQL + PySpark translation with semantic-fidelity evals, audit-ready refactored pipelines, and 5 reusable transformation patterns codified into the platform playbook.",
       "tradeoff": "Nearly all 12 triaged workstreams were carried through to migration — the semantic-fidelity harness was the gate that made that call safe to make, scoring translated output against the original COBOL's behavior before any pipeline was promoted.",
-      "ownership": "Engaged as Definity's Data & GenAI Architect — designed the COBOL-to-cloud translation pipeline and its semantic-fidelity eval harness; delivery ran alongside the client's own engineering team, whom this role also mentored on AI-assisted modernization.",
+      "ownership": "Engaged as Definity's Forward Deployed Data Architect — designed the COBOL-to-cloud translation pipeline and its semantic-fidelity eval harness; delivery ran alongside the client's own engineering team, whom this role also mentored on AI-assisted modernization.",
       "metrics": [
         {
           "label": "Legacy workstreams triaged",
@@ -1444,11 +1462,11 @@ export const portfolio: PortfolioData = {
       "client": "HCA Healthcare",
       "era": "cloud",
       "tagline": "50+ healthcare data sources streaming in real time under full audit governance",
-      "description": "Real-time Kafka + Pub/Sub streaming architecture for 50+ healthcare data sources with 100% data accuracy under HIPAA governance, alongside custom GenAI accelerators that automated Talend ETL + SQL → PySpark conversion and a 100+ TB on-prem → GCP migration.",
-      "before": "Legacy Talend ETL and 100+ TB of on-prem warehouses; 50+ sources needed real-time integration under strict HIPAA audit constraints.",
+      "description": "Real-time Kafka + Pub/Sub streaming architecture for 50+ healthcare data sources with 100% data accuracy under HIPAA governance, alongside custom GenAI accelerators that automated Talend ETL + SQL → PySpark conversion and a 500 TB on-prem → GCP migration.",
+      "before": "Legacy Talend ETL and 500 TB of on-prem warehouses; 50+ sources needed real-time integration under strict HIPAA audit constraints.",
       "after": "GenAI accelerators cut delivery timelines 50% and were adopted by 10+ programs; 50+ sources streaming with 100% data accuracy; ETL performance up 30% on GCP.",
       "tradeoff": "TODO(jagadeesh): what was rejected and why — see issue #206 (\"100% data accuracy\" against what ground truth, measured how? a sanitized before/after of what the GenAI accelerator automated?)",
-      "ownership": "Led this workstream as its technical lead — the title of record is Lead Data Engineer — hands-on across design and delivery of the streaming architecture and the GenAI accelerators, not review-only.",
+      "ownership": "Associate Data Architect on this workstream, hands-on across design and delivery of the streaming architecture and the GenAI accelerators, not review-only.",
       "metrics": [
         {
           "label": "Delivery timelines cut",
@@ -1458,9 +1476,9 @@ export const portfolio: PortfolioData = {
         },
         {
           "label": "Migrated under HIPAA",
-          "value": "100+ TB",
-          "numeric": 100,
-          "suffix": "+ TB"
+          "value": "500 TB",
+          "numeric": 500,
+          "suffix": " TB"
         },
         {
           "label": "Sources streamed real-time",
@@ -1490,7 +1508,7 @@ export const portfolio: PortfolioData = {
         { "step": 1, "kind": "Source", "title": "50+ clinical sources", "detail": "On-prem warehouses and data lakes" },
         { "step": 2, "kind": "Stream", "title": "Kafka + Pub/Sub", "detail": "Real-time ingestion, 100% accuracy" },
         { "step": 3, "kind": "Accelerate", "title": "GenAI conversion", "detail": "Talend ETL + SQL → PySpark" },
-        { "step": 4, "kind": "Target", "title": "GCP warehouse", "detail": "100+ TB migrated, ETL 30% faster" },
+        { "step": 4, "kind": "Target", "title": "GCP warehouse", "detail": "500 TB migrated, ETL 30% faster" },
         { "step": 5, "kind": "Serve", "title": "Power BI", "detail": "Executive reporting" }
       ]
     },
@@ -1505,7 +1523,7 @@ export const portfolio: PortfolioData = {
       "before": "AWS data lake siloed from GCP analytics; energy-trading reporting lagged and any cutover risked operational downtime for energy operations.",
       "after": "Phased cutover completed with <30 min downtime; energy-trading reporting latency down 40%; uptime SLA adherence at 99.95% with unified cost analytics.",
       "tradeoff": "TODO(jagadeesh): what was rejected and why — see issue #206 (what made the cutover reversible — was rollback ever invoked? \"<30 min\" downtime of what exactly?)",
-      "ownership": "Engaged as this migration's architect — the title of record is Cloud Data Architect — directed the cross-cloud migration design and cutover plan; delivery execution ran alongside the client's own engineering team.",
+      "ownership": "Engaged as this migration's architect — the title of record is Forward Deployed Data Architect — directed the cross-cloud migration design and cutover plan; delivery execution ran alongside the client's own engineering team.",
       "metrics": [
         {
           "label": "Cutover downtime",
@@ -1555,7 +1573,7 @@ export const portfolio: PortfolioData = {
       "before": "500+ TiB Snowflake estate with 200+ ETL workflows facing months of manual schema and SQL refactoring, with no tolerance for data loss.",
       "after": "Manual refactoring cut 40% by GenAI tooling; zero data loss across 200+ workflows on Cloud Composer + Dataflow; 99.9% uptime with audit-ready lineage and 3x analyst throughput.",
       "tradeoff": "TODO(jagadeesh): what was rejected and why — see issue #206 (one schema-mapping case the GenAI tooling got wrong and how it was caught? verification method behind \"zero data loss across 200+ workflows\"?)",
-      "ownership": "Engaged as Wiley's forward-deployed Data & GenAI Architect for this modernization — designed the migration and GenAI-accelerated schema-mapping pipeline; delivery execution ran alongside Wiley's own engineering team.",
+      "ownership": "Engaged as Wiley's Forward Deployed AI Architect for this modernization — designed the migration and GenAI-accelerated schema-mapping pipeline; delivery execution ran alongside Wiley's own engineering team.",
       "metrics": [
         {
           "label": "Data migrated",
@@ -1612,7 +1630,7 @@ export const portfolio: PortfolioData = {
       "before": "Analysts manually searched a 50M+ document corpus and tier-1 support ran fully manual — days-long research with no verifiable citations and slow ticket resolution.",
       "after": "95% grounded answer accuracy and 3x analyst productivity at p95 <1.5s; 60% tier-1 ticket deflection at p95 <2s and >4.3/5 CSAT — in-VPC, behind SSO/SAML, with full audit logging.",
       "tradeoff": "TODO(jagadeesh): what was rejected and why — see issue #206 (what did the first retrieval approach get wrong before reaching 95%? a concrete caught-hallucination example? why two vector stores?)",
-      "ownership": "Engaged as Wiley's forward-deployed Data & GenAI Architect for this platform — designed the RAG and agent architecture; delivery execution ran alongside Wiley's own engineering team.",
+      "ownership": "Engaged as Wiley's Forward Deployed AI Architect for this platform — designed the RAG and agent architecture; delivery execution ran alongside Wiley's own engineering team.",
       "metrics": [
         {
           "label": "Documents in production RAG",
@@ -1696,7 +1714,8 @@ export const portfolio: PortfolioData = {
   ],
   "testimonials": [],
   "certifications": [
-    "Google Cloud Professional Data Engineer (GCP PDE)",
+    "Certified Partner Specialist: Gemini Enterprise Deployment",
+    "Certified Partner Specialist: Gemini Enterprise Agent Development",
     "Talend Data Explorer",
     "Spark Certified Hadoop Developer"
   ],

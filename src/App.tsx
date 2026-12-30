@@ -10,6 +10,7 @@ import Atmosphere from '@/components/Atmosphere'
 import CommandPalette from '@/components/CommandPalette'
 
 const Timeline = lazy(() => import('@/components/Timeline'))
+const LiveAI = lazy(() => import('@/components/LiveAI'))
 const Projects = lazy(() => import('@/components/Projects'))
 const Skills = lazy(() => import('@/components/Skills'))
 const Metrics = lazy(() => import('@/components/Metrics'))
@@ -40,6 +41,11 @@ export default function App() {
         <Suspense fallback={<SectionSkeleton variant="timeline" label="timeline" />}>
           <ErrorBoundary label="timeline">
             <Timeline />
+          </ErrorBoundary>
+        </Suspense>
+        <Suspense fallback={<SectionSkeleton variant="projects" label="Loading current work" />}>
+          <ErrorBoundary label="Current work">
+            <LiveAI />
           </ErrorBoundary>
         </Suspense>
         <Suspense fallback={<SectionSkeleton variant="projects" label="systems" />}>

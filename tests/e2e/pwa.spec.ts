@@ -73,8 +73,8 @@ test.describe('mobile top bar', () => {
       }
     })
 
-    // The seven section destinations plus the command palette's Search entry.
-    expect(geometry.count).toBe(8)
+    // The eight section destinations plus the command palette's Search entry.
+    expect(geometry.count).toBe(9)
     for (const start of geometry.starts) {
       expect(start).toBeGreaterThanOrEqual(-0.5)
     }

@@ -1,9 +1,9 @@
 # Jagadeesh Thiruveedula
 
-> Data & AI Architect | GCP · BigQuery · Vertex AI · RAG · Agents | Legacy → Cloud → Enterprise AI
+> Forward Deployed AI Architect | GCP · BigQuery · Vertex AI · RAG · Agents | Legacy → Cloud → Enterprise AI
 > Dallas–Fort Worth (DFW), TX · Open to relocation · 50% travel
 
-Data & AI Architect with 11+ years taking Fortune 500 enterprises from legacy
+Forward Deployed AI Architect with 11+ years taking Fortune 500 enterprises from legacy
 systems through cloud modernization to production GenAI. Delivered $2M+ in
 cost savings, 500+ TiB of cloud migrations, and 1B+ daily events at 99.9%
 uptime — then shipped private LLM applications serving 50M+ documents at 95%
@@ -12,7 +12,7 @@ that turns a demo into a production system.
 
 Site: https://jthiruveedula.github.io/
 Resume: https://jthiruveedula.github.io/resume.html
-LinkedIn: https://www.linkedin.com/in/jthiruveedula
+LinkedIn: https://www.linkedin.com/in/jagadeesh-thiruveedula
 GitHub: https://github.com/jthiruveedula
 
 ## Featured projects
@@ -27,7 +27,7 @@ Metrics: $1M+ annual infra savings · 1B+ daily records, zero loss · 25% effici
 
 ### HIPAA Real-Time Streaming & GenAI Accelerators (HCA Healthcare)
 50+ healthcare data sources streaming in real time under full audit governance.
-Metrics: 50% delivery timelines cut · 100+ TB migrated under HIPAA · 50+ sources streamed real-time · 100% data accuracy
+Metrics: 50% delivery timelines cut · 500 TB migrated under HIPAA · 50+ sources streamed real-time · 100% data accuracy
 
 ### AWS → GCP Cross-Cloud Migration (NRG Energy)
 Phased cross-cloud cutover with under 30 minutes of downtime.

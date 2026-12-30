@@ -58,7 +58,7 @@ export const worldScenes: WorldScene[] = [
     still: '/scenes/01-ingress.jpg',
     stillMobile: '/scenes/01-ingress@sm.jpg',
     eyebrow: 'Jagadeesh Thiruveedula · Dallas–Fort Worth, TX',
-    lead: 'Data & AI Architect',
+    lead: 'Forward Deployed AI Architect',
     title: 'Eleven years, one continuous system.',
     body:
       'Fortune 500 enterprises taken from legacy estates through cloud modernization into production GenAI — with the evaluation, guardrails, and governance that turn a demo into a system.',
@@ -126,9 +126,9 @@ export const worldScenes: WorldScene[] = [
     eyebrow: '2022 – 2024 · HCA Healthcare · NRG Energy',
     title: 'Scale is the easy part. Scale under audit is the job.',
     body:
-      'Fifty-plus healthcare sources streaming through Kafka and Pub/Sub at 100% data accuracy under HIPAA governance, 100+ TB migrated to GCP, and a cross-cloud AWS → GCP cutover delivered inside a 30-minute window.',
+      'Fifty-plus healthcare sources streaming through Kafka and Pub/Sub at 100% data accuracy under HIPAA governance, 500 TB migrated to GCP, and a cross-cloud AWS → GCP cutover delivered inside a 30-minute window.',
     metrics: [
-      { label: 'Migrated under HIPAA', value: '100+ TB' },
+      { label: 'Migrated under HIPAA', value: '500 TB' },
       { label: 'Sources streamed real-time', value: '50+' },
       { label: 'Cutover downtime', value: '<30 min' },
       { label: 'Uptime SLA', value: '99.95%' },
@@ -159,7 +159,7 @@ export const worldScenes: WorldScene[] = [
     accent: '#00caf4',
     still: '/scenes/06-grounded-mind.jpg',
     stillMobile: '/scenes/06-grounded-mind@sm.jpg',
-    eyebrow: '2025 – present · John Wiley & Sons',
+    eyebrow: '2025 – 2026 · John Wiley & Sons',
     title: 'RAG that cites its sources, at fifty million documents.',
     body:
       'Production retrieval over an enterprise corpus with hybrid search and cross-encoder reranking, MCP-orchestrated multi-agent tool use, and an LLMOps layer — evals, guardrails, drift observability — all inside the customer’s VPC behind SSO/SAML.',

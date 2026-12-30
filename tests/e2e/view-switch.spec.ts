@@ -7,7 +7,7 @@ import { portfolio } from '../../src/data/portfolio'
  * first paint: ?view= > localStorage > showcase.
  */
 
-const IDS = ['top', 'arc', 'ledger', 'systems', 'skills', 'index', 'contact', 'main']
+const IDS = ['top', 'arc', 'ledger', 'live-ai', 'systems', 'skills', 'index', 'contact', 'main']
 const EMAIL = portfolio.profile.email ?? ''
 
 const view = (page: Page) => page.evaluate(() => document.documentElement.dataset.view)
@@ -16,7 +16,7 @@ async function expectContract(page: Page) {
   for (const id of IDS) await expect(page.locator(`#${id}`)).toHaveCount(1)
   await expect(page.locator('.rail')).toHaveCount(1)
   await expect(page.locator('.rail__list')).toHaveCount(1)
-  await expect(page.locator('.rail__link')).toHaveCount(8)
+  await expect(page.locator('.rail__link')).toHaveCount(9)
   await expect(page.locator('[data-station]')).toHaveCount(6)
   await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1)
 }
