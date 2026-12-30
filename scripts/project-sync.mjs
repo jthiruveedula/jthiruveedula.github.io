@@ -40,7 +40,7 @@ const sh = (args, { allowFail = false } = {}) => {
     return execFileSync('gh', args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim()
   } catch (err) {
     if (allowFail) return null
-    throw new Error(`gh ${args.join(' ')}\n${(err.stderr || '').toString().trim()}`)
+    throw new Error(`gh ${args.join(' ')}\n${(err.stderr || '').toString().trim()}`, { cause: err })
   }
 }
 const json = (args) => JSON.parse(sh(args) || 'null')
