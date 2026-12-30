@@ -18,7 +18,8 @@ name: Project sync
 on:
   issues:
     types: [opened, closed, reopened, labeled, unlabeled, milestoned, demilestoned]
-  pull_request_target:
+  # Pull requests from forks and Dependabot get no secrets, so those runs no-op.
+  pull_request:
     types: [opened, closed, reopened, labeled, unlabeled, milestoned, demilestoned]
   # Backfill / repair after editing the script or the labels.
   workflow_dispatch:
@@ -47,9 +48,12 @@ jobs:
         id: guard
         env:
           PROJECTS_TOKEN: ${{ secrets.PROJECTS_TOKEN }}
+          REPO: ${{ github.repository }}
         run: |
           if [ -z "$PROJECTS_TOKEN" ]; then
             echo "have_token=false" >> "$GITHUB_OUTPUT"
+            # The backticks below are Markdown, meant literally.
+            # shellcheck disable=SC2016
             {
               echo "### Project sync skipped"
               echo ""
@@ -58,7 +62,7 @@ jobs:
               echo '`Projects: Read and write`:'
               echo ""
               echo '```'
-              echo 'gh secret set PROJECTS_TOKEN -R ${{ github.repository }}'
+              echo "gh secret set PROJECTS_TOKEN -R $REPO"
               echo '```'
             } >> "$GITHUB_STEP_SUMMARY"
           else
@@ -67,11 +71,15 @@ jobs:
 
       - name: Checkout
         if: steps.guard.outputs.have_token == 'true'
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          # The sync script always runs from the default branch, not the PR.
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
 
       - name: Setup Node
         if: steps.guard.outputs.have_token == 'true'
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: "22"
 
@@ -86,9 +94,9 @@ jobs:
         run: |
           set -o pipefail
           if [ -n "$ONLY" ]; then
-            node scripts/project-sync.mjs --only "$ONLY" $DRY | tee sync.log
+            node scripts/project-sync.mjs --only "$ONLY" ${DRY:+"$DRY"} | tee sync.log
           else
-            node scripts/project-sync.mjs $DRY | tee sync.log
+            node scripts/project-sync.mjs ${DRY:+"$DRY"} | tee sync.log
           fi
           {
             echo "### Project sync"
