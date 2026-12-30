@@ -4,9 +4,15 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    # Wait a week so a bad release can be caught before it is proposed here.
+    cooldown:
+      default-days: 7
     open-pull-requests-limit: 10
-    # Node types stay on the major that .nvmrc and CI run.
+    # Node types stay on the major that .nvmrc and CI run. TypeScript majors
+    # wait until typescript-eslint supports them (it needs <6.1.0 today).
     ignore:
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
       - dependency-name: "@types/node"
         update-types: ["version-update:semver-major"]
     groups:
@@ -19,6 +25,9 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    # Wait a week so a bad release can be caught before it is proposed here.
+    cooldown:
+      default-days: 7
     open-pull-requests-limit: 10
     groups:
       minor-and-patch:
