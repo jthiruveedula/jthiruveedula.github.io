@@ -1,6 +1,6 @@
 {
   "name": "jthiruveedula-portfolio",
-  "version": "7.26.0",
+  "version": "8.0.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -13,16 +13,14 @@
     "test:e2e:chrome": "playwright test --project=chromium",
     "test:e2e:mobile": "playwright test --project=mobile",
     "test:e2e:all": "playwright test --project=chromium --project=mobile",
-    "grade": "node scripts/grade-scenes.mjs",
-    "prebuild": "node scripts/grade-scenes.mjs && node scripts/stamp-sitemap.mjs"
+    "prebuild": "node scripts/stamp-sitemap.mjs"
   },
   "dependencies": {
-    "@gsap/react": "^2.1.2",
     "gsap": "^3.13.0",
     "lenis": "^1.3.25",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
-    "three": "^0.187.0"
+    "three": "^0.188.0"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
@@ -31,11 +29,10 @@
     "@types/node": "^22.14.1",
     "@types/react": "^19.1.2",
     "@types/react-dom": "^19.1.2",
-    "@types/three": "^0.187.0",
+    "@types/three": "^0.188.0",
     "@vitejs/plugin-react": "^6.4.0",
     "eslint": "^10.17.0",
     "globals": "^17.15.1",
-    "sharp": "^0.35.4",
     "tailwindcss": "^4.1.4",
     "typescript": "^5.8.3",
     "typescript-eslint": "^8.44.0",

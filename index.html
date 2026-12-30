@@ -1,32 +1,28 @@
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- View bootstrap (showcase | compact), before any stylesheet so the first paint is
-         already in the right mode. ?view= (valid values only) > localStorage > showcase.
-         Print always renders compact. See src/lib/view.ts. -->
+    <!-- Theme before first paint. Without JavaScript the page stays light and fully drawn. -->
     <script>
-      (function (d) {
-        var v = 'showcase'
-        var q = new URLSearchParams(location.search).get('view')
-        try {
-          if (q === 'compact' || q === 'showcase') localStorage.setItem('view', q)
-          else q = localStorage.getItem('view')
-        } catch (e) {}
-        if (q === 'compact') v = q
-        d.dataset.view = v
-        addEventListener('beforeprint', function () { d.dataset.view = 'compact' })
-        addEventListener('afterprint', function () { d.dataset.view = v })
-      })(document.documentElement)
+      (function () {
+        var root = document.documentElement, theme
+        root.classList.add('js')
+        try { theme = localStorage.getItem('op-theme') } catch (e) {}
+        if (theme !== 'light' && theme !== 'dark') theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+        root.setAttribute('data-theme', theme)
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) root.classList.add('motion')
+        /* If the page script cannot load, show everything instead of waiting for it. */
+        addEventListener('error', function (e) { if (e.target && e.target.tagName === 'SCRIPT') root.classList.remove('motion', 'js') }, true)
+      })()
     </script>
     <title>Jagadeesh Thiruveedula — Forward Deployed AI Architect · Legacy → Cloud → AI</title>
     <meta
       name="description"
       content="Forward Deployed AI Architect with 11+ years designing enterprise data platforms — 500+ TiB cloud migrations, $2M+ cost savings, and production GenAI systems on GCP, BigQuery, and beyond."
     />
-    <meta name="theme-color" content="#0a0d15" />
-    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#F4F6F7" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0B1116" media="(prefers-color-scheme: dark)" />
     <meta name="author" content="Jagadeesh Thiruveedula" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
@@ -70,31 +66,6 @@
       content="Jagadeesh Thiruveedula — Forward Deployed AI Architect: legacy systems to cloud to enterprise AI."
     />
     <link rel="me" href="https://www.linkedin.com/in/jagadeesh-thiruveedula" />
-
-    <link
-      rel="preload"
-      as="image"
-      type="image/avif"
-      imagesrcset="/scenes/01-ingress@sm.avif 1280w, /scenes/01-ingress.avif 2048w"
-      imagesizes="100vw"
-      fetchpriority="high"
-    />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <!-- Non-render-blocking webfont load: paint with system-font fallback, swap in
-         the brand faces once fetched. JS-off users still get fonts via <noscript>. -->
-    <link
-      rel="preload"
-      as="style"
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
-      onload="this.onload=null;this.rel='stylesheet'"
-    />
-    <noscript>
-      <link
-        rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
-      />
-    </noscript>
 
     <script type="application/ld+json">
       {
@@ -144,56 +115,10 @@
         ]
       }
     </script>
-    <style>
-      /* Pre-hydration paint: avoid white flash on dark site */
-      html {
-        background: oklch(15% 0.014 265);
-      }
-      /* Standard visually-hidden technique (WAI "sr-only" pattern): clipped to
-         nothing and off the layout flow, but still in the accessibility tree and
-         in the raw DOM a non-JS crawler parses. display:none/visibility:hidden
-         are deliberately avoided — screen readers and several crawlers skip both. */
-      .crawler-summary {
-        position: absolute;
-        width: 1px;
-        height: 1px;
-        margin: -1px;
-        padding: 0;
-        overflow: hidden;
-        clip: rect(0, 0, 0, 0);
-        white-space: nowrap;
-        border: 0;
-      }
-    </style>
+    <link rel="stylesheet" href="/src/home/home.css" />
   </head>
   <body>
-    <div id="root"></div>
-    <!-- Always-rendered (not gated behind <noscript>): the one name-bearing summary every
-         crawler — JS-executing or not — sees. The scroll-flight's own h1 is a narrative
-         line and never contains the name, and it's the page's one true h1 — so this
-         summary is a <p>, not a heading, to avoid a second h1 on the page. -->
-    <div class="crawler-summary">
-      <p>Jagadeesh Thiruveedula</p>
-      <p>Forward Deployed AI Architect | GCP · BigQuery · Vertex AI · RAG · Agents | Legacy → Cloud → Enterprise AI</p>
-      <p>Dallas–Fort Worth (DFW), TX</p>
-      <ul>
-        <li>$2M+ cost savings delivered</li>
-        <li>500+ TiB cloud migration orchestrated</li>
-        <li>1B+ events streamed daily</li>
-        <li>50M+ documents in production RAG at 95% grounded accuracy</li>
-      </ul>
-    </div>
-    <noscript>
-      <div style="color: #ced1d6; font-family: system-ui; padding: 2rem; max-width: 60ch; margin: 0 auto">
-        <h1>Jagadeesh Thiruveedula — Forward Deployed AI Architect</h1>
-        <p>
-          11+ years across enterprise data platforms: 500+ TiB migrations to BigQuery/GCP, $2M+ cost savings, and
-          production GenAI (RAG, agentic workflows). This portfolio is an interactive experience that requires
-          JavaScript — the full resume is available at
-          <a href="/resume.html" style="color: oklch(76% 0.17 215)">/resume.html</a>.
-        </p>
-      </div>
-    </noscript>
-    <script type="module" src="/src/main.tsx"></script>
+    <!-- home -->
+    <script type="module" src="/src/home/main.js"></script>
   </body>
 </html>
