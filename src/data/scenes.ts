@@ -1,64 +1,26 @@
-import type { Era, Metric } from './types'
+import type { Metric } from './types'
 
 /**
  * The scroll-world camera flight — seven stations along one continuous path.
  *
  * Copy and metrics are drawn from `portfolio.ts` (the canonical resume dataset);
  * nothing here is invented. Stills were generated on Higgsfield from a single
- * shared style preamble so the whole flight reads as one world — see SCENE_PLAN.md
- * for the prompts and ASSET_MANIFEST.md for the asset mapping.
- *
- * `era` drives the accent tint; the flight crossfades grey → grey → azure (legacy
- * and cloud are grey steps, AI carries the single accent hue) so no scene boundary
- * is a hard colour cut.
+ * shared style preamble so the whole flight reads as one world — see docs/SCENE_PLAN.md
+ * for the prompts and docs/ASSET_MANIFEST.md for the asset mapping.
  */
 export interface WorldScene {
   id: string
-  /** Short label for the scene rail. */
-  label: string
-  era: Era
-  /** Accent hex — matches the era tokens in globals.css. */
-  accent: string
-  /** 2048w still (desktop) and 1280w still (mobile). */
-  still: string
-  stillMobile: string
   eyebrow: string
-  /**
-   * Opening station only: the dominant line, taking the place of `title` as the page's
-   * h1 with `title` demoted to a subhead beneath it. A recruiter scanning the first
-   * viewport is matching a role, so the role has to be the largest thing on it — the
-   * narrative line reads better once they have decided to keep going.
-   */
-  lead?: string
   title: string
   body: string
   metrics: Metric[]
   tags: string[]
-  /** Terminal scene only — the single call to action. */
-  cta?: {
-    label: string
-    href: string
-    secondaryLabel: string
-    secondaryHref: string
-  }
-}
-
-export const ACCENT: Record<Era, string> = {
-  legacy: '#66696f', // oklch(52% 0.011 263) === --color-legacy
-  cloud: '#9b9ea4', // oklch(70% 0.009 262) === --color-cloud
-  ai: '#00caf4', // oklch(76% 0.17 215) === --color-accent / --color-ai
 }
 
 export const worldScenes: WorldScene[] = [
   {
     id: 'ingress',
-    label: 'Origin',
-    era: 'cloud',
-    accent: '#9b9ea4',
-    still: '/scenes/01-ingress.jpg',
-    stillMobile: '/scenes/01-ingress@sm.jpg',
     eyebrow: 'Jagadeesh Thiruveedula · Dallas–Fort Worth, TX',
-    lead: 'Forward Deployed AI Architect',
     title: 'Eleven years, one continuous system.',
     body:
       'Fortune 500 enterprises taken from legacy estates through cloud modernization into production GenAI — with the evaluation, guardrails, and governance that turn a demo into a system.',
@@ -69,22 +31,9 @@ export const worldScenes: WorldScene[] = [
       { label: 'System uptime', value: '99.9%' },
     ],
     tags: ['GCP', 'BigQuery', 'Vertex AI', 'RAG', 'Agents'],
-    // An interested visitor should be able to act on arrival rather than scrolling all
-    // seven stations to find out how. Rendered quietly so station 7 stays the finale.
-    cta: {
-      label: 'Get in touch',
-      href: 'mailto:jagadeeshthiruveedula77@gmail.com',
-      secondaryLabel: 'See the work',
-      secondaryHref: '#systems',
-    },
   },
   {
     id: 'legacy-substrate',
-    label: 'Legacy',
-    era: 'legacy',
-    accent: '#66696f',
-    still: '/scenes/02-legacy-substrate.jpg',
-    stillMobile: '/scenes/02-legacy-substrate@sm.jpg',
     eyebrow: '2015 – 2019 · Legacy Systems',
     title: 'It starts underground, in COBOL and Teradata.',
     body:
@@ -99,11 +48,6 @@ export const worldScenes: WorldScene[] = [
   },
   {
     id: 'great-migration',
-    label: 'Migration',
-    era: 'cloud',
-    accent: '#9b9ea4',
-    still: '/scenes/03-great-migration.jpg',
-    stillMobile: '/scenes/03-great-migration@sm.jpg',
     eyebrow: '2019 – 2022 · Charles Schwab',
     title: 'A multi-petabyte estate moved without losing a row.',
     body:
@@ -118,11 +62,6 @@ export const worldScenes: WorldScene[] = [
   },
   {
     id: 'governed-realtime',
-    label: 'Realtime',
-    era: 'cloud',
-    accent: '#9b9ea4',
-    still: '/scenes/04-governed-realtime.jpg',
-    stillMobile: '/scenes/04-governed-realtime@sm.jpg',
     eyebrow: '2022 – 2024 · HCA Healthcare · NRG Energy',
     title: 'Scale is the easy part. Scale under audit is the job.',
     body:
@@ -137,11 +76,6 @@ export const worldScenes: WorldScene[] = [
   },
   {
     id: 'translation-engine',
-    label: 'Translation',
-    era: 'ai',
-    accent: '#00caf4',
-    still: '/scenes/05-translation-engine.jpg',
-    stillMobile: '/scenes/05-translation-engine@sm.jpg',
     eyebrow: '2024 – 2025 · Definity',
     title: 'Decades of mainframe logic, translated by LLMs.',
     body:
@@ -154,11 +88,6 @@ export const worldScenes: WorldScene[] = [
   },
   {
     id: 'grounded-mind',
-    label: 'Grounded AI',
-    era: 'ai',
-    accent: '#00caf4',
-    still: '/scenes/06-grounded-mind.jpg',
-    stillMobile: '/scenes/06-grounded-mind@sm.jpg',
     eyebrow: '2025 – 2026 · John Wiley & Sons',
     title: 'RAG that cites its sources, at fifty million documents.',
     body:

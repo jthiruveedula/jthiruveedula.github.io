@@ -989,51 +989,35 @@ export const portfolio: PortfolioData = {
       "metrics": [
         {
           "label": "Snowflake → BigQuery migrated",
-          "value": "500+ TiB",
-          "numeric": 500,
-          "suffix": "+ TiB"
+          "value": "500+ TiB"
         },
         {
           "label": "Documents in production RAG",
-          "value": "50M+",
-          "numeric": 50,
-          "suffix": "M+"
+          "value": "50M+"
         },
         {
           "label": "Grounded answer accuracy",
-          "value": "95%",
-          "numeric": 95,
-          "suffix": "%"
+          "value": "95%"
         },
         {
           "label": "Tier-1 ticket deflection",
-          "value": "60%",
-          "numeric": 60,
-          "suffix": "%"
+          "value": "60%"
         },
         {
           "label": "Analyst productivity",
-          "value": "3x",
-          "numeric": 3,
-          "suffix": "×"
+          "value": "3x"
         },
         {
           "label": "ETL workflows, zero data loss",
-          "value": "200+",
-          "numeric": 200,
-          "suffix": "+"
+          "value": "200+"
         },
         {
           "label": "Manual refactoring cut (GenAI)",
-          "value": "40%",
-          "numeric": 40,
-          "suffix": "%"
+          "value": "40%"
         },
         {
           "label": "System uptime",
-          "value": "99.9%",
-          "numeric": 99.9,
-          "suffix": "%"
+          "value": "99.9%"
         }
       ],
       "tech": [
@@ -1080,15 +1064,11 @@ export const portfolio: PortfolioData = {
       "metrics": [
         {
           "label": "COBOL/legacy workstreams triaged",
-          "value": "12",
-          "numeric": 12,
-          "suffix": ""
+          "value": "12"
         },
         {
           "label": "Reusable transformation patterns codified",
-          "value": "5",
-          "numeric": 5,
-          "suffix": ""
+          "value": "5"
         }
       ],
       "tech": [
@@ -1121,21 +1101,15 @@ export const portfolio: PortfolioData = {
       "metrics": [
         {
           "label": "Cutover downtime",
-          "value": "<30 min",
-          "numeric": 30,
-          "suffix": " min"
+          "value": "<30 min"
         },
         {
           "label": "Reporting latency reduction",
-          "value": "40%",
-          "numeric": 40,
-          "suffix": "%"
+          "value": "40%"
         },
         {
           "label": "Uptime SLA adherence",
-          "value": "99.95%",
-          "numeric": 99.95,
-          "suffix": "%"
+          "value": "99.95%"
         }
       ],
       "tech": [
@@ -1167,39 +1141,27 @@ export const portfolio: PortfolioData = {
       "metrics": [
         {
           "label": "Delivery timelines cut via GenAI accelerators",
-          "value": "50%",
-          "numeric": 50,
-          "suffix": "%"
+          "value": "50%"
         },
         {
           "label": "Migrated to GCP under HIPAA",
-          "value": "500 TB",
-          "numeric": 500,
-          "suffix": " TB"
+          "value": "500 TB"
         },
         {
           "label": "ETL performance boost",
-          "value": "30%",
-          "numeric": 30,
-          "suffix": "%"
+          "value": "30%"
         },
         {
           "label": "Data sources on real-time streaming",
-          "value": "50+",
-          "numeric": 50,
-          "suffix": "+"
+          "value": "50+"
         },
         {
           "label": "Programs adopting reusable framework",
-          "value": "10+",
-          "numeric": 10,
-          "suffix": "+"
+          "value": "10+"
         },
         {
           "label": "Engineers mentored to senior roles",
-          "value": "5",
-          "numeric": 5,
-          "suffix": ""
+          "value": "5"
         }
       ],
       "tech": [
@@ -1233,39 +1195,27 @@ export const portfolio: PortfolioData = {
       "metrics": [
         {
           "label": "Annual infrastructure savings",
-          "value": "$1M+",
-          "numeric": 1,
-          "suffix": "M+"
+          "value": "$1M+"
         },
         {
           "label": "Daily records, zero data loss",
-          "value": "1B+",
-          "numeric": 1,
-          "suffix": "B+"
+          "value": "1B+"
         },
         {
           "label": "Speed & efficiency improvement",
-          "value": "25%",
-          "numeric": 25,
-          "suffix": "%"
+          "value": "25%"
         },
         {
           "label": "Transactional throughput",
-          "value": "30M/day",
-          "numeric": 30,
-          "suffix": "M/day"
+          "value": "30M/day"
         },
         {
           "label": "SLA adherence",
-          "value": "99.5%",
-          "numeric": 99.5,
-          "suffix": "%"
+          "value": "99.5%"
         },
         {
           "label": "Release cycles cut via IaC",
-          "value": "50%",
-          "numeric": 50,
-          "suffix": "%"
+          "value": "50%"
         }
       ],
       "tech": [
@@ -1321,27 +1271,19 @@ export const portfolio: PortfolioData = {
       "metrics": [
         {
           "label": "ETL pipelines built",
-          "value": "20+",
-          "numeric": 20,
-          "suffix": "+"
+          "value": "20+"
         },
         {
           "label": "Records processed daily",
-          "value": "5M+",
-          "numeric": 5,
-          "suffix": "M+"
+          "value": "5M+"
         },
         {
           "label": "Defect rate reduction",
-          "value": "25%",
-          "numeric": 25,
-          "suffix": "%"
+          "value": "25%"
         },
         {
           "label": "Pipeline dev time cut",
-          "value": "35%",
-          "numeric": 35,
-          "suffix": "%"
+          "value": "35%"
         }
       ],
       "tech": [
@@ -1369,15 +1311,11 @@ export const portfolio: PortfolioData = {
       "metrics": [
         {
           "label": "Legacy workstreams triaged",
-          "value": "12",
-          "numeric": 12,
-          "suffix": ""
+          "value": "12"
         },
         {
           "label": "Reusable patterns codified",
-          "value": "5",
-          "numeric": 5,
-          "suffix": ""
+          "value": "5"
         }
       ],
       "tech": [
@@ -1413,27 +1351,19 @@ export const portfolio: PortfolioData = {
       "metrics": [
         {
           "label": "Annual infra savings",
-          "value": "$1M+",
-          "numeric": 1,
-          "suffix": "M+"
+          "value": "$1M+"
         },
         {
           "label": "Daily records, zero loss",
-          "value": "1B+",
-          "numeric": 1,
-          "suffix": "B+"
+          "value": "1B+"
         },
         {
           "label": "Efficiency improvement",
-          "value": "25%",
-          "numeric": 25,
-          "suffix": "%"
+          "value": "25%"
         },
         {
           "label": "Release cycles cut",
-          "value": "50%",
-          "numeric": 50,
-          "suffix": "%"
+          "value": "50%"
         }
       ],
       "tech": [
@@ -1470,27 +1400,19 @@ export const portfolio: PortfolioData = {
       "metrics": [
         {
           "label": "Delivery timelines cut",
-          "value": "50%",
-          "numeric": 50,
-          "suffix": "%"
+          "value": "50%"
         },
         {
           "label": "Migrated under HIPAA",
-          "value": "500 TB",
-          "numeric": 500,
-          "suffix": " TB"
+          "value": "500 TB"
         },
         {
           "label": "Sources streamed real-time",
-          "value": "50+",
-          "numeric": 50,
-          "suffix": "+"
+          "value": "50+"
         },
         {
           "label": "Data accuracy",
-          "value": "100%",
-          "numeric": 100,
-          "suffix": "%"
+          "value": "100%"
         }
       ],
       "tech": [
@@ -1527,21 +1449,15 @@ export const portfolio: PortfolioData = {
       "metrics": [
         {
           "label": "Cutover downtime",
-          "value": "<30 min",
-          "numeric": 30,
-          "suffix": " min"
+          "value": "<30 min"
         },
         {
           "label": "Reporting latency reduction",
-          "value": "40%",
-          "numeric": 40,
-          "suffix": "%"
+          "value": "40%"
         },
         {
           "label": "Uptime SLA",
-          "value": "99.95%",
-          "numeric": 99.95,
-          "suffix": "%"
+          "value": "99.95%"
         }
       ],
       "tech": [
@@ -1577,27 +1493,19 @@ export const portfolio: PortfolioData = {
       "metrics": [
         {
           "label": "Data migrated",
-          "value": "500+ TiB",
-          "numeric": 500,
-          "suffix": "+ TiB"
+          "value": "500+ TiB"
         },
         {
           "label": "ETL workflows, zero loss",
-          "value": "200+",
-          "numeric": 200,
-          "suffix": "+"
+          "value": "200+"
         },
         {
           "label": "Manual refactoring cut",
-          "value": "40%",
-          "numeric": 40,
-          "suffix": "%"
+          "value": "40%"
         },
         {
           "label": "Uptime",
-          "value": "99.9%",
-          "numeric": 99.9,
-          "suffix": "%"
+          "value": "99.9%"
         }
       ],
       "tech": [
@@ -1634,39 +1542,27 @@ export const portfolio: PortfolioData = {
       "metrics": [
         {
           "label": "Documents in production RAG",
-          "value": "50M+",
-          "numeric": 50,
-          "suffix": "M+"
+          "value": "50M+"
         },
         {
           "label": "Grounded answer accuracy",
-          "value": "95%",
-          "numeric": 95,
-          "suffix": "%"
+          "value": "95%"
         },
         {
           "label": "Tier-1 ticket deflection",
-          "value": "60%",
-          "numeric": 60,
-          "suffix": "%"
+          "value": "60%"
         },
         {
           "label": "Analyst productivity",
-          "value": "3x",
-          "numeric": 3,
-          "suffix": "×"
+          "value": "3x"
         },
         {
           "label": "p95 latency (research assistant)",
-          "value": "<1.5s",
-          "numeric": 1.5,
-          "suffix": "s"
+          "value": "<1.5s"
         },
         {
           "label": "CSAT",
-          "value": ">4.3/5",
-          "numeric": 4.3,
-          "suffix": "/5"
+          "value": ">4.3/5"
         }
       ],
       "tech": [
@@ -1698,19 +1594,19 @@ export const portfolio: PortfolioData = {
     }
   ],
   "headlineMetrics": [
-    { "label": "Cost savings delivered", "value": "$2M+", "numeric": 2, "prefix": "$", "suffix": "M+", "source": "Schwab, HCA, NRG, Wiley", "groups": ["Cost"] },
-    { "label": "Cloud migration orchestrated", "value": "500+ TiB", "numeric": 500, "suffix": "+ TiB", "source": "Snowflake → BigQuery", "groups": ["Scale"] },
-    { "label": "Events streamed daily", "value": "1B+", "numeric": 1, "suffix": "B+", "source": "Charles Schwab", "groups": ["Scale"] },
-    { "label": "Documents in production RAG", "value": "50M+", "numeric": 50, "suffix": "M+", "source": "John Wiley & Sons", "groups": ["Scale", "AI"] },
-    { "label": "System uptime", "value": "99.9%", "numeric": 99.9, "suffix": "%", "source": "Production platforms", "groups": ["Reliability"] },
-    { "label": "Data accuracy under HIPAA", "value": "100%", "numeric": 100, "suffix": "%", "source": "HCA Healthcare", "groups": ["Reliability"] },
-    { "label": "Cross-cloud cutover downtime", "value": "<30 min", "numeric": 30, "prefix": "<", "suffix": " min", "source": "NRG Energy", "groups": ["Reliability"] },
-    { "label": "Grounded RAG accuracy", "value": "95%", "numeric": 95, "suffix": "%", "source": "RAGAS + human review", "groups": ["AI"] },
-    { "label": "Tier-1 ticket deflection", "value": "60%", "numeric": 60, "suffix": "%", "source": "Multi-turn agent", "groups": ["AI"] },
-    { "label": "Analyst productivity", "value": "3×", "numeric": 3, "suffix": "×", "source": "Research assistant", "groups": ["AI"] },
-    { "label": "Manual refactoring cut", "value": "40%", "numeric": 40, "suffix": "%", "source": "GenAI schema mapping", "groups": ["AI", "Cost"] },
-    { "label": "Release cycles cut", "value": "50%", "numeric": 50, "suffix": "%", "source": "Terraform IaC", "groups": ["Cost", "Reliability"] },
-    { "label": "Years across data & AI", "value": "11+", "numeric": 11, "suffix": "+", "source": "2015 — present", "groups": ["Scale"] }
+    { "label": "Cost savings delivered", "value": "$2M+", "source": "Schwab, HCA, NRG, Wiley", "groups": ["Cost"] },
+    { "label": "Cloud migration orchestrated", "value": "500+ TiB", "source": "Snowflake → BigQuery", "groups": ["Scale"] },
+    { "label": "Events streamed daily", "value": "1B+", "source": "Charles Schwab", "groups": ["Scale"] },
+    { "label": "Documents in production RAG", "value": "50M+", "source": "John Wiley & Sons", "groups": ["Scale", "AI"] },
+    { "label": "System uptime", "value": "99.9%", "source": "Production platforms", "groups": ["Reliability"] },
+    { "label": "Data accuracy under HIPAA", "value": "100%", "source": "HCA Healthcare", "groups": ["Reliability"] },
+    { "label": "Cross-cloud cutover downtime", "value": "<30 min", "source": "NRG Energy", "groups": ["Reliability"] },
+    { "label": "Grounded RAG accuracy", "value": "95%", "source": "RAGAS + human review", "groups": ["AI"] },
+    { "label": "Tier-1 ticket deflection", "value": "60%", "source": "Multi-turn agent", "groups": ["AI"] },
+    { "label": "Analyst productivity", "value": "3×", "source": "Research assistant", "groups": ["AI"] },
+    { "label": "Manual refactoring cut", "value": "40%", "source": "GenAI schema mapping", "groups": ["AI", "Cost"] },
+    { "label": "Release cycles cut", "value": "50%", "source": "Terraform IaC", "groups": ["Cost", "Reliability"] },
+    { "label": "Years across data & AI", "value": "11+", "source": "2015 — present", "groups": ["Scale"] }
   ],
   "testimonials": [],
   "certifications": [

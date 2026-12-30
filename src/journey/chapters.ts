@@ -7,8 +7,8 @@
  */
 export type Era = 'legacy' | 'cloud' | 'ai'
 
-/** Matches the ACCENT map in src/data/scenes.ts — one hex per era, reused so the
- *  journey never invents a colour outside the site's existing token set. */
+/** One hex per era, taken from the site's existing token set so the journey never
+ *  invents a colour of its own. */
 export const ERA_COLOR: Record<Era, string> = {
   legacy: '#66696f',
   cloud: '#9b9ea4',

@@ -65,16 +65,12 @@
 @theme {
   /* ── Surfaces ──────────────────────────────────────────────────────────
      Night Foundry: cool-violet near-black. Elevation goes *lighter*, never
-     darker. Legacy token names (void/surface/panel) are kept because
-     ErrorBoundary, SectionSkeleton and ProjectCard still reference them. */
+     darker. `void` and `panel-edge` are older token names still used by
+     utility classes. */
   --color-paper: oklch(15% 0.014 265);
   --color-paper-2: oklch(18.5% 0.015 265);
   --color-paper-3: oklch(22% 0.016 265);
-  --color-ground: oklch(15% 0.014 265);
-  --color-ground-2: oklch(18.5% 0.015 265);
   --color-void: oklch(15% 0.014 265);
-  --color-surface: oklch(15% 0.014 265);
-  --color-panel: oklch(18.5% 0.015 265);
   --color-panel-edge: oklch(30% 0.012 265);
 
   /* ── Ink ───────────────────────────────────────────────────────────────
@@ -86,11 +82,9 @@
 
   /* Neutral ramp — the grayscale half of the palette, tinted toward the
      265° anchor so nothing reads as flat sRGB grey. */
-  --color-neutral-300: oklch(86% 0.008 262);
   --color-neutral-400: oklch(76% 0.009 262);
   --color-neutral-500: oklch(64% 0.010 262);
   --color-neutral-600: oklch(52% 0.011 263);
-  --color-neutral-700: oklch(40% 0.012 264);
   --color-neutral-800: oklch(30% 0.012 265);
 
   /* Rules — two weights. `rule` is the default hairline, `rule-2` is the
@@ -108,25 +102,14 @@
   --color-legacy: oklch(52% 0.011 263);
   --color-cloud: oklch(70% 0.009 262);
   --color-ai: oklch(76% 0.17 215);
-  --color-accent-200: oklch(93% 0.06 215);
   --color-accent-300: oklch(88% 0.10 215);
-  --color-accent-400: oklch(82% 0.14 215);
   --color-accent-500: oklch(76% 0.17 215);
-  --color-accent-600: oklch(68% 0.16 215);
-  --color-accent-700: oklch(58% 0.14 215);
   --color-accent-800: oklch(46% 0.11 215);
-  --color-accent-900: oklch(34% 0.08 215);
   --color-accent: oklch(76% 0.17 215);
   --color-accent-soft: oklch(82% 0.14 215);
   --color-accent-2: oklch(68% 0.16 18);
-  --color-success: oklch(78% 0.15 155);
   --color-focus: oklch(82% 0.14 215);
 
-  /* Emission — the apparatus is the only thing on the page that generates
-     light. Cards are *lit from within* at ≤6%; nothing else glows. */
-  --color-glow: oklch(80% 0.16 215 / 0.42);
-  --color-glow-2: oklch(80% 0.16 215 / 0.16);
-  --color-paper-emit: oklch(76% 0.17 215 / 0.045);
   /* Scrim between a plate and the copy set over it (arc tiles). */
   --color-paper-scrim: oklch(18.5% 0.015 265 / 0.84);
 
@@ -143,17 +126,9 @@
   /* One corner for every tile. */
   --radius-tile: 1.25rem;
 
-  --shadow-glow-cloud: 0 24px 60px -28px oklch(0% 0 0 / 0.55);
-  --shadow-glow-ai: 0 24px 60px -28px oklch(0% 0 0 / 0.55);
-  --shadow-glow-legacy: 0 24px 60px -28px oklch(0% 0 0 / 0.55);
-
-  --animate-pulse-slow: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-
-  /* Motion rhythm — shared by CSS + GSAP (src/lib/motion.ts) */
+  /* Motion rhythm for CSS transitions and animations */
   --dur-fast: 0.2s;
   --dur-reveal: 0.6s;
-  --dur-exit: 0.45s;
-  --dur-pulse: 4s;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-soft: cubic-bezier(0.32, 0.72, 0, 1);
 }
@@ -180,9 +155,6 @@ html.lenis body {
 }
 html.lenis.lenis-smooth {
   scroll-behavior: auto !important;
-}
-html.lenis.lenis-smooth [data-lenis-prevent] {
-  overscroll-behavior: contain;
 }
 html.lenis.lenis-stopped {
   overflow: hidden;
@@ -225,10 +197,8 @@ h4 {
    units that would otherwise be flattened. */
 .proper,
 abbr,
-[data-proper],
 h1 .proper,
 h2 .proper,
-.lede .proper,
 .stat__figure {
   text-transform: none;
 }
@@ -597,14 +567,10 @@ h2 .proper,
     background: oklch(76% 0.17 215 / 0.14);
   }
 }
-.chip[aria-disabled='true'] {
-  opacity: 0.45;
-  pointer-events: none;
-}
 
 /* ── Command palette ────────────────────────────────────────────────────
    The only modal on the page, so the only place a scrim exists. Fade + scale
-   on the toggle clock — DUR/EASE tokens, not a new verb, because a dialog
+   on the toggle clock — the CSS motion tokens, not a new verb, because a dialog
    opening is UI chrome, not a content reveal. `z-index: 500` is deliberately
    past everything else authored (the scroll-progress bar's 200 is the next
    highest) rather than "one more than the rail" — the one thing on the page

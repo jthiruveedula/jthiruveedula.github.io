@@ -11,14 +11,6 @@ export interface WordSpan {
   isAccent: boolean
 }
 
-/** Split text into words, preserving trailing spaces as non-breaking spaces. */
-export function splitWords(text: string): WordSpan[] {
-  return text.split(/(\s+)/).map((part) => ({
-    word: part,
-    isAccent: false,
-  }))
-}
-
 /** Split text into words and mark any occurrences of `accent` as accented. */
 export function splitWordsWithAccent(text: string, accent?: string | string[]): WordSpan[] {
   const accents = accent ? (Array.isArray(accent) ? accent : [accent]) : []
