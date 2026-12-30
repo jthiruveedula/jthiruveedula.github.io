@@ -259,7 +259,8 @@ export default function Timeline() {
           {MOST_RECENT_ROLE.end === 'present' ? (
             <p className="flex items-center gap-2.5">
               <LiveDot />
-              <span className="stat__label proper text-accent">Currently at {MOST_RECENT_ROLE.company}</span>
+              <span className="stat__label proper text-accent">Currently at {MOST_RECENT_ROLE.client?.startsWith('One of') ? 'a ' : ''}
+                {MOST_RECENT_ROLE.company}</span>
             </p>
           ) : null}
         </div>

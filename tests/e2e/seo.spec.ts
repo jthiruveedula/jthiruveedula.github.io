@@ -76,7 +76,7 @@ test.describe('first paint', () => {
 
     // The role a recruiter is scanning for still has to be on the first viewport;
     // in v6 it sits in the hero eyebrow above the figure rather than in the h1.
-    await expect(page.locator('#top .eyebrow')).toContainText('Data & AI Architect')
+    await expect(page.locator('#top .eyebrow')).toContainText('Forward Deployed AI Architect')
 
     await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
     await expect

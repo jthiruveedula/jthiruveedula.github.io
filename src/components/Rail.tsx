@@ -18,6 +18,7 @@ export const SECTIONS = [
   { id: 'top', label: 'Open' },
   { id: 'arc', label: 'Arc' },
   { id: 'ledger', label: 'Timeline' },
+  { id: 'live-ai', label: 'Now' },
   { id: 'systems', label: 'Systems' },
   { id: 'skills', label: 'Skills' },
   { id: 'index', label: 'Index' },
