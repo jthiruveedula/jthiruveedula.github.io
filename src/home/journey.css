@@ -1,16 +1,29 @@
-/* nav: brand, six links, theme */
-.jr-nav { margin-left:auto; min-width:0; }
-.jr-nav ul { list-style:none; display:flex; }
-.jr-nav a { display:flex; align-items:center; justify-content:center; min-height:44px; min-width:44px; padding:0 12px; text-decoration:none;
-  font-size:var(--fs-label); font-weight:var(--fw-label); color:var(--ink-2); border-bottom:var(--w-line) solid transparent; }
-.jr-nav a:hover { color:var(--ink); }
-.jr-nav a[aria-current] { color:var(--ink); border-bottom-color:var(--ai); }
-@media (max-width:699.98px) {
-  .jr-nav { order:3; flex:0 0 100%; margin:0; }
-  .jr-nav ul { justify-content:space-between; }
-  .jr-nav li { flex:1; }
-  .jr-nav a { padding:0; font-size:var(--fs-small); }
+/* Sticky header: name, section links, theme switch. Under 768 the links take a second row. */
+.op-top { position: sticky; top: 0; z-index: 40; }
+.op-top__row { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--s-5); max-width: var(--page-max); margin-inline: auto; padding-inline: var(--s-4); }
+.op-mark { order: 1; margin-right: auto; display: inline-flex; align-items: center; min-height: 44px; font-size: var(--t-small); font-weight: var(--w-bold); text-decoration: none; min-width: 0; max-width: calc(100% - 52px); overflow-wrap: anywhere; }
+.op-theme { order: 2; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: var(--rule-w) solid var(--ink); background: transparent; cursor: pointer; }
+.op-theme__sun, :root[data-theme="dark"] .op-theme__moon { display: none; }
+:root[data-theme="dark"] .op-theme__sun { display: block; }
+.jr-nav { order: 3; flex: 0 0 100%; min-width: 0; }
+.jr-nav ul { display: flex; flex-wrap: wrap; justify-content: space-between; margin: 0; padding: 0; list-style: none; }
+.jr-nav a { position: relative; display: flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; font-size: var(--t-small); text-decoration: none; white-space: nowrap; }
+@media (min-width: 360px) { .jr-nav ul { column-gap: 0.25rem; } }
+@media (hover: hover) { .jr-nav a:hover { text-decoration: underline; } }
+.jr-nav a[aria-current="true"] { font-weight: var(--w-bold); }
+.jr-nav a[aria-current="true"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: 4px; height: 4px; background: var(--ink); }
+@media (min-width: 768px) {
+  .op-top__row { min-height: 52px; padding-inline: var(--gutter-r); }
+  .jr-nav { order: 2; flex: 0 1 auto; }
+  .jr-nav ul { gap: var(--s-3); }
+  .op-theme { order: 3; }
 }
-/* the spine is complete at rest: nothing waits for scroll */
-html.motion .frame::before { background:var(--c); }
-.jr-track { display:none; }
+@media (min-width: 1024px) { .jr-nav ul { gap: var(--s-6); } }
+.jr-track { display: none; }
+@media print { .op-top { position: static; } }
+
+/* short screens (zoomed laptop, phone on its side): the header scrolls away */
+@media screen and (max-height: 500px) {
+  :root { --header-h: 0px; }
+  .op-top { position: static; }
+}

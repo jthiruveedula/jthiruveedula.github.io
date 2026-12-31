@@ -3,12 +3,9 @@
 > Forward Deployed AI Architect | GCP · BigQuery · Vertex AI · RAG · Agents | Legacy → Cloud → Enterprise AI
 > Dallas–Fort Worth (DFW), TX · Open to relocation · 50% travel
 
-Forward Deployed AI Architect with 11+ years taking Fortune 500 enterprises from legacy
-systems through cloud modernization to production GenAI. Delivered $2M+ in
-cost savings, 500+ TiB of cloud migrations, and 1B+ daily events at 99.9%
-uptime — then shipped private LLM applications serving 50M+ documents at 95%
-grounded accuracy. Strong on evaluation, guardrails, and governance: the work
-that turns a demo into a production system.
+Forward Deployed AI Architect, mid-2026 to now, building cited customer care
+answers at one of the largest US healthcare companies. Pipeline work since 2015,
+from legacy systems to cloud to enterprise AI.
 
 Site: https://jthiruveedula.github.io/
 Resume: https://jthiruveedula.github.io/resume.html
@@ -17,26 +14,26 @@ GitHub: https://github.com/jthiruveedula
 
 ## Featured projects
 
-### GenAI COBOL → Cloud Code Translation (Definity)
-Decades of mainframe business logic, translated to governed cloud pipelines by LLMs.
-Metrics: 12 legacy workstreams triaged · 5 reusable patterns codified
+### Cited customer care answers (one of the largest US healthcare companies, mid-2026 to now)
+SharePoint content and articles in a Gemini Enterprise data store, summarised by an LLM,
+with Model Armor checks on the question and the answer. Agents are built on Google ADK.
 
-### Multi-Petabyte Hadoop/Teradata → GCP Migration (Charles Schwab)
-1B+ daily records moved to cloud with zero data loss at a Fortune 500 brokerage.
-Metrics: $1M+ annual infra savings · 1B+ daily records, zero loss · 25% efficiency improvement · 50% release cycles cut
+### Search and agents (John Wiley & Sons, 2025 to 2026)
+RAG search and customer care and research agents over 50M+ documents, built with Wiley's engineers.
+95% answer accuracy on stratified evaluation.
 
-### HIPAA Real-Time Streaming & GenAI Accelerators (HCA Healthcare)
-50+ healthcare data sources streaming in real time under full audit governance.
-Metrics: 50% delivery timelines cut · 500 TB migrated under HIPAA · 50+ sources streamed real-time · 100% data accuracy
+### Snowflake to BigQuery (John Wiley & Sons, 2025 to 2026)
+500+ TiB warehouse move.
 
-### AWS → GCP Cross-Cloud Migration (NRG Energy)
-Phased cross-cloud cutover with under 30 minutes of downtime.
-Metrics: <30 min cutover downtime · 40% reporting latency reduction · 99.95% uptime SLA
+### COBOL to cloud code translation (Definity, 2024 to 2025)
+Designed an LLM pipeline with a test that scores each translation for meaning before it ships.
+Four-month migration, 12 workstreams.
 
-### 500+ TiB Snowflake → BigQuery Modernization (John Wiley & Sons)
-GenAI-accelerated schema mapping and SQL translation at half a petabyte scale.
-Metrics: 500+ TiB data migrated · 200+ ETL workflows, zero loss · 40% manual refactoring cut · 99.9% uptime
+### AWS to GCP (NRG Energy, 2024)
+An AWS data lake moved to Databricks on GCP, one reversible phase at a time.
 
-### Private LLM Research Assistant & Agent Platform (John Wiley & Sons)
-RAG over 50M+ documents at 95% grounded accuracy, plus agents deflecting 60% of tier-1 tickets.
-Metrics: 50M+ documents in production RAG · 95% grounded answer accuracy · 60% tier-1 ticket deflection · 3x analyst productivity
+### HIPAA-protected data to Google Cloud (HCA Healthcare, 2022-24)
+500 TB, hands-on across design and delivery.
+
+### Hadoop and Teradata to BigQuery (Charles Schwab, 2019-22)
+One engineer on a larger team. 1B+ daily records.
