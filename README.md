@@ -63,6 +63,7 @@ npm run dev        # http://localhost:3000
 | `npm run test:e2e:all` | Runs Playwright on desktop and mobile Chromium |
 
 The first test run on a new machine needs `npx playwright install chromium`.
+The Playwright config is in `tests/`: use the `npm run test:e2e*` scripts, or pass `-c tests/playwright.config.ts`.
 
 ## Stack
 
@@ -82,17 +83,17 @@ The first test run on a new machine needs `npx playwright install chromium`.
 index.html               Main page entry
 journey/index.html       3D career journey entry (a separate page)
 src/
-  home/                  Main page: one HTML, CSS and JS file per scene
+  home/                  Main page: one folder per scene, plus shared/
   journey/               The 3D skyline and its chapters
   data/portfolio.ts      Career facts used by the 3D journey
   components/, lib/      Shared pieces of the journey
   styles/globals.css     Journey design tokens
 scripts/                 Page assembly, sitemap date, project board sync
 public/                  Résumé, link preview image, robots.txt, llms.txt
-tests/e2e/               Browser tests
+tests/                   Playwright config and browser tests (e2e/)
 ```
 
-**To change the main page,** edit the scene files in `src/home/`. The story runs in order: `opening`, `legacy`, `cloud`, `ai`, `closing`. `journey.html` holds the shared menu, icons and dialog. `scripts/assemble-home.mjs` joins them into `index.html` at build time.
+**To change the main page,** edit the scene folders in `src/home/`. The story runs in order: `opening`, `legacy`, `cloud`, `ai`, `closing`. `journey/journey.html` holds the shared menu, icons and dialog. `scripts/assemble-home.mjs` joins them into `index.html` at build time.
 
 Some facts are repeated by hand. When one changes, update these too:
 

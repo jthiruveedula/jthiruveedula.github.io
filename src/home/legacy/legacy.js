@@ -1,4 +1,4 @@
-import { OP } from './base.js'
+import { OP } from '../shared/base.js'
 
 OP.scene('legacy', function ({ gsap, ScrollTrigger, reduced, root }) {
   if (reduced) return function () {};

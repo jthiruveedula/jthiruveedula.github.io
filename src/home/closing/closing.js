@@ -1,4 +1,4 @@
-import { OP } from './base.js'
+import { OP } from '../shared/base.js'
 
 OP.scene('closing', function ({ gsap, ScrollTrigger, reduced, root }) {
   var button = root.querySelector('.cz-reveal'), live = root.querySelector('.cz-live'), ac = new AbortController();

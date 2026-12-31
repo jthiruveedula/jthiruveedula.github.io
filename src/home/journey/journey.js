@@ -1,4 +1,4 @@
-import { OP } from './base.js'
+import { OP } from '../shared/base.js'
 
 OP.scene('journey', function () {
   var links = Array.prototype.slice.call(document.querySelectorAll('.jr-nav a'));

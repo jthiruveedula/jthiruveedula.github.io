@@ -1,4 +1,4 @@
-import { OP } from './base.js'
+import { OP } from '../shared/base.js'
 
 OP.scene('ai', function ({ gsap, ScrollTrigger, reduced, root }) {
   /* everything is drawn at rest; motion only replays how it got there */
