@@ -2,7 +2,6 @@ import { defineConfig, devices } from '@playwright/test'
 
 export default defineConfig({
   testDir: './tests/e2e',
-  // These cover the page that version 8 replaced. They are kept on disk and not run.
   fullyParallel: true,
   // The Sequence hero adds several viewports of scroll ahead of the rest of the page,
   // so scroll-driven specs need more than the 30s default.

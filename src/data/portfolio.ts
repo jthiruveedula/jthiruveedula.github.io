@@ -1061,7 +1061,7 @@ export const portfolio: PortfolioData = {
       "summary": "GenAI-powered mainframe modernization for an insurance carrier — translating COBOL-era logic into governed cloud pipelines.",
       "highlights": [
         "Ran discovery across 12 COBOL/legacy workstreams to prioritize migration sequencing by risk and value.",
-        "Designed an LLM pipeline that turns COBOL into BigQuery SQL, Composer DAGs and Dataproc pipelines, with a test that scores each translation for meaning before it ships.",
+        "Designed an LLM pipeline that turns translated COBOL into BigQuery SQL, Composer DAGs and Dataproc pipelines, with a test that scores each translation for meaning before it ships.",
         "Designed high-throughput PySpark + BigQuery + Pub/Sub pipelines for batch and real-time streaming; refactored legacy logic into modern, audit-ready, anomaly-resistant patterns with data-quality gates.",
         "Mentored the customer engineering team on AI-assisted modernization; codified 5 reusable transformation patterns into the internal platform playbook."
       ],
@@ -1192,9 +1192,9 @@ export const portfolio: PortfolioData = {
       "start": "2019-04",
       "end": "2022-08",
       "era": "cloud",
-      "summary": "One engineer on a larger team for a multi-petabyte Hadoop/Teradata → GCP migration processing 1B+ daily records with zero data loss, delivering $1M+ annual savings.",
+      "summary": "Led multi-petabyte Hadoop/Teradata → GCP migration processing 1B+ daily records with zero data loss, delivering $1M+ annual savings.",
       "highlights": [
-        "Worked on a larger team moving multi-petabyte data from legacy Hadoop/Teradata to GCP, improving system speed and operational efficiency 25%; delivered $1M+ annual infrastructure savings via FinOps cost optimization.",
+        "Led multi-petabyte migration from legacy Hadoop/Teradata to GCP, improving system speed and operational efficiency 25%; delivered $1M+ annual infrastructure savings via FinOps cost optimization.",
         "Rewrote and optimized ETL workflows with PySpark and Talend processing 1B+ daily records with zero data loss; standardized CDC patterns cutting pipeline dev time 40%.",
         "Built high-throughput transactional framework (PySpark + Qlik Replicate) processing 30M records/day at 99.5% SLA adherence; automated monitoring cut data errors 15%.",
         "Established IaC with Terraform + Bitbucket + Bamboo for metadata-driven BigQuery deployments, cutting release cycles 50%; featured in Free Press Journal (May 2025) for cloud-native frameworks adopted across 10+ enterprise programs."
