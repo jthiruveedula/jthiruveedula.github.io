@@ -13,7 +13,8 @@
     "test:e2e:chrome": "playwright test --project=chromium",
     "test:e2e:mobile": "playwright test --project=mobile",
     "test:e2e:all": "playwright test --project=chromium --project=mobile",
-    "prebuild": "node scripts/stamp-sitemap.mjs"
+    "prebuild": "node scripts/stamp-sitemap.mjs && node scripts/generate-resume.mjs",
+    "resume:check": "node scripts/generate-resume.mjs --check"
   },
   "dependencies": {
     "gsap": "^3.13.0",
