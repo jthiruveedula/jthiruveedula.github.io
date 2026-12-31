@@ -978,11 +978,11 @@ export const portfolio: PortfolioData = {
       "start": "2025-05",
       "end": "2026-06",
       "era": "ai",
-      "summary": "Embedded with Wiley leadership to ship private LLM applications end-to-end and deliver a 500+ TiB Snowflake→BigQuery modernization with GenAI-accelerated tooling.",
+      "summary": "Embedded with Wiley leadership to ship private LLM applications end-to-end and deliver a ~150 TB Snowflake→BigQuery modernization with GenAI-accelerated tooling.",
       "highlights": [
         "Architected production RAG over 50M+ enterprise documents (Vertex AI Vector Search + Pinecone, hybrid retrieval + cross-encoder reranking, grounded citations, multi-agent orchestration with MCP tool interoperability) — 95% answer accuracy on stratified eval (RAGAS faithfulness + human review), 3x analyst productivity, p95 <1.5s; shipped for CXO-level executive reporting.",
         "Built multi-turn customer service agent with tool-use (order lookup, policy retrieval, ticket routing), PI-redaction guardrails, and A/B routing across GPT-5 / Gemini 3.5 Flash / Gemini 3.5 Pro / Claude Sonnet 5 / Claude Opus 5 — 60% tier-1 ticket deflection, p95 <2s, >4.3/5 CSAT; deployed in-VPC behind Wiley SSO/SAML with full audit logging.",
-        "Orchestrated 500+ TiB Snowflake → BigQuery migration with GenAI-accelerated schema-mapping and SQL translation — 40% reduction in manual refactoring, zero data loss across 200+ ETL workflows on Cloud Composer + Dataflow.",
+        "Orchestrated ~150 TB Snowflake → BigQuery migration with GenAI-accelerated schema-mapping and SQL translation — 40% reduction in manual refactoring, zero data loss across 200+ ETL workflows on Cloud Composer + Dataflow.",
         "Built LLMOps platform: prompt versioning + eval harness (LangSmith, RAGAS, LLM-as-judge), LoRA fine-tuning for GPT-5/Gemini/PaLM, MLflow model registry, and hallucination/drift observability (Langfuse, Arize Phoenix); enforced VPC-SC, CMEK, zero data-exfiltration on Kubernetes with GPU-accelerated compute.",
         "Redesigned dimensional model, partitioning/clustering, and SCD2 patterns for the 50M+ document corpus; standardized CDC patterns and data-quality gates delivering 99.9% uptime with audit-ready lineage.",
         "Codified reusable RAG + agent patterns adopted by 3 downstream programs; routed 2 model failure modes to the vendor roadmap; automated CI/CD via GitHub Actions; mentored 4 engineers."
@@ -990,7 +990,7 @@ export const portfolio: PortfolioData = {
       "metrics": [
         {
           "label": "Snowflake → BigQuery migrated",
-          "value": "500+ TiB"
+          "value": "~150 TB"
         },
         {
           "label": "Documents in production RAG",
@@ -1140,7 +1140,7 @@ export const portfolio: PortfolioData = {
       "summary": "Delivered HIPAA-governed cloud modernization and real-time streaming at healthcare scale, seeding GenAI accelerators adopted across 10+ programs.",
       "highlights": [
         "Developed custom Generative AI accelerators automating legacy Talend ETL + SQL → PySpark conversion — 50% cut in project delivery timelines; codified as a reusable framework adopted across 10+ programs.",
-        "Migrated 500 TB of on-premise warehouses and data lakes to GCP under HIPAA compliance; reduced infrastructure costs and boosted ETL performance 30%.",
+        "Migrated 500 TiB of on-premise warehouses and data lakes to GCP under HIPAA compliance; reduced infrastructure costs and boosted ETL performance 30%.",
         "Architected real-time streaming with Kafka and Pub/Sub for 50+ data sources, ensuring 100% data accuracy and audit compliance under healthcare governance; built Power BI dashboards for executive reporting.",
         "Led high-level design reviews, standardized AI-assisted coding tools across the engineering team, and mentored 5 junior engineers to senior roles."
       ],
@@ -1151,7 +1151,7 @@ export const portfolio: PortfolioData = {
         },
         {
           "label": "Migrated to GCP under HIPAA",
-          "value": "500 TB"
+          "value": "500 TiB"
         },
         {
           "label": "ETL performance boost",
@@ -1192,9 +1192,9 @@ export const portfolio: PortfolioData = {
       "start": "2019-04",
       "end": "2022-08",
       "era": "cloud",
-      "summary": "Led multi-petabyte Hadoop/Teradata → GCP migration processing 1B+ daily records with zero data loss, delivering $1M+ annual savings.",
+      "summary": "Led a 250 TB Hadoop/Teradata → GCP migration processing 1B+ daily records with zero data loss, delivering $1M+ annual savings.",
       "highlights": [
-        "Led multi-petabyte migration from legacy Hadoop/Teradata to GCP, improving system speed and operational efficiency 25%; delivered $1M+ annual infrastructure savings via FinOps cost optimization.",
+        "Led a 250 TB migration from legacy Hadoop/Teradata to GCP, improving system speed and operational efficiency 25%; delivered $1M+ annual infrastructure savings via FinOps cost optimization.",
         "Rewrote and optimized ETL workflows with PySpark and Talend processing 1B+ daily records with zero data loss; standardized CDC patterns cutting pipeline dev time 40%.",
         "Built high-throughput transactional framework (PySpark + Qlik Replicate) processing 30M records/day at 99.5% SLA adherence; automated monitoring cut data errors 15%.",
         "Established IaC with Terraform + Bitbucket + Bamboo for metadata-driven BigQuery deployments, cutting release cycles 50%; featured in Free Press Journal (May 2025) for cloud-native frameworks adopted across 10+ enterprise programs."
@@ -1348,11 +1348,11 @@ export const portfolio: PortfolioData = {
     {
       "id": "schwab-hadoop-teradata-gcp",
       "shift": { "from": "Hadoop + Teradata", "to": "GCP · BigQuery" },
-      "name": "Multi-Petabyte Hadoop/Teradata → GCP Migration",
+      "name": "250 TB Hadoop/Teradata → GCP Migration",
       "client": "Charles Schwab",
       "era": "cloud",
       "tagline": "1B+ daily records moved to cloud with zero data loss at a Fortune 500 brokerage",
-      "description": "Led a multi-petabyte migration from legacy Hadoop/Teradata to GCP with rewritten PySpark/Talend ETL, standardized CDC patterns, a 30M records/day transactional framework, and metadata-driven IaC deployments — later featured in Free Press Journal for frameworks adopted across 10+ enterprise programs.",
+      "description": "Led a 250 TB migration from legacy Hadoop/Teradata to GCP with rewritten PySpark/Talend ETL, standardized CDC patterns, a 30M records/day transactional framework, and metadata-driven IaC deployments — later featured in Free Press Journal for frameworks adopted across 10+ enterprise programs.",
       "before": "Legacy Hadoop/Teradata estate with slow, costly ETL, hand-rolled deployments, and no standardized CDC — 1B+ daily records at risk during any change.",
       "after": "25% faster and more efficient on GCP, $1M+ annual savings, zero data loss on 1B+ daily records, 99.5% SLA on 30M/day transactions, release cycles cut 50% via Terraform IaC.",
       "tradeoff": "The $1M+ in annual savings was driven mainly by infrastructure cost — compute, storage, and licensing — rather than headcount, the direct payoff of moving 1B+ daily records off Hadoop/Teradata's cost structure onto GCP.",
@@ -1387,7 +1387,7 @@ export const portfolio: PortfolioData = {
       ],
       "flow": "stream",
       "stages": [
-        { "step": 1, "kind": "Source", "title": "Hadoop + Teradata", "detail": "Multi-petabyte legacy estate" },
+        { "step": 1, "kind": "Source", "title": "Hadoop + Teradata", "detail": "250 TB legacy estate" },
         { "step": 2, "kind": "Capture", "title": "Qlik Replicate CDC", "detail": "Standardized change-capture" },
         { "step": 3, "kind": "Transform", "title": "PySpark + Talend rewrite", "detail": "1B+ daily records, zero loss" },
         { "step": 4, "kind": "Process", "title": "Dataproc + Dataflow", "detail": "30M records/day at 99.5% SLA" },
@@ -1401,8 +1401,8 @@ export const portfolio: PortfolioData = {
       "client": "HCA Healthcare",
       "era": "cloud",
       "tagline": "50+ healthcare data sources streaming in real time under full audit governance",
-      "description": "Real-time Kafka + Pub/Sub streaming architecture for 50+ healthcare data sources with 100% data accuracy under HIPAA governance, alongside custom GenAI accelerators that automated Talend ETL + SQL → PySpark conversion and a 500 TB on-prem → GCP migration.",
-      "before": "Legacy Talend ETL and 500 TB of on-prem warehouses; 50+ sources needed real-time integration under strict HIPAA audit constraints.",
+      "description": "Real-time Kafka + Pub/Sub streaming architecture for 50+ healthcare data sources with 100% data accuracy under HIPAA governance, alongside custom GenAI accelerators that automated Talend ETL + SQL → PySpark conversion and a 500 TiB on-prem → GCP migration.",
+      "before": "Legacy Talend ETL and 500 TiB of on-prem warehouses; 50+ sources needed real-time integration under strict HIPAA audit constraints.",
       "after": "GenAI accelerators cut delivery timelines 50% and were adopted by 10+ programs; 50+ sources streaming with 100% data accuracy; ETL performance up 30% on GCP.",
       "tradeoff": "TODO(jagadeesh): what was rejected and why — see issue #206 (\"100% data accuracy\" against what ground truth, measured how? a sanitized before/after of what the GenAI accelerator automated?)",
       "ownership": "Associate Data Architect on this workstream, hands-on across design and delivery of the streaming architecture and the GenAI accelerators, not review-only.",
@@ -1413,7 +1413,7 @@ export const portfolio: PortfolioData = {
         },
         {
           "label": "Migrated under HIPAA",
-          "value": "500 TB"
+          "value": "500 TiB"
         },
         {
           "label": "Sources streamed real-time",
@@ -1439,7 +1439,7 @@ export const portfolio: PortfolioData = {
         { "step": 1, "kind": "Source", "title": "50+ clinical sources", "detail": "On-prem warehouses and data lakes" },
         { "step": 2, "kind": "Stream", "title": "Kafka + Pub/Sub", "detail": "Real-time ingestion, 100% accuracy" },
         { "step": 3, "kind": "Accelerate", "title": "GenAI conversion", "detail": "Talend ETL + SQL → PySpark" },
-        { "step": 4, "kind": "Target", "title": "GCP warehouse", "detail": "500 TB migrated, ETL 30% faster" },
+        { "step": 4, "kind": "Target", "title": "GCP warehouse", "detail": "500 TiB migrated, ETL 30% faster" },
         { "step": 5, "kind": "Serve", "title": "Power BI", "detail": "Executive reporting" }
       ]
     },
@@ -1489,20 +1489,20 @@ export const portfolio: PortfolioData = {
     },
     {
       "id": "wiley-snowflake-bigquery",
-      "shift": { "from": "Snowflake, 500+ TiB", "to": "BigQuery" },
-      "name": "500+ TiB Snowflake → BigQuery Modernization",
+      "shift": { "from": "Snowflake, ~150 TB", "to": "BigQuery" },
+      "name": "~150 TB Snowflake → BigQuery Modernization",
       "client": "John Wiley & Sons",
       "era": "ai",
-      "tagline": "GenAI-accelerated schema mapping and SQL translation at half a petabyte scale",
-      "description": "Discovery-led modernization of a 500+ TiB Snowflake estate onto BigQuery using a GenAI-accelerated schema-mapping and SQL-translation pipeline, with redesigned dimensional models, SCD2 and CDC standardization, and event-driven Pub/Sub + Dataflow telemetry pipelines.",
-      "before": "500+ TiB Snowflake estate with 200+ ETL workflows facing months of manual schema and SQL refactoring, with no tolerance for data loss.",
+      "tagline": "GenAI-accelerated schema mapping and SQL translation across ~150 TB",
+      "description": "Discovery-led modernization of a ~150 TB Snowflake estate onto BigQuery using a GenAI-accelerated schema-mapping and SQL-translation pipeline, with redesigned dimensional models, SCD2 and CDC standardization, and event-driven Pub/Sub + Dataflow telemetry pipelines.",
+      "before": "~150 TB Snowflake estate with 200+ ETL workflows facing months of manual schema and SQL refactoring, with no tolerance for data loss.",
       "after": "Manual refactoring cut 40% by GenAI tooling; zero data loss across 200+ workflows on Cloud Composer + Dataflow; 99.9% uptime with audit-ready lineage and 3x analyst throughput.",
       "tradeoff": "TODO(jagadeesh): what was rejected and why — see issue #206 (one schema-mapping case the GenAI tooling got wrong and how it was caught? verification method behind \"zero data loss across 200+ workflows\"?)",
       "ownership": "Engaged as Wiley's Forward Deployed AI Architect for this modernization — designed the migration and GenAI-accelerated schema-mapping pipeline; delivery execution ran alongside Wiley's own engineering team.",
       "metrics": [
         {
           "label": "Data migrated",
-          "value": "500+ TiB"
+          "value": "~150 TB"
         },
         {
           "label": "ETL workflows, zero loss",
@@ -1529,7 +1529,7 @@ export const portfolio: PortfolioData = {
       ],
       "flow": "batch",
       "stages": [
-        { "step": 1, "kind": "Source", "title": "Snowflake, 500+ TiB", "detail": "200+ ETL workflows" },
+        { "step": 1, "kind": "Source", "title": "Snowflake, ~150 TB", "detail": "200+ ETL workflows" },
         { "step": 2, "kind": "Map", "title": "GenAI schema mapping", "detail": "Manual refactoring cut 40%" },
         { "step": 3, "kind": "Orchestrate", "title": "Cloud Composer", "detail": "Zero data loss across workflows" },
         { "step": 4, "kind": "Stream", "title": "Pub/Sub + Dataflow", "detail": "Event-driven telemetry" },
@@ -1604,7 +1604,7 @@ export const portfolio: PortfolioData = {
   ],
   "headlineMetrics": [
     { "label": "Cost savings delivered", "value": "$2M+", "source": "Schwab, HCA, NRG, Wiley", "groups": ["Cost"] },
-    { "label": "Cloud migration orchestrated", "value": "500+ TiB", "source": "Snowflake → BigQuery", "groups": ["Scale"] },
+    { "label": "Cloud migration orchestrated", "value": "500+ TiB", "source": "HCA, Schwab and Wiley", "groups": ["Scale"] },
     { "label": "Events streamed daily", "value": "1B+", "source": "Charles Schwab", "groups": ["Scale"] },
     { "label": "Documents in production RAG", "value": "50M+", "source": "John Wiley & Sons", "groups": ["Scale", "AI"] },
     { "label": "System uptime", "value": "99.9%", "source": "Production platforms", "groups": ["Reliability"] },
@@ -1639,7 +1639,7 @@ export const portfolio: PortfolioData = {
       {
         "id": "cloud",
         "title": "Cloud Modernization",
-        "blurb": "Then the estates had to move. Petabytes lifted off Hadoop and Teradata onto GCP at brokerage, healthcare and energy scale — under HIPAA audit, with no tolerance for a lost row. The discipline that mattered was never speed. It was making a migration boring, reversible, and provable.",
+        "blurb": "Then the estates had to move. Hundreds of terabytes lifted off Hadoop and Teradata onto GCP at brokerage, healthcare and energy scale — under HIPAA audit, with no tolerance for a lost row. The discipline that mattered was never speed. It was making a migration boring, reversible, and provable.",
         "carry": "The evaluation and governance built for regulated data became the guardrails for LLMs."
       },
       {

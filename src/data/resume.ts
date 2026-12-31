@@ -86,7 +86,7 @@ export const resumeRoles: Record<string, ResumeRole> = {
     omitTech: ["GPT-5", "Gemini 3.5 Flash", "Gemini 3.5 Pro", "Claude Sonnet 5", "Claude Opus 5"],
     pod: {
       label: "Consulting Engagement",
-      text: "Embedded with Wiley platform &amp; editorial leadership to architect and deliver a 500+ TiB Snowflake→BigQuery modernization with GenAI-accelerated tooling.",
+      text: "Embedded with Wiley platform &amp; editorial leadership to architect and deliver a ~150 TB Snowflake→BigQuery modernization with GenAI-accelerated tooling.",
     },
     bullets: [
       {
@@ -94,7 +94,7 @@ export const resumeRoles: Record<string, ResumeRole> = {
         text: "Designed search and agents for customer care and research, delivered alongside Wiley's engineers: hybrid retrieval with reranking, ADK agents calling the RAG pipeline as a tool, MCP orchestration and A/B model routing. <b>95%</b> answer accuracy on stratified evaluation (stratified set, RAGAS, LLM-as-judge, human review).",
       },
       {
-        project: "Snowflake → BigQuery Migration · 500+ TiB",
+        project: "Snowflake → BigQuery Migration · ~150 TB",
         text: "Led discovery workshops with platform and editorial leadership; architected GenAI-accelerated schema-mapping and SQL-translation pipeline cutting manual refactoring <b>40%</b>; zero data loss across <b>200+ ETL workflows</b> on Cloud Composer + Dataflow.",
       },
       {
@@ -146,7 +146,7 @@ export const resumeRoles: Record<string, ResumeRole> = {
         text: "Built <b>Generative AI accelerators</b> automating Talend ETL + SQL → PySpark conversion — <b>50% cut</b> in delivery timelines; codified as reusable framework adopted across <b>10+ programs</b>.",
       },
       {
-        text: "Migrated <b>500 TB</b> on-prem warehouses &amp; data lakes to GCP under <b>HIPAA</b> compliance; reduced infra costs and boosted ETL performance <b>30%</b>.",
+        text: "Migrated <b>500 TiB</b> on-prem warehouses &amp; data lakes to GCP under <b>HIPAA</b> compliance; reduced infra costs and boosted ETL performance <b>30%</b>.",
       },
       {
         text: "Architected real-time streaming (Kafka + Pub/Sub) for <b>50+ data sources</b>; ensured <b>100% data accuracy</b> and audit compliance under healthcare governance.",
@@ -159,7 +159,7 @@ export const resumeRoles: Record<string, ResumeRole> = {
   "Charles Schwab": {
     bullets: [
       {
-        text: "Led multi-Petabyte <b>Hadoop/Teradata → GCP</b> migration; improved system speed &amp; efficiency <b>25%</b>; delivered <b>$1M+ annual</b> infra savings.",
+        text: "Led a <b>250 TB</b> <b>Hadoop/Teradata → GCP</b> migration; improved system speed &amp; efficiency <b>25%</b>; delivered <b>$1M+ annual</b> infra savings.",
       },
       {
         text: "Rewrote/optimized ETL with PySpark + Talend processing <b>1B+ daily records</b>, zero data loss; standardized CDC patterns cutting pipeline dev time <b>40%</b>.",
