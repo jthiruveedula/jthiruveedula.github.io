@@ -112,7 +112,7 @@ Some facts are repeated by hand. When one changes, update these too:
 
 ## Release and rollback
 
-1. Pull requests run lint, type checks, a build, size limits and browser tests.
+1. Pull requests run lint, type checks, a build, size limits and the browser tests their changes affect (`scripts/affected-specs.mjs`).
 2. Publishing a GitHub Release starts [`deploy.yml`](.github/workflows/deploy.yml). The tag must be `v` plus the version in `package.json`.
 3. The site goes live only after the build and tests pass.
 4. To go back, run [`rollback.yml`](.github/workflows/rollback.yml) with the version to restore. No new release is needed.
