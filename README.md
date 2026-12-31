@@ -18,7 +18,7 @@ flowchart LR
 
 | 500+ TiB | $2M+ | 1B+ | 50M+ |
 | :---: | :---: | :---: | :---: |
-| migrated from Snowflake to BigQuery | cost savings delivered | daily events at 99.9% uptime | documents behind private LLM apps |
+| migrated to the cloud across HCA, Schwab and Wiley | cost savings delivered | daily events at 99.9% uptime | documents behind private LLM apps |
 
 ### Current work
 
@@ -37,7 +37,7 @@ An agent built with Google's Agent Development Kit (ADK) also calls RAG pipeline
 | Project | Client | Result |
 | --- | --- | --- |
 | Private LLM research assistant and agent platform | John Wiley & Sons | RAG over 50M+ documents at 95% grounded accuracy, 60% tier-1 ticket deflection |
-| Snowflake to BigQuery modernization | John Wiley & Sons | 500+ TiB migrated, zero data loss across 200+ ETL workflows |
+| Snowflake to BigQuery modernization | John Wiley & Sons | ~150 TB migrated, zero data loss across 200+ ETL workflows |
 | COBOL to cloud code translation with GenAI | Definity | 12 legacy workstreams triaged, 5 reusable transformation patterns |
 | AWS to GCP migration | NRG Energy | Under 30 minutes of cutover downtime, reporting latency down 40% |
 | HIPAA real-time streaming and GenAI accelerators | HCA Healthcare | 50+ sources streaming in real time, delivery timelines cut 50% |

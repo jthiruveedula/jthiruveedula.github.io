@@ -45,7 +45,7 @@ export const chapters: Chapter[] = [
     years: '2019 – 2022',
     roles: 'Senior Data Engineer · Charles Schwab',
     title: 'Cloud at scale',
-    body: 'A multi-petabyte Hadoop/Teradata estate lifted to GCP — 1B+ daily records moved with zero data loss, $1M+ in annual savings, and release cycles cut in half. The towers get taller here, and a bridge spans from the old district into the new.',
+    body: 'A 250 TB Hadoop/Teradata estate lifted to GCP — 1B+ daily records moved with zero data loss, $1M+ in annual savings, and release cycles cut in half. The towers get taller here, and a bridge spans from the old district into the new.',
     metrics: [
       { label: 'Daily records, zero loss', value: '1B+' },
       { label: 'Annual infra savings', value: '$1M+' },
@@ -58,10 +58,10 @@ export const chapters: Chapter[] = [
     years: '2022 – 2024',
     roles: 'Associate Data Architect · HCA Healthcare',
     title: 'GenAI accelerators',
-    body: 'Custom GenAI accelerators automated legacy Talend/SQL to PySpark conversion, cutting delivery timelines 50% — alongside a 500 TB HIPAA-governed migration to GCP. The towers gain their first glowing crowns.',
+    body: 'Custom GenAI accelerators automated legacy Talend/SQL to PySpark conversion, cutting delivery timelines 50% — alongside a 500 TiB HIPAA-governed migration to GCP. The towers gain their first glowing crowns.',
     metrics: [
       { label: 'Delivery timelines cut', value: '50%' },
-      { label: 'Migrated under HIPAA', value: '500 TB' },
+      { label: 'Migrated under HIPAA', value: '500 TiB' },
     ],
   },
   {
