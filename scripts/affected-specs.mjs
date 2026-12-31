@@ -2,7 +2,8 @@
 // everything has to run, so any doubt or failure means the full suite.
 import { execFileSync } from 'node:child_process'
 
-const HOME = ['home', 'smoke', 'pwa', 'seo'] // every spec that opens /
+// journey.spec also opens /, but only for a link that home.spec checks too.
+const HOME = ['home', 'smoke', 'pwa', 'seo']
 
 // A file that matches no rule (shared code, config, workflows, anything new) runs everything.
 const RULES = [
