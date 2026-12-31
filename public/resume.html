@@ -284,6 +284,16 @@
   }
   .back { display: inline-flex; align-items: center; min-height: 44px; font-size: 0.9rem; }
 
+  /* Phones: stack the fixed columns so nothing runs past the screen. Print is untouched. */
+  @media screen and (max-width: 640px) {
+    .page { padding: 24px 16px; }
+    .ach { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid, .two-col { grid-template-columns: minmax(0, 1fr); }
+    .grid .row { flex-wrap: wrap; }
+    .role-head, .role-head .dates { flex-wrap: wrap; white-space: normal; }
+    header .contact a { display: inline-block; padding-block: 4px; }
+  }
+
   @media print {
     @page { size: letter; margin: 0.35in; }
     .back { display: none !important; }

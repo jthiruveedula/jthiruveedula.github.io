@@ -15,10 +15,16 @@ Resume: https://jthiruveedula.github.io/resume.html
 LinkedIn: https://www.linkedin.com/in/jagadeesh-thiruveedula
 GitHub: https://github.com/jthiruveedula
 
+## Current role
+
+Forward Deployed AI Architect at a US healthcare leader, 2026 to now.
+Internal AI for customer care: a knowledge assistant that answers with citations,
+and agents that use the right tool for the job.
+
 ## Featured projects
 
 ### GenAI COBOL → Cloud Code Translation (Definity)
-Decades of mainframe business logic, translated to governed cloud pipelines by LLMs.
+Design for an LLM pipeline that translates decades of mainframe business logic to governed cloud pipelines.
 Metrics: 12 legacy workstreams triaged · 5 reusable patterns codified
 
 ### 250 TB Hadoop/Teradata → GCP Migration (Charles Schwab)

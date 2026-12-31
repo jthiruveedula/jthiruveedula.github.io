@@ -3,7 +3,6 @@
 .lg-role { display:grid; gap:2px; line-height:var(--lh-snug); margin-bottom:var(--s3); }
 .lg-role b { font-weight:var(--fw-label); color:var(--c); }
 .lg-role span { font-size:var(--fs-label); color:var(--ink-2); }
-.lg-prose { line-height:var(--lh-body); max-width:40ch; text-wrap:pretty; }
 .lg-more { margin-top:var(--s2); }
 .lg-more summary { cursor:pointer; min-height:44px; padding-block:10px; font-weight:var(--fw-label); font-size:var(--fs-small); }
 .lg-more p { margin-top:var(--s2); font-size:var(--fs-small); color:var(--ink-2); max-width:48ch; padding-bottom:var(--s2); }
@@ -66,9 +65,9 @@
 /* the cut record leaves on the blue pipe and rejoins the spine */
 .lg-exit { position:relative; }
 .lg-exit__pipe { position:absolute; top:0; bottom:0; right:calc(100% * 2 / 29 - var(--w-pipe) / 2 + 3px);
-  left:calc(var(--spine-x) - var(--lane-start) - var(--w-rail) / 2);
-  border:solid var(--cloud); border-width:0 var(--w-pipe) var(--w-pipe) 0; border-bottom-right-radius:var(--elbow); transform-origin:right; }
-.lg-exit__pipe::after { content:""; position:absolute; left:0; top:calc(100% - var(--w-pipe)); width:var(--w-rail); height:calc(var(--scene-pad) + 2 * var(--w-pipe)); box-shadow:inset 1px 0 0 var(--hair), inset -1px 0 0 var(--hair); background:var(--cloud); z-index:2; }
+  left:calc(var(--spine-x) - var(--lane-start) - var(--w-rail) / 2); z-index:2;
+  border:solid var(--cloud); border-width:0 var(--w-pipe) calc(var(--w-rail) - 2px) 0; border-bottom-right-radius:var(--elbow); transform-origin:right; }
+.lg-exit__pipe::after { content:""; position:absolute; left:0; top:100%; width:var(--w-rail); height:calc(var(--scene-pad) + var(--w-pipe)); box-shadow:inset 1px 0 0 var(--hair), inset -1px 0 0 var(--hair); background:var(--cloud); z-index:2; }
 .lg-after { position:relative; padding:var(--s4) 15% var(--s4) 0; font-size:var(--fs-lede); line-height:var(--lh-snug); }
 
 @media (max-width:767.98px) {

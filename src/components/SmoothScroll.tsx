@@ -9,6 +9,22 @@ gsap.registerPlugin(ScrollTrigger)
 /** Sticky-header clearance for every programmatic jump (anchors, deep links). */
 const HEADER_OFFSET = 72
 
+const RESTORE_MAX_MS = 4000
+/** How long the restored position must stay put before it counts as settled. */
+const RESTORE_HOLD_MS = 1000
+const VISITOR_INPUT = ['wheel', 'touchstart', 'pointerdown', 'keydown'] as const
+
+/** Scroll position saved for a reload or a back/forward visit to this path, else 0. */
+function savedScroll(key: string): number {
+  const [nav] = performance.getEntriesByType('navigation') as PerformanceNavigationTiming[]
+  if (nav?.type !== 'reload' && nav?.type !== 'back_forward') return 0
+  try {
+    return Number(sessionStorage.getItem(key)) || 0
+  } catch {
+    return 0 // storage blocked
+  }
+}
+
 interface SmoothScrollProps {
   children: ReactNode
 }
@@ -57,12 +73,50 @@ export default function SmoothScroll({ children }: SmoothScrollProps) {
     // scroll nor resize — is the other.
     history.scrollRestoration = 'manual'
     const hash = window.location.hash
-    const raf = requestAnimationFrame(() => {
+    const scrollKey = `scroll:${window.location.pathname}`
+    const restoreY = hash ? 0 : savedScroll(scrollKey)
+    const restoreUntil = performance.now() + RESTORE_MAX_MS
+    let raf = 0
+    let heldSince = 0
+    // Manual restoration means the browser no longer puts a reloaded page back where it was, so do it here,
+    // once the page is tall enough. Late layout and ScrollTrigger refreshes can move it again, so keep
+    // correcting until the position holds. Any input from the visitor in the meantime wins.
+    const stopRestore = () => {
+      cancelAnimationFrame(raf)
+      for (const type of VISITOR_INPUT) window.removeEventListener(type, stopRestore)
+    }
+    const restore = () => {
+      const now = performance.now()
+      if (now > restoreUntil || (heldSince && now - heldSince > RESTORE_HOLD_MS)) return stopRestore()
+      raf = requestAnimationFrame(restore)
+      if (html.scrollHeight - window.innerHeight < restoreY) return
+      if (Math.abs(window.scrollY - restoreY) <= 2) {
+        heldSince ||= now
+        return
+      }
+      heldSince = 0
+      instance.resize()
+      instance.scrollTo(restoreY, { immediate: true, force: true })
+      ScrollTrigger.update()
+    }
+    raf = requestAnimationFrame(() => {
       if (hash && document.querySelector(hash)) {
         instance.scrollTo(hash, { immediate: true, offset: -HEADER_OFFSET })
       }
       ScrollTrigger.refresh()
+      if (restoreY) {
+        for (const type of VISITOR_INPUT) window.addEventListener(type, stopRestore, { passive: true })
+        restore()
+      }
     })
+    const saveScroll = () => {
+      try {
+        sessionStorage.setItem(scrollKey, String(Math.round(window.scrollY)))
+      } catch {
+        // storage blocked: a reload starts at the top
+      }
+    }
+    window.addEventListener('pagehide', saveScroll)
     const onLoad = () => ScrollTrigger.refresh()
     window.addEventListener('load', onLoad)
     void document.fonts?.ready.then(() => ScrollTrigger.refresh())
@@ -92,8 +146,9 @@ export default function SmoothScroll({ children }: SmoothScrollProps) {
     document.addEventListener('click', handleAnchorClick)
 
     return () => {
-      cancelAnimationFrame(raf)
+      stopRestore()
       window.removeEventListener('load', onLoad)
+      window.removeEventListener('pagehide', saveScroll)
       gsap.ticker.remove(tick)
       document.removeEventListener('click', handleAnchorClick)
       instance.destroy()

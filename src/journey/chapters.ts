@@ -1,5 +1,5 @@
 /**
- * The five chapters of the career-journey skyline — sourced entirely from the
+ * The six chapters of the career-journey skyline — sourced entirely from the
  * `experience` entries in `src/data/portfolio.ts` (the canonical resume dataset).
  * No invented numbers: every metric below is copied verbatim from a portfolio.ts
  * metric or highlight. Roles/titles match portfolio.ts exactly (e.g. InnoMinds
@@ -70,7 +70,7 @@ export const chapters: Chapter[] = [
     years: '2024',
     roles: 'Forward Deployed Data Architect · NRG Energy  →  Definity',
     title: 'Forward deployed',
-    body: 'A phased AWS → GCP Databricks cutover at NRG Energy landed in under 30 minutes of downtime. At Definity, a GenAI pipeline translated COBOL into governed BigQuery SQL and PySpark across 12 triaged workstreams. Bridges now reach out to other districts — the customers.',
+    body: 'A phased AWS → GCP Databricks cutover at NRG Energy landed in under 30 minutes of downtime. At Definity, the work was designing a GenAI pipeline that translates COBOL into governed BigQuery SQL and PySpark, with 12 workstreams triaged. Bridges now reach out to other districts — the customers.',
     metrics: [
       { label: 'Cutover downtime', value: '<30 min' },
       { label: 'Legacy workstreams triaged', value: '12' },
@@ -88,5 +88,14 @@ export const chapters: Chapter[] = [
       { label: 'Grounded answer accuracy', value: '95%' },
       { label: 'Tier-1 ticket deflection', value: '60%' },
     ],
+  },
+  {
+    id: 'customer-care-ai',
+    era: 'ai',
+    years: '2026 – now',
+    roles: 'Forward Deployed AI Architect · US healthcare leader',
+    title: 'Customer care AI',
+    body: 'Internal AI for customer care at one of the largest US healthcare companies: a knowledge assistant that answers with citations, and agents that use the right tool for the job. Model Armor checks both sides of the conversation.',
+    metrics: [],
   },
 ]

@@ -83,7 +83,6 @@
 .ai-sc .ai-loopwrap .ai-ring > li + li::after { content:""; position:absolute; inset:auto auto 100% 50%; width:var(--w-pipe); height:var(--s5); margin-left:calc(var(--w-pipe) / -2); background:var(--c); }
 .ai-curl { position:absolute; left:8px; top:22px; width:28px; height:calc(100% - 98px); border:var(--w-line) solid var(--c); border-right:0; border-radius:16px 0 0 16px; }
 .ai-curl::before { right:-6px; top:-7px; border-left-color:var(--c); }
-.ai-review { margin-top:var(--s4); color:var(--ink-2); }
 
 /* ---- the agent: a rail down the left, one lit path ---- */
 .ai-y { position:relative; }
@@ -135,7 +134,9 @@
   .ai-back__line::before { content:""; position:absolute; right:calc(-1 * var(--w-line)); top:100%; width:22px; height:14px; border:solid var(--pass); border-width:0 var(--w-line) var(--w-line) 0; border-radius:0 0 var(--elbow) 0; }
   .ai-back__line::after { left:-2px; top:-7px; border:6px solid transparent; border-right:10px solid var(--pass); border-left:0; }
   .ai-back span { position:absolute; right:6px; top:50%; writing-mode:vertical-rl; transform:translateY(-50%) rotate(180deg); }
-  .ai-dash { width:100%; margin:0; }
+  .ai-foot .ai-fold { flex:1 1 150px; }
+  .ai-foot .ai-fold[open] { flex-basis:100%; }
+  .ai-foot .ai-dash { width:auto; margin:0 0 0 auto; }
   .ai-dash .dash-mini__screen { width:64px; height:48px; padding:14px 6px 6px; gap:4px; }
 }
 
@@ -208,7 +209,7 @@
   .ai-ans > .ai-l4 { margin-right:-12px; }
   .ai-ans > .ai-l5 { margin-left:-12px; }
   .ai-ans > .ai-gate1 { align-self:stretch; }
-  .ai-ans > .ai-gate1::after { content:""; flex:1 0 32px; margin-bottom:-2px; border-left:var(--w-line) dashed var(--stop); opacity:var(--stem, 1); }
+  .ai-ans > .ai-gate1::after { content:""; flex:1 0 56px; margin-bottom:-2px; border-left:var(--w-line) dashed var(--stop); opacity:var(--stem, 1); }
   .ai-sc .ai-ans .ai-card { grid-column:11; grid-row:1 / span 2; }
   #ai .ai-ans .ai-stop { grid-column:2 / 6; grid-row:2; justify-self:start; margin:0 0 0 24px; width:min(300px, 100%); }
   .ai-ans .ai-stop::before, .ai-ans .ai-stop::after { content:none; }
@@ -235,5 +236,4 @@
   .ai-sc .ai-loopwrap .ai-ring > li + li::after { inset:50% 100% auto auto; width:var(--s7); height:var(--w-pipe); margin:calc(var(--w-pipe) / -2) 0 0; }
   .ai-curl { position:relative; display:block; left:auto; top:auto; width:auto; height:30px; margin:0 9%; border:var(--w-line) solid var(--c); border-top:0; border-radius:0 0 20px 20px; }
   .ai-curl::before { left:-7px; right:auto; top:-9px; border-color:transparent; border-bottom-color:var(--c); }
-  .ai-review { text-align:center; }
 }

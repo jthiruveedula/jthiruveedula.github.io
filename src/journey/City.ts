@@ -10,13 +10,15 @@ import type { Landmark, LandmarkApi, LandmarkHandlers } from './landmarks'
 /**
  * Plain three.js (no @react-three/fiber: a second reconciler isn't justified
  * for one imperative scene). One compact city on a blueprint grid, four
- * districts around a central AI spire, one district per chapter:
+ * districts around a central AI spire, one district for each of the first five chapters:
  *
  *   0 foundations  SW  low warehouses
  *   1 cloud        SE  towers
  *   2 accelerators NE  towers with glowing crowns
  *   3 deployed     NW  towers + bridges linking every district
  *   4 applied AI   centre spire, beams from every district's tallest tower
+ *
+ * Later chapters add no district: the camera circles the finished skyline.
  *
  * `setProgress(0..1)` is the only input. The camera orbits clockwise from
  * district to district and then pulls back to the whole skyline. Buildings,
@@ -41,14 +43,18 @@ const PACKETS = 90
 const PHONE_CENTER = 0.3 // where the city sits, as a share of screen height, with a card at the foot
 const HEADER_H = 48
 const BEAM_PULSES = 4
+const IDLE_AFTER_MS = 600 // no scrolling for this long: ambient motion only
+const IDLE_FRAME_MS = 30 // about 30 fps while idle, to spare the battery
+const COMPILE_MAX_MS = 3000
 
-// Camera stops, one per chapter; the final stop pulls back to the full skyline.
+// Camera stops, one per chapter; the last two take in the full skyline.
 const STOPS = [
   { focus: [-6.5, 1, 6.5], az: 135, radius: 15, height: 8 },
   { focus: [6.5, 3, 6.5], az: 45, radius: 19, height: 11 },
   { focus: [6.5, 4, -6.5], az: -45, radius: 21, height: 13 },
   { focus: [-6.5, 3, -6.5], az: -135, radius: 22, height: 15 },
   { focus: [0, 7.5, 0], az: -200, radius: 44, height: 21 },
+  { focus: [0, 8, 0], az: -250, radius: 41, height: 14 },
 ] as const
 
 const dummy = new THREE.Object3D()
@@ -87,6 +93,8 @@ export class City implements LandmarkApi {
   private center = PHONE_CENTER
   private centerTarget = PHONE_CENTER
   private lastTime = 0
+  private lastMove = 0
+  private lastFrame = 0
   private bloom: Bloom
   private interaction: Interaction | null = null
   private handlers: LandmarkHandlers | null = null
@@ -117,7 +125,7 @@ export class City implements LandmarkApi {
     this.spireRing = spire.ring
     this.spireLight = spire.light
     this.pulseMesh = this.buildBeams(ai)
-    this.labels = createLabels(this.scene, this.camera, canvas, this.labelSpecs(), (d, p) => this.growth(d, p))
+    this.labels = createLabels(this.scene, this.camera, canvas, this.labelSpecs(), chapters.length, (d, p) => this.growth(d, p))
     this.bloom = createBloom({ scene: this.scene, camera: this.camera, renderer: this.renderer })
 
     this.setProgress(0)
@@ -300,7 +308,7 @@ export class City implements LandmarkApi {
 
   private labelSpecs(): LabelSpec[] {
     const names = ['Foundations', 'Cloud', 'Accelerators', 'Deployed', 'Applied GenAI']
-    return chapters.map((c, d) => {
+    return chapters.slice(0, names.length).map((c, d) => {
       const years = c.years.split(/\s/)[0]
       if (d === 4) return { text: names[d], roof: [new THREE.Vector3(0, 1.2 + SPIRE_H + 0.6, 0)], base: [], district: d }
       const corners = (b: Building, y: number) =>
@@ -469,7 +477,8 @@ export class City implements LandmarkApi {
 
   setProgress(t: number) {
     this.progress = clamp01(t)
-    this.update()
+    this.lastMove = performance.now()
+    if (!this.raf) this.update() // a running loop picks the new progress up itself
   }
 
   private update() {
@@ -593,8 +602,17 @@ export class City implements LandmarkApi {
 
   private loop = () => {
     this.raf = requestAnimationFrame(this.loop)
+    const now = performance.now()
+    const idle = this.introStart === -2 && now - this.lastMove > IDLE_AFTER_MS
+    if (idle && now - this.lastFrame < IDLE_FRAME_MS) return
+    this.lastFrame = now
     this.update()
     this.bloom.render()
+  }
+
+  /** Compiles the shaders off the main thread where the browser can, so the first frame does not freeze the page. */
+  async prepare() {
+    await Promise.race([this.bloom.compile(), new Promise((done) => setTimeout(done, COMPILE_MAX_MS))])
   }
 
   start() {
