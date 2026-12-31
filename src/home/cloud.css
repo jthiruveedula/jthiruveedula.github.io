@@ -42,7 +42,7 @@
 /* the old side steps back once every phase is ticked; the live side holds the scene's one glow */
 .cl-aws { --c:var(--rule); --c-tint:var(--surface-2); }
 .cl-aws.is-live { --c:var(--cloud); --c-tint:var(--cloud-tint); }
-.cl-aws * { transition:fill var(--t-slow), stroke var(--t-slow); }
+.cl-aws.is-story * { transition:fill var(--t-slow), stroke var(--t-slow); }
 
 /* the record rides the pipe and stops at the diamond */
 .cl-track { margin-top:var(--s5); }

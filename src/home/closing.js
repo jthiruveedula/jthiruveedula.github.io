@@ -43,7 +43,7 @@ OP.scene('closing', function ({ gsap, ScrollTrigger, reduced, root }) {
         .to(run, { t: 1, duration: .8, ease: 'power2.inOut', onUpdate: place }, 1.65)
         .set([red, green], { opacity: 1 }, 2.45)
         .set(mover, { opacity: 0 }, 2.45);
-      ScrollTrigger.create({ trigger: svg, start: 'top 60%', once: true, onEnter: function () { tl.play(); } });
+      ScrollTrigger.create({ trigger: svg, start: OP.fits(svg), once: true, onEnter: function () { tl.play(); } });
     });
   }, root);
 

@@ -9,13 +9,14 @@ OP.scene('cloud', function ({ gsap, ScrollTrigger, reduced, root }) {
     var nrg = root.querySelector('.cl-nrg');
     /* AWS is live (blue) while the bridge is crossed, then steps back to its resting grey */
     var aws = q('.cl-aws', nrg)[0];
-    aws.classList.add('is-live');
+    aws.classList.add('is-live', 'is-story');
     var sw = gsap.timeline({ paused: true })
       .fromTo(q('.cl-bridge', nrg), { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.6, ease: 'power2.inOut' })
       .fromTo(q('.cl-tick', nrg), { opacity: 0 }, { opacity: 1, duration: 0.25, stagger: 0.3, ease: 'power2.out' })
       .call(function () { aws.classList.remove('is-live'); }, null, '+=0.1')
       .fromTo(q('.cl-back', nrg), { strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.5, ease: 'power2.inOut' })
-      .fromTo(q('.cl-head, .cl-waylab', nrg), { opacity: 0 }, { opacity: 1, duration: 0.15 });
+      .fromTo(q('.cl-head, .cl-waylab', nrg), { opacity: 0 }, { opacity: 1, duration: 0.15 })
+      .call(function () { aws.classList.remove('is-story'); });
     ScrollTrigger.create({ trigger: nrg, start: 'top 65%', once: true, onEnter: function () { sw.play(); } });
 
     /* the record rides the whole pipe */
@@ -29,7 +30,7 @@ OP.scene('cloud', function ({ gsap, ScrollTrigger, reduced, root }) {
     var svg = q('.cl-fork').filter(function (s) { return s.getBoundingClientRect().width; })[0];
     if (!svg) return;
     var tall = svg.classList.contains('cl-fork--t');
-    var f = gsap.timeline({ scrollTrigger: { trigger: svg, start: 'top 75%', once: true } });
+    var f = gsap.timeline({ scrollTrigger: { trigger: svg, start: OP.fits(svg), once: true } });
     var draw = { strokeDasharray: 1, strokeDashoffset: 1 }, done = { strokeDashoffset: 0, duration: 0.5, ease: 'none' };
     f.fromTo(q('.cl-blue', svg), draw, Object.assign({}, done))
       .fromTo(q('.cl-s1', svg), draw, Object.assign({}, done), '+=0.25')
@@ -43,5 +44,5 @@ OP.scene('cloud', function ({ gsap, ScrollTrigger, reduced, root }) {
     });
   }, root);
 
-  return function () { root.querySelector('.cl-aws').classList.remove('is-live'); ctx.revert(); };
+  return function () { root.querySelector('.cl-aws').classList.remove('is-live', 'is-story'); ctx.revert(); };
 });

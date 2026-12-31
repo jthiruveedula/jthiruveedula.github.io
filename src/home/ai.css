@@ -131,8 +131,8 @@
   .ai-out { grid-row:9; grid-template-columns:minmax(0,180px) minmax(0,1fr); align-items:center; }
   .ai-out .ai-num { text-align:center; padding-right:28px; }
   .ai-back { grid-column:1; grid-row:5 / 10; position:relative; align-self:stretch; margin:28px 0 56px 164px; pointer-events:none; }
-  .ai-back__line { position:absolute; inset:0; width:auto; height:auto; margin:0; border-width:var(--w-line) var(--w-line) 0 0; border-radius:0 var(--elbow) 0 0; }
-  .ai-back__line::before { content:""; position:absolute; right:calc(-1 * var(--w-line)); top:100%; margin-top:-14px; width:22px; height:14px; border:solid var(--pass); border-width:0 var(--w-line) var(--w-line) 0; border-radius:0 0 var(--elbow) 0; }
+  .ai-back__line { position:absolute; inset:0 0 14px; width:auto; height:auto; margin:0; border-width:var(--w-line) var(--w-line) 0 0; border-radius:0 var(--elbow) 0 0; }
+  .ai-back__line::before { content:""; position:absolute; right:calc(-1 * var(--w-line)); top:100%; width:22px; height:14px; border:solid var(--pass); border-width:0 var(--w-line) var(--w-line) 0; border-radius:0 0 var(--elbow) 0; }
   .ai-back__line::after { left:-2px; top:-7px; border:6px solid transparent; border-right:10px solid var(--pass); border-left:0; }
   .ai-back span { position:absolute; right:6px; top:50%; writing-mode:vertical-rl; transform:translateY(-50%) rotate(180deg); }
   .ai-dash { width:100%; margin:0; }
@@ -208,7 +208,7 @@
   .ai-ans > .ai-l4 { margin-right:-12px; }
   .ai-ans > .ai-l5 { margin-left:-12px; }
   .ai-ans > .ai-gate1 { align-self:stretch; }
-  .ai-ans > .ai-gate1::after { content:""; flex:1 0 32px; margin-bottom:-2px; border-left:var(--w-line) dashed var(--stop); }
+  .ai-ans > .ai-gate1::after { content:""; flex:1 0 32px; margin-bottom:-2px; border-left:var(--w-line) dashed var(--stop); opacity:var(--stem, 1); }
   .ai-sc .ai-ans .ai-card { grid-column:11; grid-row:1 / span 2; }
   #ai .ai-ans .ai-stop { grid-column:2 / 6; grid-row:2; justify-self:start; margin:0 0 0 24px; width:min(300px, 100%); }
   .ai-ans .ai-stop::before, .ai-ans .ai-stop::after { content:none; }

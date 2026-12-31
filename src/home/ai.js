@@ -3,10 +3,12 @@ import { OP } from './base.js'
 OP.scene('ai', function ({ gsap, ScrollTrigger, reduced, root }) {
   /* everything is drawn at rest; motion only replays how it got there */
   if (reduced) return;
-  var ctx = gsap.context(function () {
+  var ctx = gsap.context(function (self) {
     function one(s) { return root.querySelector(s); }
     function all(s) { return [].slice.call(root.querySelectorAll(s)); }
-    function when(el, fn) { ScrollTrigger.create({ trigger: el, start: 'top 65%', once: true, onEnter: fn }); }
+    /* a drawing taller than a phone screen waits until most of it is in view */
+    var phone = matchMedia('(max-width: 767.98px)').matches;
+    function when(el, phoneStart, fn) { ScrollTrigger.create({ trigger: el, start: phone ? phoneStart : 'top 65%', once: true, onEnter: fn }); }
 
     /* answers: a bad prompt stops at gate one, a good one passes all the way */
     var links = all('.ai-ans > .ai-l'), dots = all('.ai-ans > .ai-l > i'), t = gsap.timeline({ paused: true });
@@ -25,17 +27,18 @@ OP.scene('ai', function ({ gsap, ScrollTrigger, reduced, root }) {
     }
     t.set(dots[0], { backgroundColor: 'var(--stop)' });
     run(0, 0.4);
-    t.fromTo('.ai-ans .ai-stop', { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: 'power2.out' })
+    t.fromTo('.ai-ans .ai-gate1', { '--stem': 0 }, { '--stem': 1, duration: 0.3 })
+        .fromTo('.ai-ans .ai-stop', { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: 'power2.out' }, '<')
       .set(dots[0], { clearProps: 'backgroundColor' }, '+=0.4');
     dots.forEach(function (d, i) { run(i, 0.22); });
     t.fromTo('.ai-card .ai-thread', { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: 'power2.out' });
-    when(one('.ai-ans'), function () { t.play(); });
+    when(one('.ai-ans'), 'top 15%', function () { t.play(); });
 
     /* agent: the request arrives, one tool is chosen, the result comes back */
     var fig = one('.ai-y'), dot = one('.ai-run');
     gsap.set('.ai-lit', { opacity: 0 });
-    when(fig, function () {
-      ctx.add(function () {
+    when(fig, 'top 30%', function () {
+      self.add(function () {
         var o = fig.getBoundingClientRect();
         function box(s) {
           var r = fig.querySelector(s).getBoundingClientRect();
@@ -47,9 +50,6 @@ OP.scene('ai', function ({ gsap, ScrollTrigger, reduced, root }) {
         if (matchMedia('(min-width: 1180px)').matches) {
           into = [[tools.l + 20, ag.y], [tools.l + 20, tool.y], [tool.l, tool.y]];
           out = [[tool.r, tool.y], [tools.r - 20, tool.y], [tools.r - 20, res.y], [res.x, res.y]];
-        } else if (matchMedia('(min-width: 360px) and (max-width: 767.98px)').matches) {
-          into = [[ag.x, tools.t + 20], [tool.x, tools.t + 20], [tool.x, tool.t]];
-          out = [[tool.x, tool.b], [res.x, res.y]];
         } else {
           into = [[ag.x, tool.y], [tool.l, tool.y]];
           out = [[ag.x, tool.y], [res.x, res.y]];

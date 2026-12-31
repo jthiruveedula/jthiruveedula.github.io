@@ -142,5 +142,9 @@ export const OP = (function () {
     }
   }
 
-  return { scene: scene, framed: framed, once: once, headerH: headerH, start: start };
+  /* a drawing that fits the screen plays once all of it shows; a taller one when its top nears the header */
+  function fits(el) {
+    return function () { return el.getBoundingClientRect().height < innerHeight - headerH() - 40 ? 'bottom 95%' : 'top 15%'; };
+  }
+  return { scene: scene, fits: fits, framed: framed, once: once, headerH: headerH, start: start };
 })();

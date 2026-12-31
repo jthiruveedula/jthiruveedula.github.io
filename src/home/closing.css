@@ -98,6 +98,7 @@
 /* in public + credentials */
 .cz-f-proof{display:grid; gap:var(--s7);}
 .cz-f-proof section{display:grid; gap:var(--s3); min-width:0;}
+#cz-tool-h,#cz-cred-h{margin-bottom:var(--s3);}
 .cz-repos{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:var(--s3);}
 .cz-repos a,.cz-certs a{display:flex; align-items:center; gap:var(--s3); height:100%; box-sizing:border-box; min-height:64px; padding:var(--s3); background:var(--surface); border:var(--w-hair) solid var(--hair); border-radius:var(--r-ui); color:var(--ink); text-decoration:none; font-weight:var(--fw-label); box-shadow:var(--shadow-1);}
 .cz-repos a{font:var(--fw-label) var(--fs-small)/1.3 var(--font-mono); overflow-wrap:anywhere;}
