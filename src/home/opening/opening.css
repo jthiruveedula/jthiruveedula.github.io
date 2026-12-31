@@ -36,6 +36,8 @@
 .op-card .ai-cite { display:inline-flex; align-items:center; justify-content:center; width:52px; height:44px; margin:0; padding:0; font:var(--fw-label) var(--fs-label)/1 var(--font-mono); letter-spacing:0; text-decoration:none; color:var(--ai); background:var(--ai-tint); border:var(--w-hair) solid var(--ai); border-radius:var(--r-ui); }
 /* the drop: card to the button (narrow), or card straight down to today's card on the career strip (wide) */
 .op-down { display:flex; flex-direction:column; align-items:center; }
+/* narrow screens keep one button; the nav bar above already shows Contact */
+.op-down .btn + .btn { display:none; }
 .op-drop { width:var(--w-pipe); height:calc(32px - var(--ah-l) + 1px); margin-bottom:calc(var(--ah-l) - 1px); background:var(--ai); position:relative; }
 .op-drop::after { content:""; position:absolute; top:calc(100% - 1px); left:50%; width:var(--ah-w); height:var(--ah-l); transform:translateX(-50%); background:var(--ai); clip-path:polygon(0 0,100% 0,50% 100%); }
 .op-proofs { grid-area:proofs; list-style:none; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--s3); align-self:start; }
@@ -127,6 +129,7 @@
   .op-drop { position:absolute; top:0; bottom:calc(-1 * var(--op-hb)); right:calc(var(--op-end-cx) - var(--w-pipe) / 2); height:auto; margin:0; }
   .op-drop::after { content:none; }
   .op-down .btn { position:relative; margin-top:var(--s4); }
+  .op-down .btn + .btn { display:inline-flex; margin-left:var(--s2); }
 }/* short wide windows (about 1290x800): the whole career strip fits the first screen */
 @media (min-width:1024px) and (max-height:860px) {
   .op-hero .frame { gap:var(--s4); }

@@ -26,6 +26,7 @@ export default function LandmarkCard({
   const [pos, setPos] = useState({ left: 0, top: 0 })
   const [sheet, setSheet] = useState(isCoarse)
   const openRef = useRef<HTMLAnchorElement>(null)
+  const dismissRef = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
     const mq = window.matchMedia('(pointer: coarse)')
@@ -39,8 +40,10 @@ export default function LandmarkCard({
   useEffect(() => {
     if (!sheet || !id) return
     const prev = document.activeElement as HTMLElement | null
-    openRef.current?.focus({ preventScroll: true })
+    // After the tap: its own mouse events land later and would take focus straight back to the page.
+    const timer = setTimeout(() => openRef.current?.focus({ preventScroll: true }), 50)
     return () => {
+      clearTimeout(timer)
       if (prev && prev !== document.body && prev.isConnected) prev.focus({ preventScroll: true })
     }
   }, [sheet, id])
@@ -62,7 +65,14 @@ export default function LandmarkCard({
 
   useEffect(() => {
     if (!sheet || !project) return
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onDismiss()
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onDismiss()
+      if (e.key !== 'Tab') return
+      // Two controls, so Tab in either direction moves to the other one and never leaves the sheet.
+      e.preventDefault()
+      const next = document.activeElement === openRef.current ? dismissRef : openRef
+      next.current?.focus({ preventScroll: true })
+    }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [sheet, project, onDismiss])
@@ -96,7 +106,7 @@ export default function LandmarkCard({
           <a ref={openRef} href={project.href} className="landmark-card__open">
             Open case study
           </a>
-          <button type="button" className="landmark-card__dismiss" onClick={onDismiss}>
+          <button ref={dismissRef} type="button" className="landmark-card__dismiss" onClick={onDismiss}>
             Dismiss
           </button>
         </div>

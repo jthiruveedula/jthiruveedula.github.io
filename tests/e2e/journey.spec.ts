@@ -19,11 +19,12 @@ test.describe('the career journey', () => {
       'GenAI accelerators',
       'Forward deployed',
       'Applied GenAI',
+      'Customer care AI',
     ])
 
     // Every chapter's copy is in the accessibility tree regardless of scroll
     // position or which one the camera currently favors.
-    for (const id of ['foundations', 'cloud-at-scale', 'genai-accelerators', 'forward-deployed', 'applied-genai']) {
+    for (const id of ['foundations', 'cloud-at-scale', 'genai-accelerators', 'forward-deployed', 'applied-genai', 'customer-care-ai']) {
       await expect(page.locator(`#${id}`)).toBeAttached()
       await expect(page.locator(`#${id} h2`)).not.toBeEmpty()
     }
@@ -51,7 +52,7 @@ test.describe('the career journey', () => {
     const opacities = await page
       .locator('.journey-chapter__panel')
       .evaluateAll((els) => els.map((el) => Number(getComputedStyle(el).opacity)))
-    expect(opacities).toHaveLength(5)
+    expect(opacities).toHaveLength(6)
 
     await expect(page.locator('#foundations h2')).toHaveText('Data foundations')
   })
@@ -71,6 +72,15 @@ test.describe('the career journey', () => {
       await expect(page.locator('#foundations .journey-built')).toHaveCount(0)
     })
   }
+
+  test('a reload keeps the reading position', async ({ page }) => {
+    await page.goto('/journey/')
+    await expect(page.locator('#customer-care-ai')).toBeAttached()
+    await page.evaluate(() => window.scrollTo({ top: 2500, behavior: 'instant' }))
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(2300)
+    await page.reload()
+    await expect.poll(() => page.evaluate(() => window.scrollY), { timeout: 8000 }).toBeGreaterThan(2300)
+  })
 
   test('the main site links to the journey', async ({ page }) => {
     await page.goto('/')

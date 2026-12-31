@@ -12,6 +12,8 @@ const MSAA_SAMPLES = 4 // composer targets lose the canvas's antialias otherwise
 
 export interface Bloom {
   readonly enabled: boolean
+  /** Compiles the scene's shaders for the target `render` draws to. */
+  compile(): Promise<unknown>
   render(): void
   setSize(width: number, height: number, pixelRatio: number): void
   dispose(): void
@@ -24,7 +26,13 @@ export function createBloom({ scene, camera, renderer }: SceneContext): Bloom {
     !matchMedia('(prefers-reduced-motion: reduce)').matches
 
   if (!enabled) {
-    return { enabled, render: () => renderer.render(scene, camera), setSize() {}, dispose() {} }
+    return {
+      enabled,
+      compile: () => renderer.compileAsync(scene, camera),
+      render: () => renderer.render(scene, camera),
+      setSize() {},
+      dispose() {},
+    }
   }
 
   // Alpha: composer targets are RGBA half-float and RenderPass clears with the renderer's alpha 0, so empty
@@ -42,6 +50,13 @@ export function createBloom({ scene, camera, renderer }: SceneContext): Bloom {
 
   return {
     enabled,
+    compile() {
+      // Programs depend on the target's colour space, so compile against the composer's.
+      renderer.setRenderTarget(composer.readBuffer)
+      const compiled = renderer.compileAsync(scene, camera)
+      renderer.setRenderTarget(null)
+      return compiled
+    },
     render: () => composer.render(),
     setSize(width, height, pixelRatio) {
       composer.setPixelRatio(pixelRatio)

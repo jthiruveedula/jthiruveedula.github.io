@@ -89,6 +89,7 @@ export function createLabels(
   camera: THREE.PerspectiveCamera,
   canvas: HTMLCanvasElement,
   specs: readonly LabelSpec[],
+  chapterCount: number,
   visibility: (district: number, progress: number) => number,
 ) {
   const scale = Math.min(MAX_SCALE, Math.max(2, Math.ceil(window.devicePixelRatio || 1)))
@@ -126,7 +127,7 @@ export function createLabels(
     update(progress: number, time: number, covers: readonly Box[]) {
       const w = canvas.clientWidth
       const h = canvas.clientHeight
-      const current = Math.round(progress * (specs.length - 1))
+      const current = Math.min(specs.length - 1, Math.round(progress * (chapterCount - 1))) // later chapters share the last district
       const overview = current === specs.length - 1
       const unitsPerPx = (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2)) / Math.max(1, h)
       const k = w > 900 ? 1 : NARROW_K

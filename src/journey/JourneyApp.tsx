@@ -15,6 +15,7 @@ gsap.registerPlugin(ScrollTrigger)
 const LINKEDIN_URL = 'https://linkedin.com/in/jagadeesh-thiruveedula'
 
 function ChapterMetrics({ chapter }: { chapter: Chapter }) {
+  if (chapter.metrics.length === 0) return null
   return (
     <dl className="journey-metrics">
       {chapter.metrics.map((m) => (
@@ -34,7 +35,7 @@ function BuiltHere({ chapterId, onHighlight }: { chapterId: string; onHighlight?
   return (
     <div className="journey-built">
       <h3 className="journey-built__title" id={`${chapterId}-built`}>
-        Built in this chapter
+        Work from this chapter
       </h3>
       <ul aria-labelledby={`${chapterId}-built`} className="journey-built__list">
         {items.map((p) => (
@@ -166,7 +167,7 @@ function JourneyScene({ onFail }: { onFail: () => void }) {
   const [ready, setReady] = useState(false)
   const [chapterIdx, setChapterIdx] = useState(0)
 
-  // Keyboard/SR path: focusing a "Built in this chapter" link lights its tower and,
+  // Keyboard/SR path: focusing a "Work from this chapter" link lights its tower and,
   // on fine pointers only (the coarse sheet would steal focus), shows its card by the link.
   // The card is placed once, so any scroll dismisses it rather than leaving it stranded.
   const offScroll = useRef<() => void>(() => {})
@@ -192,12 +193,14 @@ function JourneyScene({ onFail }: { onFail: () => void }) {
     }
     canvas?.addEventListener('webglcontextlost', onLost)
 
-    import('./City').then(({ City }) => {
+    import('./City').then(async ({ City }) => {
       if (cancelled || !canvasRef.current || !containerRef.current) return
       const city = new City(canvasRef.current)
       cityRef.current = city
       const panels = containerRef.current.querySelectorAll('.journey-chapter__panel')
       city.setCovers(() => Array.from(panels, (p) => p.getBoundingClientRect()))
+      await city.prepare()
+      if (cancelled || !containerRef.current) return
       city.start()
       // Two frames: the first paints the city, the second is safe to cross-fade onto.
       requestAnimationFrame(() => requestAnimationFrame(() => !cancelled && setReady(true)))
@@ -303,7 +306,7 @@ export default function JourneyApp() {
         Skip to chapter one
       </a>
       <header className="journey-header">
-        <a href="/" className="journey-header__mark">
+        <a href="/" className="journey-header__mark" aria-label="JT, portfolio home">
           JT
         </a>
         <a href="/" className="journey-header__back">

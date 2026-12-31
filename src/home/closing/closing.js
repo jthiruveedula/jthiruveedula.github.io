@@ -11,6 +11,7 @@ OP.scene('closing', function ({ gsap, ScrollTrigger, reduced, root }) {
     button.replaceWith(link);
     link.focus();
     if (live) live.textContent = 'Email address shown: ' + address;
+    window.location.href = link.href;
   }, { signal: ac.signal });
 
   if (reduced) return function () { ac.abort(); };
