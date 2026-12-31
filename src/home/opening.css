@@ -3,7 +3,8 @@
 .op-hero { padding-top: var(--s-4); }
 .op-namebox { container-type: inline-size; }
 .op-name { overflow-wrap: normal; text-transform: uppercase; line-height: .9; letter-spacing: -.02em; }
-.op-name span { display: block; white-space: nowrap; }
+/* one line each as set; wraps instead of clipping when a reader widens letter or word spacing */
+.op-name span { display: block; overflow-wrap: anywhere; }
 .op-name span:first-child { font-size: min(15.3cqi, 22vh); }
 .op-name span:last-child { font-size: min(12.2cqi, 17.5vh); }
 .op-rule { display: block; height: var(--line-w); margin-top: var(--s-3); background: var(--line); margin-left: calc(var(--spine) - var(--lane-start) - var(--line-w) / 2); }
@@ -49,7 +50,7 @@
 .op-stops { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(8.5rem, 100%), 1fr)); gap: var(--s-2) var(--s-3); }
 .op-stop { position: relative; min-width: 0; margin-top: var(--s-2); padding-left: calc(var(--line-w) * 2 + var(--s-2)); }
 .op-stop__t { line-height: 1.25; font-size: var(--t-small); }
-.op-emp { display: block; font-weight: var(--w-bold); }
+.op-emp { display: block; overflow-wrap: break-word; font-weight: var(--w-bold); }
 .op-meta { display: block; font-family: var(--font-mono); font-size: var(--t-label); }
 .op-here { display: block; width: fit-content; margin-top: var(--s-1); padding: 0 var(--s-2); background: var(--violet-accent); color: var(--violet-on); font-size: var(--t-label); font-weight: var(--w-bold); white-space: nowrap; }
 :root[data-theme="dark"] .op-here { color: var(--violet-bg); }
@@ -58,22 +59,23 @@
 .op-seg { display: none; }
 
 /* 768 up: one thick line through all three eras, oldest first, names alternating above and below it */
-@media (min-width: 768px) { @container past (min-width: 36rem) {
+@media (min-width: 768px) { @container past (min-width: 41rem) {
   .op-strip { flex-direction: row-reverse; align-items: stretch; gap: 0; }
   .op-era { flex: var(--n) 1 0; padding: var(--s-3) 0; }
   .op-era--ai { flex-grow: 3; }
   .op-era::before { content: none; }
   .op-era__h { padding-left: var(--s-3); }
   .op-stops { display: flex; flex-direction: row-reverse; gap: 0; }
-  .op-stop { flex: 1 1 0; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(4.5rem, auto) calc(var(--line-w) * 2.5) minmax(4.5rem, auto); align-content: start; row-gap: var(--s-2); margin: var(--s-2) 0 0; padding: 0; }
+  .op-stop { flex: 1 1 0; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(3.25rem, auto) calc(var(--line-w) * 2.5) minmax(3.25rem, auto); align-content: start; row-gap: var(--s-2); margin: var(--s-2) 0 0; padding: 0; }
   .op-stop__t, .op-here { grid-column: 1; margin-left: var(--s-3); }
   /* a name may run under its neighbour's slot, never past its own era */
   .op-stop__t { grid-row: 3; width: calc(200% - var(--s-4)); }
   .op-stop.is-up .op-stop__t { grid-row: 1; align-self: end; }
   /* the last stop of each era hangs its name back to the left, where that row is free */
-  .op-stop:first-child .op-stop__t, .op-stop:first-child .op-here { justify-self: end; width: max-content; max-width: calc(200% - var(--s-3)); margin: 0 var(--s-2) 0 0; text-align: right; }
+  .op-stop:first-child .op-stop__t { justify-self: end; width: max-content; max-width: calc(200% - var(--s-3)); margin: 0 var(--s-2) 0 0; text-align: right; }
   .op-meta { white-space: nowrap; }
-  .op-here { grid-row: 4; margin-top: 0; white-space: normal; }
+  /* the marker sits above the current stop, whose name hangs below the line */
+  .op-here { grid-row: 1; align-self: end; margin-top: 0; white-space: normal; }
   .op-seg { display: block; grid-area: 2 / 1; align-self: center; height: var(--line-w); margin: 0; background: var(--line); }
   .op-stop .stop { position: relative; grid-area: 2 / 1; top: 0; left: var(--s-3); z-index: 1; width: calc(var(--line-w) * 2.5); height: calc(var(--line-w) * 2.5); border-width: var(--box-w); background: var(--bg); border-color: var(--line); }
   .surface .stop { background: var(--surface); }
@@ -92,7 +94,8 @@
 }
 
 /* wide: room for every name below the line */
-@media (min-width: 1200px) { @container past (min-width: 36rem) {
+/* in rem, so enlarged text falls back to the alternating or stacked strip */
+@media (min-width: 1200px) { @container past (min-width: 60rem) {
   .op-era--ai { flex-grow: 2.6; }
   .op-stop { grid-template-rows: calc(var(--line-w) * 2.5) auto; align-content: start; margin-top: var(--s-2); }
   .op-stop__t, .op-stop.is-up .op-stop__t,

@@ -41,20 +41,24 @@
   .cz-valve { min-height: 48px; margin-left: calc(var(--line-w) / 2 - 20px); gap: var(--s-4); }
   .cz-n span { font-size: var(--t-body); }
   /* row heights are fixed: Evaluate sits 182px down the ladder, Improve 26px up from its foot */
-  .cz-back .cz-b1 { left: 120px; width: 16px; bottom: 24px; }
-  .cz-back .cz-b2 { left: 132px; top: 180px; bottom: 24px; }
-  .cz-back .cz-b3 { left: 120px; width: 16px; top: 180px; }
+  .cz-back .cz-b1 { left: max(120px, 6.4em); width: 16px; bottom: 24px; }
+  .cz-back .cz-b2 { left: calc(max(120px, 6.4em) + 12px); top: 180px; bottom: 24px; }
+  .cz-back .cz-b3 { left: max(120px, 6.4em); width: 16px; top: 180px; }
   .cz-back .cz-b4 { display: none; }
   .cz-track::after { width: 32px; right: calc(var(--line-w) / 2 - 16px); }
-  .cz-back::after { left: 126px; top: 330px; width: 16px; height: 14px; clip-path: polygon(0 100%, 50% 0, 100% 100%); }
+  .cz-back::after { left: calc(max(120px, 6.4em) + 6px); top: 330px; width: 16px; height: 14px; clip-path: polygon(0 100%, 50% 0, 100% 100%); }
 }
 
-/* wider phones have room to keep the answer inside the ring, beside the ladder */
-@media (min-width: 375px) and (max-width: 767px) {
-  .cz-ring { position: relative; display: block; }
-  .cz-ex { position: absolute; z-index: 1; top: 50%; transform: translateY(-50%); left: 152px; right: var(--s-4); gap: var(--s-4); padding: var(--s-3); }
-  .cz-ex p { grid-template-columns: auto minmax(0, 1fr); gap: var(--s-2); }
-  .cz-verdict { grid-column: 2; justify-self: start; }
+/* phone: the answer sits under the ladder, and beside it only where the longest station label leaves room */
+@media (max-width: 767px) {
+  .cz-ring { position: relative; container-type: inline-size; }
+  .cz-ex { order: 1; }
+  @container (min-width: 17em) {
+    .cz-track { min-height: 0; }
+    .cz-ex { position: absolute; z-index: 1; top: 50%; transform: translateY(-50%); left: 152px; right: var(--s-4); gap: var(--s-4); padding: var(--s-3); }
+    .cz-ex p { grid-template-columns: auto minmax(0, 1fr); gap: var(--s-2); }
+    .cz-verdict { grid-column: 2; justify-self: start; }
+  }
 }
 
 /* heading on one line above the ring, so the loop fits one screen */
@@ -69,10 +73,12 @@
 
 /* from tablet: a wide ring, the flagged answer inside it */
 @media (min-width: 768px) {
-  .cz-ring { position: relative; display: block; padding: var(--s-7) 0 var(--s-7) 112px; }
-  .cz-track { height: 360px; }
+  /* card and track share one cell, so a taller card makes the loop taller instead of covering it */
+  .cz-ring { display: grid; grid-template-columns: minmax(0, 1fr); padding: max(var(--s-7), 2.5rem) 0 max(var(--s-7), 2.5rem) max(112px, 3.75rem); container-type: inline-size; }
+  .cz-ring > .cz-ex, .cz-track { grid-area: 1 / 1; }
+  .cz-track { min-height: 360px; }
   .cz-track::after { clip-path: polygon(0 0, 100% 0, 50% 100%); }
-  .cz-ex { position: absolute; z-index: 1; top: calc(var(--s-7) + 180px); transform: translateY(-50%); left: calc(112px + var(--s-7)); right: var(--s-7); padding: var(--s-4) var(--s-5); }
+  .cz-ex { position: relative; z-index: 1; align-self: center; margin: calc(3.5rem + var(--s-2)) var(--s-7); padding: var(--s-4) var(--s-5); }
   .cz-st > li { position: absolute; }
   .cz-n { width: 0; height: 0; top: var(--y); left: var(--x); }
   .cz-dot { position: absolute; left: -14px; top: -14px; }
@@ -86,7 +92,7 @@
   .cz-n--frame span, .cz-n--prepare span, .cz-n--build span, .cz-n--evaluate span { bottom: 22px; }
   .cz-n--release span, .cz-n--run span, .cz-n--watch span, .cz-n--learn span { top: 22px; }
   .cz-n--improve { --x: calc(var(--line-w) / 2); --y: 50%; }
-  .cz-n--improve span { right: 26px; top: 0; transform: translateY(-50%); }
+  .cz-n--improve span { right: 20px; top: 0; transform: translateY(-50%); }
   .cz-valve { flex-direction: column; gap: var(--s-1); bottom: calc(var(--line-w) / 2 - 20px); transform: translateX(-50%); }
   .cz-valve svg { order: 2; }
   .cz-valve--release { left: 77.5%; }
@@ -96,13 +102,18 @@
   .cz-back .cz-b3 { left: 32px; top: 40px; right: calc(9% - 4px); }
   .cz-back .cz-b4 { left: calc(91% - 4px); top: 8px; height: 40px; }
   .cz-back::after { left: 50%; top: 32px; width: 18px; height: 24px; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+  /* a short loop for the type size: stack each valve name so the two stay apart */
+  @container (max-width: 34em) {
+    .cz-valve b { width: min-content; white-space: normal; text-align: center; }
+    .cz-n--frame { --x: 7%; }
+  }
 }
 @media (min-width: 1280px) {
   .cz-lg { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--s-5); align-items: center; }
   .cz-head { grid-column: 1 / 5; }
-  .cz-ring { grid-column: 5 / -1; }
-  .cz-track { height: 440px; }
-  .cz-ex { top: calc(var(--s-7) + 220px); gap: var(--s-5); padding-block: var(--s-5); }
+  .cz-ring { grid-column: 5 / -1; padding-left: max(112px, 5.5rem); }
+  .cz-track { min-height: 440px; }
+  .cz-ex { gap: var(--s-5); padding-block: var(--s-5); }
   .cz-ex p { font-size: var(--t-h3); }
 }
 
@@ -114,13 +125,17 @@
 .cz-board h3 { font-size: var(--t-h3); line-height: 1.05; margin-bottom: var(--s-3); }
 .cz-board ul { list-style: none; margin: 0; padding: 0; }
 /* adoption: one stepped accent silhouette, its name set inside it */
-.cz-adopt { position: relative; min-width: 0; }
+.cz-adopt { position: relative; min-width: 0; container-type: inline-size; }
 .cz-tag { position: absolute; z-index: 1; left: 0; top: 0; margin: 0; }
 .cz-chart { display: flex; align-items: flex-end; height: 184px; }
 .cz-chart i { flex: 1; height: calc(var(--h) * 1%); background: var(--paper-accent); }
 .cz-board .cz-users { position: absolute; left: var(--s-3); bottom: var(--s-3); margin: 0; color: var(--surface); line-height: 1; }
 .cz-users span { display: block; font-size: var(--t-small); }
-.cz-users b { display: block; font-size: var(--t-h2); letter-spacing: -.02em; line-height: .98; white-space: nowrap; }
+.cz-users b { display: block; font-size: var(--t-h2); letter-spacing: -.02em; line-height: .98; }
+@container (max-width: 13em) {
+  .cz-board .cz-users { position: static; margin-top: var(--s-3); color: var(--on-surface); overflow-wrap: anywhere; }
+  .cz-tag { position: static; margin-bottom: var(--s-3); }
+}
 .cz-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-4); margin-top: var(--s-5); }
 .cz-hbars li { display: grid; grid-template-columns: 6.5em minmax(0, 1fr); gap: var(--s-3); align-items: center; font-size: var(--t-small); font-weight: var(--w-bold); }
 .cz-hbars li + li { margin-top: var(--s-1); }
@@ -177,6 +192,18 @@
   .cz-chart { height: 168px; }
 }
 
+/* contrast themes drop CSS backgrounds: redraw every mark that carries meaning */
+@media (forced-colors: active) {
+  .cz-chart i { border: var(--box-w) solid CanvasText; }
+  .cz-board .cz-users { position: static; margin-top: var(--s-3); }
+  .cz-hbars i, .cz-cap i, .cz-d--cache i:nth-child(odd), .cz-in, .cz-l, .cz-levers li::before { forced-color-adjust: none; background: CanvasText; }
+  .cz-hbars--eval li:first-child i { background: none; border-color: CanvasText; }
+  .cz-hbars--eval li:last-child i { background: CanvasText; }
+  .cz-spill i { background: repeating-linear-gradient(90deg, CanvasText 0 8px, transparent 8px 12px); }
+  .cz-d--res .cz-fill, .cz-d--res .cz-over { fill: CanvasText; }
+  .cz-d--res .cz-ceil { stroke: CanvasText; }
+}
+
 /* ---------- toolkit: a depot board off the spine ---------- */
 .cz-repos, .cz-certs, .cz-foot ul { list-style: none; margin: 0; padding: 0; }
 .cz-tools h2 { margin-bottom: var(--s-5); }
@@ -189,7 +216,7 @@
 .cz-repos a::after { content: ""; position: absolute; left: var(--len); top: calc(50% - var(--line-w) * 1.25); width: calc(var(--line-w) * 2.5); height: calc(var(--line-w) * 2.5); background: var(--line); }
 .cz-repos i { flex: 1; height: var(--line-w); background: var(--line); }
 .cz-repos a:hover { color: var(--accent); }
-.cz-repos a span { font-weight: var(--w-regular); font-size: .6em; }
+.cz-repos a span { font-weight: var(--w-regular); font-size: max(var(--t-label), .6em); }
 @media (max-width: 359.98px) { .cz-repos a { font-size: 1.125rem; gap: var(--s-2); } }
 @media (min-width: 768px) {
   .cz-repos::after { top: calc(44px - var(--line-w) / 2); bottom: calc(44px - var(--line-w) / 2); }
@@ -208,9 +235,17 @@
 .cz-tool dt::after { top: 12px; }
 .cz-tool dd:last-child::after { bottom: auto; height: 16px; }
 .cz-tool dd::before { content: ""; position: absolute; z-index: 1; left: 4px; top: 8px; width: 16px; height: 16px; border: var(--box-w) solid var(--line); border-radius: 50%; background: var(--bg); }
-/* the first group of each row carries the branch back to the spine */
+/* phone: each group is one wrapped line beside its station, on its own branch off the spine */
 @media (max-width: 767px) {
-  .cz-tool:nth-child(2n+1)::before { left: calc(var(--spine) - var(--lane-start)); width: calc(100% + var(--lane-start) - var(--spine)); }
+  .cz-tools h3 { margin-top: var(--s-6); }
+  .cz-toollist { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-4); }
+  .cz-tool { display: flex; flex-wrap: wrap; column-gap: var(--s-4); padding-left: var(--s-6); }
+  .cz-tool::before { left: calc(var(--spine) - var(--lane-start)); width: calc(var(--lane-start) - var(--spine)); }
+  .cz-tool dt, .cz-tool dd { padding: 0; }
+  .cz-tool dt { position: static; }
+  .cz-tool dt::after, .cz-tool dd::after { content: none; }
+  .cz-tool dd { padding-left: var(--s-4); }
+  .cz-tool dd::before { left: 0; top: 8px; width: 8px; height: 8px; border: 0; background: var(--line); }
 }
 @media (min-width: 768px) and (max-width: 1279px) {
   .cz-toollist { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -252,7 +287,7 @@
 .cz-top::after { right: 0; height: var(--line-w); }
 .cz-q { margin-bottom: var(--s-5); max-width: none; font-size: var(--t-h3); font-weight: var(--w-bold); line-height: 1.15; }
 .cz-name { margin: 0; max-width: none; text-transform: uppercase; font-weight: var(--w-bold); line-height: .9; letter-spacing: -.02em; }
-.cz-name span { display: block; white-space: nowrap; }
+.cz-name span { display: block; overflow-wrap: anywhere; }
 .cz-name span:first-child { font-size: 15.3cqi; }
 .cz-name span:last-child { font-size: 12.2cqi; }
 .cz-role { margin: var(--s-4) 0 var(--s-6); max-width: none; font-size: var(--t-h3); font-weight: var(--w-bold); line-height: 1.15; color: var(--accent); }

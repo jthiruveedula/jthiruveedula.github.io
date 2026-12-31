@@ -36,24 +36,29 @@ OP.scene('ai', function ({ gsap, ScrollTrigger, reduced, root }) {
 
     play('move', one('.ai-move'), function (tl) {
       settle(tl, one('.ai-snow'), 0)
-      draw(tl, one('.ai-bar'), row ? 'x' : 'y', 0.2, 0.6)
+      draw(tl, one('.ai-bar'), 'x', 0.2, 0.6)
       settle(tl, one('.ai-pipe p'), 0.4)
       settle(tl, one('.ai-bq'), 0.75)
     })
+    /* the fork and join rails are pseudo-elements: they wait with the agents */
+    function agentsIn(tl, parts, links, at) {
+      var agents = one('.ai-agents')
+      draw(tl, links[1], row ? 'x' : 'y', at, 0.15)
+      settle(tl, [parts[2], parts[3]], at + 0.1, 0.1)
+      draw(tl, links[2], row ? 'x' : 'y', at + 0.35, 0.15)
+      grade(tl, parts[4], at + 0.5)
+      agents.classList.add('is-wait'); waiting.push(agents)
+      tl.call(function () { agents.classList.remove('is-wait') }, null, at + 0.1)
+    }
+    var parts = all('.ai-build .ai-part'), links = all('.ai-build > .ai-link')
     play('build', one('.ai-build'), function (tl) {
-      var parts = all('.ai-build .ai-part'), links = all('.ai-build > .ai-link')
       settle(tl, parts[0], 0)
       draw(tl, links[0], row ? 'x' : 'y', 0.2, 0.15)
       settle(tl, parts[1], 0.3)
-      draw(tl, links[1], row ? 'x' : 'y', 0.5, 0.15)
-      settle(tl, [parts[2], parts[3]], 0.6, 0.1)
-      draw(tl, links[2], row ? 'x' : 'y', 0.85, 0.15)
-      grade(tl, parts[4], 1)
-      /* the fork and join rails are pseudo-elements: they wait with the agents */
-      var agents = one('.ai-agents')
-      agents.classList.add('is-wait'); waiting.push(agents)
-      tl.call(function () { agents.classList.remove('is-wait') }, null, 0.6)
+      if (row) agentsIn(tl, parts, links, 0.5)
     })
+    /* stacked, the drawing is taller than one trigger: the agents wait for their own */
+    if (!row) play('agents', one('.ai-agents'), function (tl) { agentsIn(tl, parts, links, 0) }, 'top 80%')
     play('test', one('.ai-test'), function (tl) {
       draw(tl, one('.ai-back__path'), row ? 'x' : 'y', 0, 0.5)
       settle(tl, one('.ai-back p'), 0.25)
@@ -63,23 +68,36 @@ OP.scene('ai', function ({ gsap, ScrollTrigger, reduced, root }) {
     /* the question travels the spine; each stage turns from rule to line as it arrives.
        Side by side it is one run; stacked, each leg waits until its own stage is on screen. */
     var flow = one('.ai-flow'), stages = all('.ai-st'), marker = one('.ai-marker')
-    function y(i) { return function () { return stages[i].offsetTop + stages[i].offsetHeight / 2 - marker.offsetHeight / 2 } }
+    /* side by side the marker rides the run through each shape; on a phone it stays on the spine */
+    var onRun = matchMedia('(min-width: 768px)').matches
+    var wide = matchMedia('(min-width: 1180px)').matches
+    function at(i) {
+      var s = stages[i]
+      var el = s.querySelector(s.classList.contains('gate') ? 'svg' : '.ai-stage')
+      var box = el.getBoundingClientRect(), base = flow.getBoundingClientRect()
+      return {
+        x: onRun ? box.left + box.width / 2 - base.left - marker.offsetLeft - marker.offsetWidth / 2 : 0,
+        y: box.top + box.height / 2 - base.top - marker.offsetHeight / 2
+      }
+    }
+    function x(i) { return function () { return at(i).x } }
+    function y(i) { return function () { return at(i).y } }
     function leg(tl, i) {
       var s = stages[i]
       s.classList.add('is-wait'); waiting.push(s)
-      tl.set(marker, { opacity: 1, y: y(i - 1) })
-      tl.to(marker, { y: y(i), duration: 0.2, ease: 'power1.inOut' })
+      tl.set(marker, { opacity: 1, x: x(i - 1), y: y(i - 1) })
+      tl.to(marker, { x: x(i), y: y(i), duration: 0.2, ease: 'power1.inOut' })
       tl.call(function () { s.classList.remove('is-wait') })
       tl.set(marker, { opacity: 0 })
     }
-    function answer(tl, at) {
-      draw(tl, one(row && matchMedia('(min-width: 1180px)').matches ? '.ai-out' : '.ai-feed'), 'x', at, 0.15)
+    function answer(tl, start) {
+      draw(tl, one(wide ? '.ai-out' : '.ai-feed'), onRun && !wide ? 'y' : 'x', start, 0.15)
       settle(tl, one('.ai-answer .ai-card'), '>')
       grade(tl, all('.ai-card .chip'), '>', 0.12)
     }
     /* the blocked request is readable from the start; only its verdict lands */
-    function verdict(tl, at) { grade(tl, one('.ai-verdict'), at) }
-    if (row) {
+    function verdict(tl, start) { grade(tl, one('.ai-verdict'), start) }
+    if (onRun) {
       play('ask', flow, function (tl) {
         stages.forEach(function (s, i) { if (i) leg(tl, i) })
         answer(tl, '>')
@@ -103,11 +121,13 @@ OP.scene('ai', function ({ gsap, ScrollTrigger, reduced, root }) {
       draw(tl, one('.ai-bus__in'), 'y', 0.55, 0.15)
       settle(tl, all('.ai-tools li'), 0.65, 0.12)
       result(tl, 1.1)
-    })
+    }, row ? undefined : 'top 85%')
     if (!row) {
-      play('tools', one('.ai-tools'), function (tl) { settle(tl, all('.ai-tools li'), 0, 0.12) }, 'top 80%')
+      /* the choices come after the chooser, even when both lines are crossed at once */
+      play('tools', one('.ai-tools'), function (tl) { settle(tl, all('.ai-tools li'), 0.5, 0.12) }, 'top 80%')
       play('result', one('.ai-res'), function (tl) { result(tl, 0) }, 'top 85%')
     }
+    play('loop', one('.ai-loop'), function (tl) { settle(tl, all('.ai-loop li'), 0, 0.1) })
   }, root)
   return function () {
     waiting.forEach(function (s) { s.classList.remove('is-wait') })

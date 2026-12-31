@@ -62,6 +62,19 @@ details.cl-more > summary { display: inline-flex; }
 .cl-phase { position: relative; width: 28px; height: 28px; background: var(--surface); border: var(--rule-w) solid var(--on-surface); }
 .cl-phase::before { content: ""; position: absolute; top: calc(100% + var(--rule-w)); left: calc(50% - var(--box-w) * 1.5); width: calc(var(--box-w) * 3); height: 42px; background: var(--line); }
 .cl-phase::after { content: ""; position: absolute; left: 8px; top: 3px; width: 7px; height: 14px; border: solid var(--pass); border-width: 0 4px 4px 0; rotate: 45deg; }
+@media (max-width: 1023.98px) { .cl-job--nrg { container: cl-nrg / inline-size; } }
+/* em tracks the text size: true only with enlarged text, where three columns cannot hold the names */
+@container cl-nrg (max-width: 14em) {
+  .cl-bridge { grid-template-columns: var(--s-6) minmax(0, 1fr); grid-template-rows: auto auto 132px auto; height: auto; }
+  .cl-wayname { grid-area: 1 / 1 / 2 / 3; justify-self: start; }
+  .cl-way { grid-area: 2 / 1 / 5 / 2; margin: var(--s-5) 0; border-width: calc(var(--line-w) / 2) 0 calc(var(--line-w) / 2) calc(var(--line-w) / 2); border-bottom-style: solid; border-radius: var(--line-w) 0 0 var(--line-w); }
+  .cl-way::after { left: auto; right: -2px; bottom: auto; top: calc(var(--line-w) / -4); translate: 0 -50%; border: 10px solid transparent; border-left: 14px solid var(--line); border-right: 0; }
+  .cl-bank--from { grid-area: 2 / 2; min-height: 64px; }
+  .cl-deck { grid-area: 3 / 2; flex-direction: column; align-items: center; padding: 0; }
+  .cl-deck::before, .cl-phase::before { content: none; }
+  .cl-beam { left: calc(50% - var(--line-w) / 2); right: auto; top: 0; bottom: 0; width: var(--line-w); height: auto; }
+  .cl-bank--to { grid-area: 4 / 2; min-height: 64px; }
+}
 
 /* ---------- Definity: the meaning test ---------- */
 .cl-def { position: relative; margin-top: var(--s-9); }
@@ -115,7 +128,8 @@ details.cl-more > summary { display: inline-flex; }
 
 @media (min-width: 1024px) {
   /* one branch leaves the spine, and drops from each station into its own drawing */
-  .cl-jobs { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s-6); padding-top: var(--s-7); --rail: calc(var(--line-w) * 2 + var(--s-4)); }
+  .cl > .lane > h2 { margin-bottom: var(--s-5); }
+  .cl-jobs { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s-6); margin-top: 0; padding-top: var(--s-6); --rail: calc(var(--line-w) * 2 + var(--s-4)); }
   .cl-jobs::before { content: ""; position: absolute; top: 0; height: var(--line-w); background: var(--line);
     left: calc(var(--spine) - var(--lane-start)); width: calc(var(--lane-start) - var(--spine) + 50% + var(--s-6) / 2 + var(--rail) + var(--line-w) / 2); }
   .cl-job { grid-row: span 5; display: grid; grid-template-columns: var(--rail) minmax(0, 1fr); grid-template-rows: subgrid; gap: var(--s-4) 0; }
@@ -123,16 +137,23 @@ details.cl-more > summary { display: inline-flex; }
   /* --entry: where the drop turns into the drawing, measured down from the drawing's top */
   #schwab { --entry: 36px; }
   #hca { --entry: 87px; }
-  #nrg { --entry: 240px; }
+  #nrg { --entry: 256px; }
   .cl-job::before { grid-area: 1 / 1 / 4 / 3; box-sizing: border-box; height: auto; background: none;
-    top: calc(var(--s-7) * -1); bottom: calc(320px - var(--entry) - var(--line-w) / 2);
+    top: calc(var(--s-6) * -1); bottom: calc(320px - var(--entry) - var(--line-w) / 2);
     left: calc(var(--line-w) / 2); width: calc(var(--rail) - var(--line-w) / 2);
     border: solid var(--line); border-width: 0 0 var(--line-w) var(--line-w); border-bottom-left-radius: var(--line-w); }
-  .cl-job > .stop { left: 0; top: calc(var(--s-7) * -1 - var(--line-w) / 2); }
+  .cl-job > .stop { left: 0; top: calc(var(--s-6) * -1 - var(--line-w) / 2); }
   .cl-job > .slate { grid-row: 1; }
   .cl-line { grid-row: 2; }
   .cl-dg { grid-row: 3; align-self: end; max-width: none; }
   .cl-merge, .cl-vault { height: 320px; }
+  /* a lower deck: AWS reads as a bank, not a slab, and the three phases have air */
+  .cl-bridge { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.45fr) minmax(0, 1.5fr); grid-template-rows: auto minmax(0, 1fr) 128px; }
+  .cl-deck { padding-top: 46px; }
+  .cl-beam { top: calc(64px - var(--line-w) / 2); }
+  .cl-phase { width: min(36px, 8cqi); height: min(36px, 8cqi); }
+  .cl-phase::before { height: 46px; }
+  .cl-phase::after { left: 29%; top: 12%; width: 22%; height: 52%; }
   .cl-chip { grid-row: 4; justify-self: start; }
   .cl-more { grid-row: 5; align-self: start; margin-top: 0; }
   /* two columns: the third employer takes its own full row, with its own stub */
@@ -156,7 +177,7 @@ details.cl-more > summary { display: inline-flex; }
   .cl-jobs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .cl-jobs::before { width: calc(var(--lane-start) - var(--spine) + (100% - var(--s-6) * 2) * 2 / 3 + var(--s-6) * 2 + var(--rail) + var(--line-w) / 2); }
   .cl-job--nrg { grid-column: auto; grid-row: span 5; grid-template-rows: subgrid; padding-top: 0; }
-  .cl-job--nrg::before { top: calc(var(--s-7) * -1); }
-  .cl-job--nrg > .stop { top: calc(var(--s-7) * -1 - var(--line-w) / 2); }
+  .cl-job--nrg::before { top: calc(var(--s-6) * -1); }
+  .cl-job--nrg > .stop { top: calc(var(--s-6) * -1 - var(--line-w) / 2); }
   .cl-job--nrg::after { content: none; }
 }
