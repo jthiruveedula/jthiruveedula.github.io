@@ -1,0 +1,63 @@
+/* The only file that may contain colour or font-family literals. Import first in src/home/home.css. */
+:root {
+  color-scheme: light;
+  --violet-bg:#4512C2; --violet-ink:#FFFFFF; --violet-ink2:#DDD2FF; --violet-line:#FFFFFF; --violet-accent:#FFB000; --violet-surface:#FFFFFF; --violet-on:#17083F; --violet-on2:#4A3D73; --violet-rule:#A996EC; --violet-pass:#0F6B3A; --violet-stop:#B3261E;
+  --marigold-bg:#FFB000; --marigold-ink:#190E00; --marigold-ink2:#3D2800; --marigold-line:#190E00; --marigold-accent:#4512C2; --marigold-surface:#FFF4D9; --marigold-on:#190E00; --marigold-on2:#5A4200; --marigold-rule:#6B4A00; --marigold-pass:#0F6B3A; --marigold-stop:#B3261E;
+  --cobalt-bg:#0A3BC4; --cobalt-ink:#FFFFFF; --cobalt-ink2:#D3DEFF; --cobalt-line:#FFFFFF; --cobalt-accent:#FFB000; --cobalt-surface:#FFFFFF; --cobalt-on:#071A55; --cobalt-on2:#3B4A78; --cobalt-rule:#8FA8F0; --cobalt-pass:#0F6B3A; --cobalt-stop:#B3261E;
+  --paper-bg:#F2F0EA; --paper-ink:#121015; --paper-ink2:#4A4652; --paper-line:#4512C2; --paper-accent:#4512C2; --paper-surface:#FFFFFF; --paper-on:#121015; --paper-on2:#4A4652; --paper-rule:#77727F; --paper-pass:#0F6B3A; --paper-stop:#B3261E;
+  --night-bg:#0E0D10; --night-ink:#F2F0EA; --night-ink2:#B9B5C2; --night-line:#FFB000; --night-accent:#FFB000; --night-surface:#1B191F; --night-on:#F2F0EA; --night-on2:#B9B5C2; --night-rule:#7A7584; --night-pass:#7BE0A6; --night-stop:#FF9D94;
+
+  --font-sans: "Helvetica Neue", Helvetica, Arial, "Liberation Sans", Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  --w-regular: 400; --w-bold: 700;
+
+  --t-label: 0.8125rem;   /* 13px, mono; smallest text anywhere */
+  --t-small: 0.9375rem;
+  --t-body: clamp(1.0625rem, 1rem + 0.25vw, 1.25rem);
+  --t-h3: clamp(1.375rem, 1rem + 1.2vw, 2rem);
+  --t-h2: clamp(2.25rem, 1rem + 4vw, 4.5rem);
+  --t-figure: clamp(2rem, 0.5rem + 6vw, 6.5rem);
+
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px;
+  --scene-pad: var(--s-7);
+  --page-max: 1440px;
+
+  --line-w: 8px;
+  --spine: 16px;          /* centre of the line from the page column's left edge */
+  --lane-start: 40px;     /* content left edge */
+  --gutter-r: 16px;
+  --rule-w: 2px;
+  --box-w: 4px;
+
+  --dur-short: 200ms; --dur-draw: 600ms; --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+@media (min-width: 768px)  { :root { --line-w: 16px; --spine: 32px; --lane-start: 72px; --gutter-r: 32px; --scene-pad: var(--s-8); } }
+@media (min-width: 1024px) { :root { --spine: 44px; --lane-start: 96px; --gutter-r: 48px; } }
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --violet-bg:#23095E; --violet-ink:#F4F0FF; --violet-ink2:#C7B8F5; --violet-line:#F4F0FF; --violet-accent:#FFB000; --violet-surface:#321582; --violet-on:#F4F0FF; --violet-on2:#CFC2F7; --violet-rule:#8E76DC; --violet-pass:#7BE0A6; --violet-stop:#FF9D94;
+  --marigold-bg:#2E1F00; --marigold-ink:#FFC342; --marigold-ink2:#EBD6A6; --marigold-line:#FFB000; --marigold-accent:#C4ADFF; --marigold-surface:#412D02; --marigold-on:#FFF0CC; --marigold-on2:#EBD6A6; --marigold-rule:#B08A35; --marigold-pass:#7BE0A6; --marigold-stop:#FF9D94;
+  --cobalt-bg:#07205F; --cobalt-ink:#EEF2FF; --cobalt-ink2:#B8C7F5; --cobalt-line:#EEF2FF; --cobalt-accent:#FFB000; --cobalt-surface:#0E2C7C; --cobalt-on:#EEF2FF; --cobalt-on2:#C3D0F8; --cobalt-rule:#6F8BDD; --cobalt-pass:#7BE0A6; --cobalt-stop:#FF9D94;
+  --paper-bg:#151318; --paper-ink:#F2F0EA; --paper-ink2:#B9B5C2; --paper-line:#9D7BFF; --paper-accent:#B59CFF; --paper-surface:#201D25; --paper-on:#F2F0EA; --paper-on2:#B9B5C2; --paper-rule:#7A7584; --paper-pass:#7BE0A6; --paper-stop:#FF9D94;
+  --night-bg:#08070A; --night-ink:#F2F0EA; --night-ink2:#B9B5C2; --night-line:#FFB000; --night-accent:#FFB000; --night-surface:#17151B; --night-on:#F2F0EA; --night-on2:#B9B5C2; --night-rule:#736E7D; --night-pass:#7BE0A6; --night-stop:#FF9D94;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --violet-bg:#23095E; --violet-ink:#F4F0FF; --violet-ink2:#C7B8F5; --violet-line:#F4F0FF; --violet-accent:#FFB000; --violet-surface:#321582; --violet-on:#F4F0FF; --violet-on2:#CFC2F7; --violet-rule:#8E76DC; --violet-pass:#7BE0A6; --violet-stop:#FF9D94;
+    --marigold-bg:#2E1F00; --marigold-ink:#FFC342; --marigold-ink2:#EBD6A6; --marigold-line:#FFB000; --marigold-accent:#C4ADFF; --marigold-surface:#412D02; --marigold-on:#FFF0CC; --marigold-on2:#EBD6A6; --marigold-rule:#B08A35; --marigold-pass:#7BE0A6; --marigold-stop:#FF9D94;
+    --cobalt-bg:#07205F; --cobalt-ink:#EEF2FF; --cobalt-ink2:#B8C7F5; --cobalt-line:#EEF2FF; --cobalt-accent:#FFB000; --cobalt-surface:#0E2C7C; --cobalt-on:#EEF2FF; --cobalt-on2:#C3D0F8; --cobalt-rule:#6F8BDD; --cobalt-pass:#7BE0A6; --cobalt-stop:#FF9D94;
+    --paper-bg:#151318; --paper-ink:#F2F0EA; --paper-ink2:#B9B5C2; --paper-line:#9D7BFF; --paper-accent:#B59CFF; --paper-surface:#201D25; --paper-on:#F2F0EA; --paper-on2:#B9B5C2; --paper-rule:#7A7584; --paper-pass:#7BE0A6; --paper-stop:#FF9D94;
+    --night-bg:#08070A; --night-ink:#F2F0EA; --night-ink2:#B9B5C2; --night-line:#FFB000; --night-accent:#FFB000; --night-surface:#17151B; --night-on:#F2F0EA; --night-on2:#B9B5C2; --night-rule:#736E7D; --night-pass:#7BE0A6; --night-stop:#FF9D94;
+  }
+}
+
+/* A ground maps one palette to the generic names components use. */
+[data-ground="violet"] { --bg:var(--violet-bg); --ink:var(--violet-ink); --ink-2:var(--violet-ink2); --line:var(--violet-line); --accent:var(--violet-accent); --surface:var(--violet-surface); --on-surface:var(--violet-on); --on-surface-2:var(--violet-on2); --rule:var(--violet-rule); --pass:var(--violet-pass); --stop:var(--violet-stop); --focus:var(--violet-ink); }
+[data-ground="marigold"] { --bg:var(--marigold-bg); --ink:var(--marigold-ink); --ink-2:var(--marigold-ink2); --line:var(--marigold-line); --accent:var(--marigold-accent); --surface:var(--marigold-surface); --on-surface:var(--marigold-on); --on-surface-2:var(--marigold-on2); --rule:var(--marigold-rule); --pass:var(--marigold-pass); --stop:var(--marigold-stop); --focus:var(--marigold-ink); }
+[data-ground="cobalt"] { --bg:var(--cobalt-bg); --ink:var(--cobalt-ink); --ink-2:var(--cobalt-ink2); --line:var(--cobalt-line); --accent:var(--cobalt-accent); --surface:var(--cobalt-surface); --on-surface:var(--cobalt-on); --on-surface-2:var(--cobalt-on2); --rule:var(--cobalt-rule); --pass:var(--cobalt-pass); --stop:var(--cobalt-stop); --focus:var(--cobalt-ink); }
+[data-ground="paper"] { --bg:var(--paper-bg); --ink:var(--paper-ink); --ink-2:var(--paper-ink2); --line:var(--paper-line); --accent:var(--paper-accent); --surface:var(--paper-surface); --on-surface:var(--paper-on); --on-surface-2:var(--paper-on2); --rule:var(--paper-rule); --pass:var(--paper-pass); --stop:var(--paper-stop); --focus:var(--paper-ink); }
+[data-ground="night"] { --bg:var(--night-bg); --ink:var(--night-ink); --ink-2:var(--night-ink2); --line:var(--night-line); --accent:var(--night-accent); --surface:var(--night-surface); --on-surface:var(--night-on); --on-surface-2:var(--night-on2); --rule:var(--night-rule); --pass:var(--night-pass); --stop:var(--night-stop); --focus:var(--night-ink); }
+[data-ground] { background: var(--bg); color: var(--ink); }
+.surface { background: var(--surface); color: var(--on-surface); --ink: var(--on-surface); --ink-2: var(--on-surface-2); --focus: var(--on-surface); --line: var(--on-surface); --rule: var(--on-surface-2); --accent: var(--on-surface); }

@@ -76,21 +76,21 @@
 </script>
 <style>
   :root {
-    --ink: #0f172a;
-    --slate: #334155;
-    --muted: #64748b;
-    --accent: #1e3a8a;
-    --accent2: #0f766e;
-    --rule: #cbd5e1;
-    --bg: #ffffff;
-    --chip: #eef2ff;
-    --chip2: #ecfdf5;
+    --ink: #121015;
+    --slate: #4A4652;
+    --muted: #4A4652;
+    --accent: #4512C2;
+    --accent2: #4512C2;
+    --rule: #77727F;
+    --bg: #fff;
+    --chip: #F2F0EA;
+    --chip2: #F2F0EA;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body {
-    background: #e9edf3;
+    background: #F2F0EA;
     color: var(--ink);
-    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-family: "Helvetica Neue", Helvetica, Arial, "Liberation Sans", Roboto, sans-serif;
     font-size: 10.3pt;
     line-height: 1.4;
     -webkit-font-smoothing: antialiased;
@@ -101,7 +101,7 @@
     min-height: 11in;
     margin: 24px auto;
     padding: 0.5in 0.6in;
-    box-shadow: 0 10px 40px rgba(15, 23, 42, 0.12);
+    box-shadow: 0 10px 40px rgba(18, 16, 21, 0.12);
   }
   header h1 {
     font-size: 23pt;
@@ -280,6 +280,22 @@
     text-transform: uppercase;
     letter-spacing: 0.06em;
     margin-right: 6px;
+  }
+  @media screen {
+    .page { border-left: 6px solid var(--accent); }
+  }
+  /* narrow screens only; the printed page keeps the layout above */
+  @media screen and (max-width: 640px) {
+    html, body { overflow-wrap: break-word; }
+    .page { margin: 0; padding: 24px 16px; min-height: 0; }
+    .grid, .two-col { grid-template-columns: minmax(0, 1fr); }
+    .ach { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid .row .k { flex-basis: 104px; }
+    .role-head { flex-wrap: wrap; row-gap: 2px; }
+    header .contact { flex-direction: column; align-items: flex-start; gap: 0; }
+    header .contact span.sep { display: none; }
+    header .headline .pipe { margin: 0 3px; }
+    header .contact a { display: inline-flex; align-items: center; min-height: 44px; }
   }
   @media print {
     @page { size: letter; margin: 0.35in; }

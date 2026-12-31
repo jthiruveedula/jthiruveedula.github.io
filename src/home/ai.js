@@ -1,48 +1,93 @@
 import { OP } from './base.js'
 
-OP.scene('ai', function ({ gsap, reduced, root }) {
-  /* everything is drawn at rest; motion only replays how it got there */
-  if (reduced) return;
+var played = {}
+
+/* Each drawing plays once: branches draw, parts settle, the question runs through the gates,
+   then the verdicts land. CSS is the finished drawing; only from() sets start states. */
+OP.scene('ai', function ({ gsap, ScrollTrigger, reduced, root }) {
+  if (reduced) return
+  var waiting = []
   var ctx = gsap.context(function () {
-    function one(s) { return root.querySelector(s); }
-    function all(s) { return [].slice.call(root.querySelectorAll(s)); }
-    var wide = matchMedia('(min-width: 1180px)').matches;
-    function grow() { return wide ? { scaleX: 0 } : { scaleY: 0 }; }
-    function full(o) { return Object.assign(wide ? { scaleX: 1 } : { scaleY: 1 }, o); }
+    function one(s) { return root.querySelector(s) }
+    function all(s) { return Array.prototype.slice.call(root.querySelectorAll(s)) }
+    var row = matchMedia('(min-width: 1024px)').matches
 
-    /* 6: the plug crosses, the row flows, agents and card settle */
-    var t6 = gsap.timeline();
-    t6.fromTo('.ai-pipe', grow(), full({ duration: 0.6, ease: 'power2.inOut' }))
-      .fromTo('.ai-gcp > .ai-l > i', { '--p': 0, opacity: 1 }, { '--p': 1, duration: 0.25, stagger: 0.18, ease: 'none' })
-      .to('.ai-gcp > .ai-l > i', { opacity: 0, duration: 0.1 })
-      .fromTo('.ai-agents > li, .ai-out', { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, stagger: 0.12 }, 0.9)
-      .fromTo('.ai-back__line', { clipPath: 'inset(0 0 0 100%)' }, { clipPath: 'inset(0 0 0 0%)', duration: 0.5 })
-      .set('.ai-back__line', { clearProps: 'clipPath' });
-    OP.once(one('.ai-w'), t6);
+    function play(key, el, build) {
+      if (!el || played[key]) return
+      var tl = gsap.timeline({ paused: true, onComplete: function () { played[key] = true } })
+      build(tl)
+      ScrollTrigger.create({ trigger: el, start: 'top 75%', once: true, onEnter: function () { tl.play() } })
+    }
+    function draw(tl, el, axis, at, time) {
+      var from = { duration: time || 0.25, ease: 'none', clearProps: 'transform' }
+      from[axis === 'x' ? 'scaleX' : 'scaleY'] = 0
+      tl.from(el, from, at)
+    }
+    function settle(tl, el, at, each) {
+      tl.from(el, { y: 16, opacity: 0, duration: 0.25, stagger: each || 0, ease: 'power2.out', clearProps: 'transform,opacity' }, at)
+    }
+    function grade(tl, el, at, each) {
+      tl.from(el, { scale: 0.9, opacity: 0, duration: 0.25, stagger: each || 0, ease: 'power2.out', clearProps: 'transform,opacity' }, at)
+    }
 
-    /* 7: pipe drawn back from the card, a bad prompt stops at gate one, a good one passes */
-    var links = all('.ai-ans > .ai-l'), dots = all('.ai-ans > .ai-l > i'), t7 = gsap.timeline();
-    t7.fromTo(links.slice().reverse(), grow(), full({ duration: 0.14, stagger: 0.14, ease: 'none' }))
-      .fromTo(dots[0], { '--p': 0, opacity: 1, backgroundColor: 'var(--stop)' }, { '--p': 1, duration: 0.45, immediateRender: false })
-      .fromTo('.ai-ans .ai-stop', { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3 })
-      .set(dots[0], { opacity: 0, clearProps: 'backgroundColor' });
-    dots.forEach(function (d) {
-      t7.fromTo(d, { '--p': 0, opacity: 1 }, { '--p': 1, duration: 0.25, ease: 'none', immediateRender: false }).set(d, { opacity: 0 });
-    });
-    t7.fromTo('.ai-card .ai-thread', { scaleX: 0 }, { scaleX: 1, duration: 0.4 });
-    OP.once(one('.ai-ans'), t7);
+    play('move', one('.ai-move'), function (tl) {
+      settle(tl, one('.ai-snow'), 0)
+      draw(tl, one('.ai-bar'), row ? 'x' : 'y', 0.2, 0.6)
+      settle(tl, one('.ai-pipe p'), 0.4)
+      settle(tl, one('.ai-bq'), 0.75)
+    })
+    play('build', one('.ai-build'), function (tl) {
+      var parts = all('.ai-build .ai-part'), links = all('.ai-build > .ai-link')
+      settle(tl, parts[0], 0)
+      draw(tl, links[0], row ? 'x' : 'y', 0.2, 0.15)
+      settle(tl, parts[1], 0.3)
+      draw(tl, links[1], row ? 'x' : 'y', 0.5, 0.15)
+      settle(tl, [parts[2], parts[3]], 0.6, 0.1)
+      draw(tl, links[2], row ? 'x' : 'y', 0.85, 0.15)
+      grade(tl, parts[4], 1)
+    })
+    play('test', one('.ai-test'), function (tl) {
+      draw(tl, one('.ai-back__path'), row ? 'x' : 'y', 0, 0.5)
+      settle(tl, one('.ai-back p'), 0.25)
+      settle(tl, one('.ai-score'), 0.45)
+    })
 
-    /* 8: one request takes the Rust branch and returns; then the strip draws */
-    var t8 = gsap.timeline();
-    t8.fromTo('.ai-in > i', { '--p': 0, opacity: 1 }, { '--p': 1, duration: 0.5, ease: 'none' })
-      .set('.ai-in > i', { opacity: 0 })
-      .fromTo('.ai-picked', { x: -14, opacity: 0.35 }, { x: 0, opacity: 1, duration: 0.4 })
-      .fromTo('.ai-res', { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35 });
-    OP.once(one('.ai-y'), t8);
-    var t9 = gsap.timeline();
-    t9.fromTo('.ai-ring > li', { y: 10, opacity: 0 }, { y: 0, opacity: 1, duration: 0.25, stagger: 0.18 })
-      .fromTo('.ai-curl', { opacity: 0 }, { opacity: 1, duration: 0.3 });
-    OP.once(one('.ai-ring'), t9);
-  }, root);
-  return function () { ctx.revert(); };
-});
+    /* the question travels the spine; each stage turns from rule to line as it arrives */
+    var flow = one('.ai-flow')
+    play('ask', flow, function (tl) {
+      var stages = all('.ai-st'), marker = one('.ai-marker')
+      stages.forEach(function (s, i) { if (i) { s.classList.add('is-wait'); waiting.push(s) } })
+      var y = function (i) { return function () { return stages[i].offsetTop + stages[i].offsetHeight / 2 - marker.offsetHeight / 2 } }
+      tl.set(marker, { opacity: 1, y: y(0) })
+      stages.forEach(function (s, i) {
+        if (!i) return
+        tl.to(marker, { y: y(i), duration: 0.35, ease: 'power1.inOut' })
+        tl.call(function () { s.classList.remove('is-wait') })
+      })
+      tl.set(marker, { opacity: 0 })
+      settle(tl, one('.ai-answer'), '>')
+      grade(tl, all('.ai-card .chip'), '>', 0.12)
+      draw(tl, one('.ai-spur__stem'), 'y', '>0.1', 0.15)
+      settle(tl, one('.ai-blocked'), '<')
+      grade(tl, one('.ai-verdict'), '>0.1')
+    })
+
+    play('pick', one('.ai-y'), function (tl) {
+      settle(tl, one('.ai-req'), 0)
+      draw(tl, one('.ai-top .ai-link'), row ? 'x' : 'y', 0.2, 0.15)
+      settle(tl, one('.ai-agent'), 0.3)
+      if (row) draw(tl, one('.ai-bus__in'), 'y', 0.55, 0.15)
+      settle(tl, all('.ai-tools li'), 0.65, 0.12)
+      draw(tl, one('.ai-drop'), 'y', 1.1, 0.2)
+      settle(tl, one('.ai-res'), 1.25)
+    })
+    play('steps', one('.ai-loop'), function (tl) {
+      settle(tl, all('.ai-steps li'), 0, 0.12)
+      tl.from(one('.ai-return'), { opacity: 0, duration: 0.3, clearProps: 'opacity' })
+    })
+  }, root)
+  return function () {
+    waiting.forEach(function (s) { s.classList.remove('is-wait') })
+    ctx.revert()
+  }
+})

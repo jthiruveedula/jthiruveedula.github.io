@@ -10,33 +10,9 @@ export const OP = (function () {
   var mqDark = matchMedia('(prefers-color-scheme: dark)');
 
   function all(sel) { return Array.prototype.slice.call(doc.querySelectorAll(sel)); }
-  function headerH() {
-    var h = doc.querySelector('.op-top');
-    return h ? h.offsetHeight : parseFloat(getComputedStyle(html).getPropertyValue('--header-h')) || 0;
-  }
   function showAll() { all('[data-rise]').forEach(function (e) { e.classList.add('is-in'); }); }
 
   function scene(name, init) { scenes.push({ name: name, init: init }); }
-
-  function framed(el, extra) {
-    function tall() { return el.offsetHeight > innerHeight - headerH() - 120; }
-    var cfg = {
-      trigger: el,
-      start: function () { return tall() ? 'top 70%' : 'bottom bottom'; },
-      end: function () { return tall() ? 'bottom 60%' : 'top ' + headerH() + 'px'; },
-      scrub: 0.5,
-      invalidateOnRefresh: true
-    };
-    for (var k in extra) cfg[k] = extra[k];
-    return cfg;
-  }
-
-  function once(el, timeline) {
-    timeline.pause();
-    var d = timeline.duration();
-    if (d > 0.6) timeline.timeScale(d / 0.6);
-    return ScrollTrigger.create({ trigger: el, start: 'top 92%', once: true, onEnter: function () { timeline.play(); } });
-  }
 
   function teardown() {
     cleanups.splice(0).forEach(function (fn) { try { fn(); } catch (e) { console.error(e); } });
@@ -49,7 +25,7 @@ export const OP = (function () {
       var root = doc.querySelector('[data-scene="' + s.name + '"]');
       if (!root) return;
       try {
-        var off = s.init({ gsap: gsap, ScrollTrigger: ScrollTrigger, reduced: reduced, isMobile: mqMobile.matches, root: root });
+        var off = s.init({ gsap: gsap, ScrollTrigger: ScrollTrigger, reduced: reduced, root: root });
         if (typeof off === 'function') cleanups.push(off);
       } catch (e) {
         failed = true;
@@ -109,9 +85,30 @@ export const OP = (function () {
     }, 2500);
   }
 
+  /* any [data-reveal-email] button becomes a mail link; the address is joined only on request */
+  function email() {
+    var live = doc.createElement('p');
+    live.className = 'sr';
+    live.setAttribute('aria-live', 'polite');
+    doc.body.appendChild(live);
+    doc.addEventListener('click', function (ev) {
+      var button = ev.target.closest && ev.target.closest('[data-reveal-email]');
+      if (!button || !button.isConnected) return;
+      var parts = ['jagadeeshthiruveedula77', 'gmail.com'], address = parts.join('@');
+      var link = doc.createElement('a');
+      link.className = button.className.replace(/\b(jsonly|cz-reveal)\b/g, '').trim() + ' btn--addr';
+      link.href = 'mailto:' + address;
+      link.append(parts[0], doc.createElement('wbr'), '@' + parts[1]);
+      button.replaceWith(link);
+      link.focus();
+      live.textContent = 'Email address shown: ' + address;
+    });
+  }
+
   function start() {
     try {
       theme();
+      email();
       gsap.registerPlugin(ScrollTrigger);
       run(false);
       rise();
@@ -137,5 +134,5 @@ export const OP = (function () {
     }
   }
 
-  return { scene: scene, framed: framed, once: once, headerH: headerH, start: start };
+  return { scene: scene, start: start };
 })();
