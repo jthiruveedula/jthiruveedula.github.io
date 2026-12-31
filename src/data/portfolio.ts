@@ -972,6 +972,7 @@ export const portfolio: PortfolioData = {
     },
     {
       "company": "John Wiley & Sons",
+      "location": "Remote",
       "client": "Wiley CXO & platform leadership (embedded engagement, Remote)",
       "title": "Forward Deployed AI Architect",
       "start": "2025-05",
@@ -1026,6 +1027,7 @@ export const portfolio: PortfolioData = {
         "Cloud Composer",
         "Pub/Sub",
         "Vertex AI",
+        "Google ADK",
         "LangGraph",
         "LangChain",
         "MCP",
@@ -1033,6 +1035,7 @@ export const portfolio: PortfolioData = {
         "RAGAS",
         "LangSmith",
         "Langfuse",
+        "Arize Phoenix",
         "MLflow",
         "GPT-5",
         "Gemini 3.5 Flash",
@@ -1049,6 +1052,7 @@ export const portfolio: PortfolioData = {
     },
     {
       "company": "Definity",
+      "location": "Remote",
       "client": "Definity mainframe operations (Remote)",
       "title": "Forward Deployed Data Architect",
       "start": "2024-11",
@@ -1057,7 +1061,7 @@ export const portfolio: PortfolioData = {
       "summary": "GenAI-powered mainframe modernization for an insurance carrier — translating COBOL-era logic into governed cloud pipelines.",
       "highlights": [
         "Ran discovery across 12 COBOL/legacy workstreams to prioritize migration sequencing by risk and value.",
-        "Built GenAI code-translation pipeline (Mainframe/COBOL → BigQuery SQL + PySpark) with a semantic-fidelity eval harness; deployed into the customer's GCP VPC behind their IAM.",
+        "Designed an LLM pipeline that turns translated COBOL into BigQuery SQL, Composer DAGs and Dataproc pipelines, with a test that scores each translation for meaning before it ships.",
         "Designed high-throughput PySpark + BigQuery + Pub/Sub pipelines for batch and real-time streaming; refactored legacy logic into modern, audit-ready, anomaly-resistant patterns with data-quality gates.",
         "Mentored the customer engineering team on AI-assisted modernization; codified 5 reusable transformation patterns into the internal platform playbook."
       ],
@@ -1074,18 +1078,19 @@ export const portfolio: PortfolioData = {
       "tech": [
         "GCP",
         "BigQuery",
+        "Cloud Composer",
+        "Dataproc",
         "PySpark",
         "Pub/Sub",
         "GenAI Code Translation",
         "Mainframe/COBOL",
-        "Databricks",
-        "Delta Lake",
         "VPC",
         "IAM"
       ]
     },
     {
       "company": "NRG Energy",
+      "location": "Remote",
       "client": "Energy operations analytics (Remote)",
       "title": "Forward Deployed Data Architect",
       "start": "2024-08",
@@ -1126,6 +1131,7 @@ export const portfolio: PortfolioData = {
     },
     {
       "company": "HCA Healthcare",
+      "location": "Nashville, TN",
       "client": "Nashville, TN",
       "title": "Associate Data Architect",
       "start": "2022-09",
@@ -1180,6 +1186,7 @@ export const portfolio: PortfolioData = {
     },
     {
       "company": "Charles Schwab",
+      "location": "Austin, TX",
       "client": "Austin, TX",
       "title": "Senior Data Engineer",
       "start": "2019-04",
@@ -1235,6 +1242,7 @@ export const portfolio: PortfolioData = {
     },
     {
       "company": "DSO MCS Group",
+      "location": "Mauritius",
       "client": "Mauritius",
       "title": "Data & ETL Engineer",
       "start": "2018-08",
@@ -1257,6 +1265,7 @@ export const portfolio: PortfolioData = {
     },
     {
       "company": "InnoMinds",
+      "location": "Hyderabad, India",
       "client": "CROMA (Hyderabad, India)",
       "title": "Data & ETL Engineer",
       "start": "2015-06",
@@ -1610,8 +1619,8 @@ export const portfolio: PortfolioData = {
   ],
   "testimonials": [],
   "certifications": [
-    "Certified Partner Specialist: Gemini Enterprise Deployment",
-    "Certified Partner Specialist: Gemini Enterprise Agent Development",
+    "Certified Partner Specialist: Gemini Enterprise Deployment (2026)",
+    "Certified Partner Specialist: Gemini Enterprise Agent Development (2026)",
     "Talend Data Explorer",
     "Spark Certified Hadoop Developer"
   ],

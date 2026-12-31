@@ -31,6 +31,7 @@ type SkillDomain =
 interface Experience {
   company: string
   client?: string
+  location?: string
   title: string
   /** YYYY-MM */
   start: string
