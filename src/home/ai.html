@@ -6,7 +6,6 @@
 <h2 id="ai-h">Move the warehouse, then build the AI on it</h2>
 <div class="ai-head__side">
 <p class="slate">John Wiley &amp; Sons · Forward Deployed AI Architect, 2025 to 2026</p>
-<p class="ai-line">Snowflake out, BigQuery in. Then search and agents, with Wiley's engineers.</p>
 </div>
 </header>
 <figure class="ai-w">
@@ -42,7 +41,7 @@
 <div class="ai-foot">
 <details class="more">
 <summary>How it was built</summary>
-<p>I designed the move first, then search and agents for customer care and research. Hybrid retrieval with reranking. ADK agents call the RAG pipeline as a tool, with MCP orchestration and A/B model routing. Evaluation: stratified set, RAGAS, LLM-as-judge, human review. Operations: prompt versioning, model registry, Langfuse, Arize Phoenix. Safety: SSO, personal data redaction, audit logs. Feedback becomes new evaluation cases.</p>
+<p>Snowflake out, BigQuery in. Then search and agents, with Wiley&#39;s engineers. I designed the move first, then search and agents for customer care and research. Hybrid retrieval with reranking. ADK agents call the RAG pipeline as a tool, with MCP orchestration and A/B model routing. Evaluation: stratified set, RAGAS, LLM-as-judge, human review. Operations: prompt versioning, model registry, Langfuse, Arize Phoenix. Safety: SSO, personal data redaction, audit logs. Feedback becomes new evaluation cases.</p>
 </details>
 </div>
 </article>
@@ -51,8 +50,7 @@
 <header class="ai-head" data-rise>
 <h2 id="ai-now-h">It answers, with sources</h2>
 <div class="ai-head__side">
-<p class="slate">One of the largest US healthcare companies · Forward Deployed AI Architect, mid-2026 to now</p>
-<p class="ai-line">Model Armor checks the question and the answer.</p>
+<p class="slate">US healthcare leader · mid-2026 to now</p>
 </div>
 </header>
 <figure class="ai-ans">
@@ -69,7 +67,7 @@
 </li>
 <li class="ai-st ai-st--store"><i class="stop" aria-hidden="true"></i><b class="ai-stage">SharePoint and articles · Gemini Enterprise data store</b></li>
 <li class="ai-st ai-st--llm"><i class="stop" aria-hidden="true"></i><b class="ai-stage">LLM summary</b></li>
-<li class="ai-st gate ai-g2"><svg aria-hidden="true" focusable="false"><use href="#sym-gate"/></svg><span class="ai-slab surface">Model Armor</span></li>
+<li class="ai-st gate ai-g2"><svg aria-hidden="true" focusable="false"><use href="#sym-gate"/></svg><span class="ai-slab surface">Model Armor</span><i class="ai-out" aria-hidden="true"></i></li>
 <li class="ai-answer">
 <i class="ai-feed" aria-hidden="true"></i>
 <div class="ai-card surface">
@@ -86,7 +84,7 @@
 <div class="ai-foot">
 <details class="more">
 <summary>What the gates screen</summary>
-<p>The gates screen for prompt injection and jailbreak attempts, sensitive data, harmful content and malicious links. Related credentials, which are training: Model Armor: Securing AI Deployments; Deploy Gemini with Workspace Data Sources and Model Armor; Improve Agent Search Findings on Gemini Platform. This assistant helps with the questions people call customer care about.</p>
+<p>Model Armor checks the question and the answer. The gates screen for prompt injection and jailbreak attempts, sensitive data, harmful content and malicious links. Related credentials, which are training: Model Armor: Securing AI Deployments; Deploy Gemini with Workspace Data Sources and Model Armor; Improve Agent Search Findings on Gemini Platform. This assistant helps with the questions people call customer care about.</p>
 </details>
 <a class="ai-jump" href="#dashboard">See the dashboard</a>
 </div>
@@ -96,7 +94,8 @@
 <header class="ai-head" data-rise>
 <h2 id="ai-acts-h">The agent picks a tool</h2>
 <div class="ai-head__side">
-<p class="ai-line">Built on Google ADK. Sums run as code, so the model never guesses them.</p>
+<p class="slate">US healthcare leader</p>
+<p class="ai-line">Sums run as code.</p>
 </div>
 </header>
 <figure class="ai-y">
@@ -114,20 +113,10 @@
 <div class="ai-resrow"><i class="ai-drop" aria-hidden="true"></i><div class="ai-node ai-res"><b>Summarised result</b></div></div>
 <p class="sr">A sample request to total line items reaches the ADK agent, which can use a RAG pipeline, backend apps through MCP with managed auth, or a Rust container started on demand. Here it picks the Rust container and returns a summarised result.</p>
 </figure>
-<div class="ai-loop">
-<ol class="ai-steps" aria-label="Improvement steps, returning to the start">
-<li><b>Feedback</b></li>
-<li><b>Evaluation set</b></li>
-<li><b>Prompt update</b></li>
-<li><b>Re-check</b></li>
-<li><b>Release</b></li>
-</ol>
-<i class="ai-return" aria-hidden="true"></i>
-<p class="ai-review">People review each change before release.</p>
-</div>
 <div class="ai-foot">
 <details class="more">
 <summary>Also on this platform</summary>
+<p>Built on Google ADK. Sums run as code, so the model never guesses them. Improvement runs in a loop: feedback, evaluation set, prompt update, re-check, release, then back to feedback. People review each change before release.</p>
 <p>Some requests need a lookup, others a sum. The same platform supports a research agent for another internal team. ADK is Google&#39;s Agent Development Kit, MCP is the Model Context Protocol and RAG is retrieval-augmented generation. Related credentials, which are training: Deploy an Agent with Agent Development Kit (ADK); Govern Agent Access with Gemini platform.</p>
 </details>
 </div>

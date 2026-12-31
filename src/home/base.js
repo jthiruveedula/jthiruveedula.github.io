@@ -108,8 +108,22 @@ export const OP = (function () {
     });
   }
 
+  /* enlarged text wraps the header onto more rows: keep anchor offsets true, and let a tall one scroll away */
+  function header() {
+    var bar = doc.querySelector('.op-top');
+    if (!bar || !('ResizeObserver' in window)) return;
+    function fit() {
+      var tall = bar.offsetHeight > innerHeight * 0.25 || matchMedia('(max-height: 500px)').matches;
+      bar.style.position = tall ? 'static' : '';
+      html.style.setProperty('--header-h', (tall ? 0 : bar.offsetHeight) + 'px');
+    }
+    new ResizeObserver(fit).observe(bar);
+    addEventListener('resize', fit);
+  }
+
   function start() {
     try {
+      header();
       theme();
       email();
       gsap.registerPlugin(ScrollTrigger);

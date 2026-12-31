@@ -7,10 +7,13 @@ OP.scene('closing', function (env) {
   var gsap = env.gsap, ScrollTrigger = env.ScrollTrigger, root = env.root;
   if (env.reduced) return;
   var timelines = [];
+  /* already past its line (a resize across the breakpoint): a once-trigger created there throws */
+  var past = function (el, at) { return el.getBoundingClientRect().top <= window.innerHeight * at; };
 
   var ctx = gsap.context(function () {
     var ring = root.querySelector('.cz-ring'), track = root.querySelector('.cz-track');
-    if (ring && !looped) {
+    var ladder = window.matchMedia('(max-width: 767px)').matches;
+    if (ring && !looped && !past(ring, ladder ? .6 : .85)) {
       var rail = track.querySelector('rect');
       var mark = track.querySelector('.cz-mark');
       var centre = function (name) {
@@ -25,14 +28,14 @@ OP.scene('closing', function (env) {
         var t = track.getBoundingClientRect();
         return { x: r.left + r.width / 2 - t.left, y: r.top + r.height / 2 - t.top };
       };
-      var ladder = window.matchMedia('(max-width: 767px)').matches;
       var route = function () {
         var w = track.offsetWidth, h = track.offsetHeight;
         var half = parseFloat(getComputedStyle(rail).strokeWidth) / 2;
         var tr = { x: w - half, y: half }, bl = { x: half, y: h - half }, br = { x: w - half, y: h - half };
         var improve = centre('improve'), evaluate = centre('evaluate'), side = seg(2).x;
         var back = ladder
-          ? [{ x: side, y: improve.y }, { x: side, y: evaluate.y }, evaluate]
+          /* the ladder's return runs through the label column, so go back up the bare left rail */
+          ? [evaluate]
           : [{ x: side, y: improve.y }, { x: side, y: seg(3).y }, { x: evaluate.x, y: seg(3).y }, evaluate, tr, br];
         var pts = [centre('watch'), centre('learn')].concat(ladder ? [] : [bl], [improve], back, [centre('release')]);
         var end = pts[pts.length - 1];
@@ -45,14 +48,16 @@ OP.scene('closing', function (env) {
       loop.from(ring.querySelector('.cz-fail'), { scale: .9, opacity: 0, duration: .25 }, .2);
       var pts = route();
       loop.set(mark, { x: pts[0].x, y: pts[0].y }, 0);
-      pts.slice(1).forEach(function (p) { loop.to(mark, { x: p.x, y: p.y, duration: .2, ease: 'none' }); });
+      /* the whole run takes about 1.2s, so the pass lands while the ring is still on screen */
+      var leg = .85 / (pts.length - 1);
+      pts.slice(1).forEach(function (p) { loop.to(mark, { x: p.x, y: p.y, duration: leg, ease: 'none' }); });
       loop.from(ring.querySelector('.cz-pass'), { scale: .9, opacity: 0, duration: .25 })
         .set(mark, { clearProps: 'transform' });
-      ScrollTrigger.create({ trigger: ring, start: 'top 70%', once: true, onEnter: function () { loop.play(); } });
+      ScrollTrigger.create({ trigger: ring, start: ladder ? 'top 60%' : 'top 85%', once: true, onEnter: function () { loop.play(); } });
     }
 
     var board = root.querySelector('.cz-board');
-    if (board && !settled) {
+    if (board && !settled && !past(board, .8)) {
       var bars = gsap.timeline({ paused: true, onComplete: function () { settled = true; } });
       timelines.push(bars);
       /* no opacity on the silhouette: the chart's name is set inside it */

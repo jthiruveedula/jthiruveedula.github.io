@@ -49,33 +49,31 @@
 <div class="cz-dhead">
 <h2 id="cz-dash-h">Who uses it, and what it takes</h2>
 <div>
-<p class="cz-lede">I built views like this at Wiley and at the US healthcare leader.</p>
-<details class="more"><summary>What it tracks</summary><p>Usage: requests, user themes, GSU (Generative AI Scale Unit, reserved model throughput on Google Cloud). Adoption: active users, teams, repeat use. Technical: latency, errors, evaluation pass rate, cache hits, routing mix. Reserved capacity can also mean GPU reservations for self-hosted models.</p></details>
+<details class="more"><summary>What it tracks</summary><p>I built views like this at Wiley and at the US healthcare leader. User themes become new test cases.</p><p>Usage: requests, user themes, GSU (Generative AI Scale Unit, reserved model throughput on Google Cloud). Adoption: active users, teams, repeat use. Technical: latency, errors, evaluation pass rate, cache hits, routing mix. Reserved capacity can also mean GPU reservations for self-hosted models.</p></details>
 </div>
 </div>
 <div class="ai-dash surface cz-board">
 <div class="cz-adopt">
 <p class="cz-tag"><span class="tag-ill">Illustrative</span></p>
-<div class="cz-chart" role="img" aria-label="Illustrative: active users rising over eight weeks"><i style="--h:48"></i><i style="--h:53"></i><i style="--h:58"></i><i style="--h:65"></i><i style="--h:71"></i><i style="--h:80"></i><i style="--h:89"></i><i style="--h:100"></i></div>
+<div class="cz-chart" role="img" aria-label="Illustrative: active users rising over eight weeks"><i style="--h:58"></i><i style="--h:63"></i><i style="--h:68"></i><i style="--h:73"></i><i style="--h:79"></i><i style="--h:85"></i><i style="--h:92"></i><i style="--h:100"></i></div>
 <h3 class="cz-users"><span>Adoption<i class="sr"> ·</i></span> <b>Active users</b></h3>
 </div>
 <div class="cz-row">
 <div>
 <h3>Evaluation pass rate</h3>
-<p class="sr">Illustrative: v2 passes more than v1.</p>
-<ul class="cz-hbars cz-hbars--eval"><li><span>v1 <em class="cz-verdict cz-fail">fail</em></span><i style="--w:54%"></i></li><li><span>v2 <em class="cz-verdict cz-pass">pass</em></span><i style="--w:92%"></i></li></ul>
+<p class="sr">Illustrative: the new prompt passes more often than the old prompt.</p>
+<ul class="cz-hbars cz-hbars--eval"><li><span>Old prompt</span><i style="--w:54%"></i></li><li><span>New prompt</span><i style="--w:92%"></i></li></ul>
 </div>
 <div>
 <h3>User themes</h3>
 <p class="sr">Illustrative: How-to is the largest theme, then Look-up, then Summaries.</p>
 <ul class="cz-hbars"><li><span>How-to</span><i style="--w:100%"></i></li><li><span>Look-up</span><i style="--w:68%"></i></li><li><span>Summaries</span><i style="--w:44%"></i></li></ul>
-<p class="cz-hand">User themes become new test cases.</p>
 </div>
 <div>
-<p class="sr">Illustrative: reserved capacity takes most of the load and spillover takes the rest.</p>
+<p class="sr">Illustrative: reserved capacity takes most of the load and peak overflow takes the rest.</p>
 <ul class="cz-cap">
 <li class="cz-reserved"><span>Reserved model capacity</span><i></i></li>
-<li class="cz-spill"><span>Spillover</span><i></i></li>
+<li class="cz-spill"><span>Peak overflow</span><i></i></li>
 </ul>
 </div>
 </div>
@@ -95,17 +93,17 @@
 <div class="lane">
 <div>
 <h2 id="cz-tool-h">Open the code</h2>
-<ul class="cz-repos"><li><a href="https://github.com/jthiruveedula/agentkit" rel="noopener"><b>agentkit</b><span aria-hidden="true">&#8599;</span></a></li><li><a href="https://github.com/jthiruveedula/agent-memory-mcp" rel="noopener"><b>agent-memory-mcp</b><span aria-hidden="true">&#8599;</span></a></li><li><a href="https://github.com/jthiruveedula/learning-bytes" rel="noopener"><b>learning-bytes</b><span aria-hidden="true">&#8599;</span></a></li><li><a href="https://github.com/jthiruveedula/GenAI-quest" rel="noopener"><b>GenAI-quest</b><span aria-hidden="true">&#8599;</span></a></li></ul>
+<ul class="cz-repos"><li><a href="https://github.com/jthiruveedula/agentkit" rel="noopener"><b>agentkit</b><span aria-hidden="true">&#8599;</span><i aria-hidden="true"></i></a></li><li><a href="https://github.com/jthiruveedula/agent-memory-mcp" rel="noopener"><b>agent-memory-mcp</b><span aria-hidden="true">&#8599;</span><i aria-hidden="true"></i></a></li><li><a href="https://github.com/jthiruveedula/learning-bytes" rel="noopener"><b>learning-bytes</b><span aria-hidden="true">&#8599;</span><i aria-hidden="true"></i></a></li><li><a href="https://github.com/jthiruveedula/GenAI-quest" rel="noopener"><b>GenAI-quest</b><span aria-hidden="true">&#8599;</span><i aria-hidden="true"></i></a></li></ul>
 </div>
 <div>
-<h3>Tools used on this page</h3>
+<h3>Tools used here</h3>
 <dl class="cz-toollist">
-<div class="cz-tool"><svg class="cz-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18"/></svg><dt>Agents</dt><dd>Google ADK, MCP, Gemini Enterprise</dd></div>
-<div class="cz-tool"><svg class="cz-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3l10 18H2z"/></svg><dt>Safety</dt><dd>Model Armor</dd></div>
-<div class="cz-tool"><svg class="cz-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5"/></svg><dt>Data</dt><dd>BigQuery, Snowflake, Databricks, PySpark, Talend</dd></div>
-<div class="cz-tool"><svg class="cz-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1l11 11-11 11L1 12z"/></svg><dt>Search</dt><dd>Pinecone</dd></div>
-<div class="cz-tool"><svg class="cz-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 17a10 10 0 0 1 20 0z"/></svg><dt>Evaluation</dt><dd>RAGAS, Langfuse, Arize Phoenix</dd></div>
-<div class="cz-tool"><svg class="cz-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 3h10l5 9-5 9H7l-5-9z"/></svg><dt>Compute</dt><dd>Rust</dd></div>
+<div class="cz-tool"><dt>Agents</dt><dd>Google ADK</dd><dd>MCP</dd><dd>Gemini Enterprise</dd></div>
+<div class="cz-tool"><dt>Safety</dt><dd>Model Armor</dd></div>
+<div class="cz-tool"><dt>Data</dt><dd>BigQuery</dd><dd>Snowflake</dd><dd>Databricks</dd><dd>PySpark</dd><dd>Talend</dd></div>
+<div class="cz-tool"><dt>Search</dt><dd>Pinecone</dd></div>
+<div class="cz-tool"><dt>Evaluation</dt><dd>RAGAS</dd><dd>Langfuse</dd><dd>Arize Phoenix</dd></div>
+<div class="cz-tool"><dt>Compute</dt><dd>Rust</dd></div>
 </dl>
 </div>
 </div>

@@ -38,7 +38,7 @@
 :root[data-theme="dark"] {
   color-scheme: dark;
   --violet-bg:#23095E; --violet-ink:#F4F0FF; --violet-ink2:#C7B8F5; --violet-line:#F4F0FF; --violet-accent:#FFB000; --violet-surface:#321582; --violet-on:#F4F0FF; --violet-on2:#CFC2F7; --violet-rule:#8E76DC; --violet-pass:#7BE0A6; --violet-stop:#FF9D94;
-  --marigold-bg:#573700; --marigold-ink:#FFC94D; --marigold-ink2:#F5E2B4; --marigold-line:#FFB000; --marigold-accent:#D9CBFF; --marigold-surface:#6B4600; --marigold-on:#FFF3D6; --marigold-on2:#F5E2B4; --marigold-rule:#C99F45; --marigold-pass:#8EE8B4; --marigold-stop:#FFB3AC;
+  --marigold-bg:#844000; --marigold-ink:#FFC94D; --marigold-ink2:#F5E2B4; --marigold-line:#FFB000; --marigold-accent:#D9CBFF; --marigold-surface:#5E3000; --marigold-on:#FFF3D6; --marigold-on2:#F5E2B4; --marigold-rule:#C99F45; --marigold-pass:#8EE8B4; --marigold-stop:#FFB3AC;
   --cobalt-bg:#06306E; --cobalt-ink:#EEF4FF; --cobalt-ink2:#BCD0F7; --cobalt-line:#EEF4FF; --cobalt-accent:#FFB000; --cobalt-surface:#0B3D88; --cobalt-on:#EEF4FF; --cobalt-on2:#CBDBFA; --cobalt-rule:#7FA0E0; --cobalt-pass:#7BE0A6; --cobalt-stop:#FFA8A0;
   --paper-bg:#151318; --paper-ink:#F2F0EA; --paper-ink2:#B9B5C2; --paper-line:#9D7BFF; --paper-accent:#B59CFF; --paper-surface:#201D25; --paper-on:#F2F0EA; --paper-on2:#B9B5C2; --paper-rule:#7A7584; --paper-pass:#7BE0A6; --paper-stop:#FF9D94;
   --night-bg:#08070A; --night-ink:#F2F0EA; --night-ink2:#B9B5C2; --night-line:#FFB000; --night-accent:#FFB000; --night-surface:#17151B; --night-on:#F2F0EA; --night-on2:#B9B5C2; --night-rule:#736E7D; --night-pass:#7BE0A6; --night-stop:#FF9D94;
@@ -47,7 +47,7 @@
   :root:not([data-theme]) {
     color-scheme: dark;
     --violet-bg:#23095E; --violet-ink:#F4F0FF; --violet-ink2:#C7B8F5; --violet-line:#F4F0FF; --violet-accent:#FFB000; --violet-surface:#321582; --violet-on:#F4F0FF; --violet-on2:#CFC2F7; --violet-rule:#8E76DC; --violet-pass:#7BE0A6; --violet-stop:#FF9D94;
-    --marigold-bg:#573700; --marigold-ink:#FFC94D; --marigold-ink2:#F5E2B4; --marigold-line:#FFB000; --marigold-accent:#D9CBFF; --marigold-surface:#6B4600; --marigold-on:#FFF3D6; --marigold-on2:#F5E2B4; --marigold-rule:#C99F45; --marigold-pass:#8EE8B4; --marigold-stop:#FFB3AC;
+    --marigold-bg:#844000; --marigold-ink:#FFC94D; --marigold-ink2:#F5E2B4; --marigold-line:#FFB000; --marigold-accent:#D9CBFF; --marigold-surface:#5E3000; --marigold-on:#FFF3D6; --marigold-on2:#F5E2B4; --marigold-rule:#C99F45; --marigold-pass:#8EE8B4; --marigold-stop:#FFB3AC;
     --cobalt-bg:#06306E; --cobalt-ink:#EEF4FF; --cobalt-ink2:#BCD0F7; --cobalt-line:#EEF4FF; --cobalt-accent:#FFB000; --cobalt-surface:#0B3D88; --cobalt-on:#EEF4FF; --cobalt-on2:#CBDBFA; --cobalt-rule:#7FA0E0; --cobalt-pass:#7BE0A6; --cobalt-stop:#FFA8A0;
     --paper-bg:#151318; --paper-ink:#F2F0EA; --paper-ink2:#B9B5C2; --paper-line:#9D7BFF; --paper-accent:#B59CFF; --paper-surface:#201D25; --paper-on:#F2F0EA; --paper-on2:#B9B5C2; --paper-rule:#7A7584; --paper-pass:#7BE0A6; --paper-stop:#FF9D94;
     --night-bg:#08070A; --night-ink:#F2F0EA; --night-ink2:#B9B5C2; --night-line:#FFB000; --night-accent:#FFB000; --night-surface:#17151B; --night-on:#F2F0EA; --night-on2:#B9B5C2; --night-rule:#736E7D; --night-pass:#7BE0A6; --night-stop:#FF9D94;

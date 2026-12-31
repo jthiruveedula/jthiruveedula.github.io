@@ -12,9 +12,12 @@ OP.scene('legacy', function ({ gsap, ScrollTrigger, reduced, root }) {
     function qa(s) { return Array.from(root.querySelectorAll(s)) }
     function when(name, sel, build) {
       if (played[name]) return
+      var el = root.querySelector(sel)
+      /* already past its line (a resize across the breakpoint): a once-trigger created there throws */
+      if (el.getBoundingClientRect().top <= innerHeight * 0.8) { played[name] = true; return }
       var tl = gsap.timeline({ paused: true, onComplete: function () { played[name] = true } })
       build(tl)
-      ScrollTrigger.create({ trigger: root.querySelector(sel), start: name === 'cut' ? 'top 65%' : 'top 80%', once: true, onEnter: function () { tl.play() } })
+      ScrollTrigger.create({ trigger: el, start: 'top 80%', once: true, onEnter: function () { tl.play() } })
     }
 
     when('merge', '.lg-flow', function (tl) {
