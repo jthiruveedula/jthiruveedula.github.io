@@ -1,7 +1,7 @@
 # Jagadeesh Thiruveedula
 
 > Forward Deployed AI Architect | GCP · BigQuery · Vertex AI · RAG · Agents | Legacy → Cloud → Enterprise AI
-> Dallas–Fort Worth (DFW), TX · Open to relocation · 50% travel
+> Dallas–Fort Worth (DFW), TX · Open to remote, hybrid or relocation · 50% travel
 
 Forward Deployed AI Architect with 11+ years taking Fortune 500 enterprises from legacy
 systems through cloud modernization to production GenAI. Delivered $2M+ in

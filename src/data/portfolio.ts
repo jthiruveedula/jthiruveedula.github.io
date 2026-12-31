@@ -10,7 +10,7 @@ export const portfolio: PortfolioData = {
     "email": "jagadeeshthiruveedula77@gmail.com",
     "linkedin": "https://www.linkedin.com/in/jagadeesh-thiruveedula",
     "github": "https://github.com/jthiruveedula",
-    "location": "DFW (Dallas Fort Worth), TX · Open to relocation · 50% travel",
+    "location": "DFW (Dallas Fort Worth), TX · Open to remote, hybrid or relocation · 50% travel",
     "availability": "Open to Principal/Staff AI Architect roles and embedded consulting engagements."
   },
   "skills": [
