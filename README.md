@@ -7,7 +7,7 @@
 - **Résumé:** <https://jthiruveedula.github.io/resume.html>
 - **LinkedIn:** <https://www.linkedin.com/in/jagadeesh-thiruveedula>
 
-[![Portfolio preview card](public/og-image.png)](https://jthiruveedula.github.io)
+[![Portfolio preview card](public/og-image-v2.png)](https://jthiruveedula.github.io)
 
 ## The story
 

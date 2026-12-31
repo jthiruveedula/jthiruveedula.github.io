@@ -21,7 +21,7 @@ test.describe('SEO & social discovery', () => {
     // support SVG in link previews, and those are the only places this URL gets shared.
     await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
       'content',
-      /og-image\.(png|jpe?g)$/,
+      /og-image(-v2)?\.(png|jpe?g)$/,
     )
     await expect(page.locator('meta[property="og:image:width"]')).toHaveAttribute('content', '1200')
     await expect(page.locator('meta[property="og:image:height"]')).toHaveAttribute('content', '630')
@@ -31,7 +31,7 @@ test.describe('SEO & social discovery', () => {
     )
     await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute(
       'content',
-      /og-image\.(png|jpe?g)$/,
+      /og-image(-v2)?\.(png|jpe?g)$/,
     )
     await expect(page.locator('meta[property="og:locale"]')).toHaveAttribute('content', 'en_US')
   })
