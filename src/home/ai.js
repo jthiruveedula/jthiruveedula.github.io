@@ -1,48 +1,78 @@
 import { OP } from './base.js'
 
-OP.scene('ai', function ({ gsap, reduced, root }) {
+OP.scene('ai', function ({ gsap, ScrollTrigger, reduced, root }) {
   /* everything is drawn at rest; motion only replays how it got there */
   if (reduced) return;
   var ctx = gsap.context(function () {
     function one(s) { return root.querySelector(s); }
     function all(s) { return [].slice.call(root.querySelectorAll(s)); }
-    var wide = matchMedia('(min-width: 1180px)').matches;
-    function grow() { return wide ? { scaleX: 0 } : { scaleY: 0 }; }
-    function full(o) { return Object.assign(wide ? { scaleX: 1 } : { scaleY: 1 }, o); }
+    function when(el, fn) { ScrollTrigger.create({ trigger: el, start: 'top 65%', once: true, onEnter: fn }); }
 
-    /* 6: the plug crosses, the row flows, agents and card settle */
-    var t6 = gsap.timeline();
-    t6.fromTo('.ai-pipe', grow(), full({ duration: 0.6, ease: 'power2.inOut' }))
-      .fromTo('.ai-gcp > .ai-l > i', { '--p': 0, opacity: 1 }, { '--p': 1, duration: 0.25, stagger: 0.18, ease: 'none' })
-      .to('.ai-gcp > .ai-l > i', { opacity: 0, duration: 0.1 })
-      .fromTo('.ai-agents > li, .ai-out', { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, stagger: 0.12 }, 0.9)
-      .fromTo('.ai-back__line', { clipPath: 'inset(0 0 0 100%)' }, { clipPath: 'inset(0 0 0 0%)', duration: 0.5 })
-      .set('.ai-back__line', { clearProps: 'clipPath' });
-    OP.once(one('.ai-w'), t6);
+    /* answers: a bad prompt stops at gate one, a good one passes all the way */
+    var links = all('.ai-ans > .ai-l'), dots = all('.ai-ans > .ai-l > i'), t = gsap.timeline({ paused: true });
+    function travel(i) {
+      var l = links[i];
+      function dir() { return parseFloat(getComputedStyle(l).getPropertyValue('--dir')) || 1; }
+      return {
+        x: function () { return l.offsetWidth > l.offsetHeight ? dir() * l.offsetWidth : 0; },
+        y: function () { return l.offsetWidth > l.offsetHeight ? 0 : l.offsetHeight; }
+      };
+    }
+    function run(i, seconds) {
+      t.set(dots[i], { opacity: 1 })
+        .fromTo(dots[i], { x: 0, y: 0 }, Object.assign(travel(i), { duration: seconds, ease: 'none', immediateRender: false }))
+        .set(dots[i], { opacity: 0 });
+    }
+    t.set(dots[0], { backgroundColor: 'var(--stop)' });
+    run(0, 0.4);
+    t.fromTo('.ai-ans .ai-stop', { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: 'power2.out' })
+      .set(dots[0], { clearProps: 'backgroundColor' }, '+=0.4');
+    dots.forEach(function (d, i) { run(i, 0.22); });
+    t.fromTo('.ai-card .ai-thread', { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: 'power2.out' });
+    when(one('.ai-ans'), function () { t.play(); });
 
-    /* 7: pipe drawn back from the card, a bad prompt stops at gate one, a good one passes */
-    var links = all('.ai-ans > .ai-l'), dots = all('.ai-ans > .ai-l > i'), t7 = gsap.timeline();
-    t7.fromTo(links.slice().reverse(), grow(), full({ duration: 0.14, stagger: 0.14, ease: 'none' }))
-      .fromTo(dots[0], { '--p': 0, opacity: 1, backgroundColor: 'var(--stop)' }, { '--p': 1, duration: 0.45, immediateRender: false })
-      .fromTo('.ai-ans .ai-stop', { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3 })
-      .set(dots[0], { opacity: 0, clearProps: 'backgroundColor' });
-    dots.forEach(function (d) {
-      t7.fromTo(d, { '--p': 0, opacity: 1 }, { '--p': 1, duration: 0.25, ease: 'none', immediateRender: false }).set(d, { opacity: 0 });
+    /* agent: the request arrives, one tool is chosen, the result comes back */
+    var fig = one('.ai-y'), dot = one('.ai-run');
+    gsap.set('.ai-lit', { opacity: 0 });
+    when(fig, function () {
+      ctx.add(function () {
+        var o = fig.getBoundingClientRect();
+        function box(s) {
+          var r = fig.querySelector(s).getBoundingClientRect();
+          return { l: r.left - o.left, r: r.right - o.left, t: r.top - o.top, b: r.bottom - o.top,
+            x: r.left - o.left + r.width / 2, y: r.top - o.top + r.height / 2 };
+        }
+        var req = box('.ai-req .ai-ico'), ag = box('.ai-agent .sym'), tool = box('.ai-picked .dg-node'),
+          res = box('.ai-res .ai-ico'), tools = box('.ai-tools'), into, out;
+        if (matchMedia('(min-width: 1180px)').matches) {
+          into = [[tools.l + 20, ag.y], [tools.l + 20, tool.y], [tool.l, tool.y]];
+          out = [[tool.r, tool.y], [tools.r - 20, tool.y], [tools.r - 20, res.y], [res.x, res.y]];
+        } else if (matchMedia('(min-width: 360px) and (max-width: 767.98px)').matches) {
+          into = [[ag.x, tools.t + 20], [tool.x, tools.t + 20], [tool.x, tool.t]];
+          out = [[tool.x, tool.b], [res.x, res.y]];
+        } else {
+          into = [[ag.x, tool.y], [tool.l, tool.y]];
+          out = [[ag.x, tool.y], [res.x, res.y]];
+        }
+        var s = gsap.timeline();
+        /* each leg takes its share of the time by length, so the dot keeps one speed round corners */
+        function path(from, points, seconds) {
+          var legs = points.map(function (p, i) { var a = i ? points[i - 1] : from; return Math.hypot(p[0] - a[0], p[1] - a[1]); });
+          var total = legs.reduce(function (n, d) { return n + d; }, 0) || 1;
+          points.forEach(function (p, i) { s.to(dot, { x: p[0], y: p[1], duration: seconds * legs[i] / total, ease: 'none' }); });
+        }
+        s.set(dot, { x: req.x, y: req.y, opacity: 1 });
+        path([req.x, req.y], [[ag.x, ag.y]], 0.5);
+        s.to('.ai-tools li:not(.ai-picked)', { opacity: 0.45, duration: 0.3 })
+          .to('.ai-lit', { opacity: 1, duration: 0.3 }, '<');
+        path([ag.x, ag.y], into, 0.45);
+        s.set(dot, { opacity: 0 }).set(dot, { x: out[0][0], y: out[0][1], opacity: 1 }, '+=0.15');
+        path(out[0], out.slice(1), 0.35);
+        s.set(dot, { opacity: 0 })
+          .fromTo('.ai-res', { y: 8 }, { y: 0, duration: 0.3, ease: 'power2.out' })
+          .to('.ai-tools li:not(.ai-picked)', { opacity: 1, duration: 0.3 }, '<');
+      });
     });
-    t7.fromTo('.ai-card .ai-thread', { scaleX: 0 }, { scaleX: 1, duration: 0.4 });
-    OP.once(one('.ai-ans'), t7);
-
-    /* 8: one request takes the Rust branch and returns; then the strip draws */
-    var t8 = gsap.timeline();
-    t8.fromTo('.ai-in > i', { '--p': 0, opacity: 1 }, { '--p': 1, duration: 0.5, ease: 'none' })
-      .set('.ai-in > i', { opacity: 0 })
-      .fromTo('.ai-picked', { x: -14, opacity: 0.35 }, { x: 0, opacity: 1, duration: 0.4 })
-      .fromTo('.ai-res', { y: 12, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35 });
-    OP.once(one('.ai-y'), t8);
-    var t9 = gsap.timeline();
-    t9.fromTo('.ai-ring > li', { y: 10, opacity: 0 }, { y: 0, opacity: 1, duration: 0.25, stagger: 0.18 })
-      .fromTo('.ai-curl', { opacity: 0 }, { opacity: 1, duration: 0.3 });
-    OP.once(one('.ai-ring'), t9);
   }, root);
   return function () { ctx.revert(); };
 });

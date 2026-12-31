@@ -60,7 +60,9 @@ export const OP = (function () {
     if (failed && !forceStill) { teardown(); showAll(); run(true); }
   }
 
-  function restart() { teardown(); run(false); if (mqReduce.matches) showAll(); ScrollTrigger.refresh(); }
+  /* paper gets every story at its end; paper width can cross the mobile breakpoint, so stay still */
+  var printing = false;
+  function restart() { teardown(); run(printing); if (printing || mqReduce.matches) showAll(); ScrollTrigger.refresh(); }
 
   function theme() {
     var buttons = all('[data-theme-toggle]');
@@ -126,10 +128,13 @@ export const OP = (function () {
         clearTimeout(timer);
         timer = setTimeout(function () { ScrollTrigger.refresh(); }, 200);
       }).observe(main);
+      html.dataset.ready = '';
       addEventListener('beforeprint', function () {
-        showAll();
+        printing = true;
+        restart();
         all('details').forEach(function (d) { d.open = true; });
       });
+      addEventListener('afterprint', function () { printing = false; restart(); });
     } catch (e) {
       console.error(e);
       html.classList.remove('motion');

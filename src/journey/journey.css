@@ -2,6 +2,11 @@
  * declared in src/styles/globals.css (imported alongside this file), so the
  * journey never forks the palette. */
 
+/* Same mono stack as the home page: the generic fallback renders thin and hard to read. */
+#journey-root {
+  --font-mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+}
+
 .journey {
   position: relative;
   min-height: 100dvh;
@@ -25,20 +30,27 @@
 }
 .journey-header__mark {
   font-family: var(--font-mono);
-  font-size: 0.8rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  height: 44px;
+  flex: none;
+  font-size: 0.875rem;
   letter-spacing: 0.1em;
   color: var(--color-ink);
   border: 1px solid var(--color-ink-faint);
-  padding: 0.2rem 0.5rem;
+  padding: 0 0.5rem;
   pointer-events: auto;
 }
 .journey-header__title {
   margin: 0;
   font-weight: 400;
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.8125rem;
   text-transform: uppercase;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.08em;
+  line-height: 1.35;
   color: var(--color-ink-faint);
 }
 
@@ -72,7 +84,7 @@
   backdrop-filter: blur(6px);
   border-left: 2px solid var(--color-ink-faint);
   pointer-events: auto;
-  opacity: 0.55;
+  opacity: 0.9;
   transform: translateY(8px);
   transition:
     opacity 0.5s var(--ease-out, ease),
@@ -93,7 +105,7 @@
 
 .journey-chapter__eyebrow {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.8125rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--color-ink-faint);
@@ -107,12 +119,13 @@
 .journey-chapter__roles {
   margin-top: 0.5rem;
   font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-size: 0.8125rem;
+  line-height: 1.55;
   color: var(--color-accent-soft, var(--color-accent));
 }
 .journey-chapter__body {
   margin-top: 0.9rem;
-  font-size: 0.95rem;
+  font-size: 1rem;
   line-height: 1.6;
   color: var(--color-ink-muted);
 }
@@ -123,11 +136,19 @@
   grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
   gap: 0.75rem 1rem;
 }
+.journey-metric {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.25rem;
+  padding-top: 0.6rem;
+}
 .journey-metric dt {
   font-family: var(--font-mono);
-  font-size: 0.65rem;
+  font-size: 0.8125rem;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
+  line-height: 1.35;
   color: var(--color-ink-faint);
 }
 .journey-metric dd {
@@ -141,6 +162,10 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
+}
+.journey-cta .chip {
+  min-height: 44px;
+  font-size: 0.8125rem;
 }
 
 /* ---- Static fallback (reduced motion / no WebGL) ---- */
@@ -176,12 +201,30 @@
 .journey-static__chapters {
   position: relative;
   z-index: 1;
+  padding-top: 3rem; /* clears the fixed header */
+}
+/* No camera to wait for: the chapters simply follow one another. */
+.journey--static .journey-chapter {
+  min-height: 0;
+  padding-block: 1.5rem;
 }
 
 @media (max-width: 640px) {
+  .journey-header__title {
+    letter-spacing: 0.03em; /* two lines at 360px, inside the header */
+  }
+  .journey-chapter {
+    padding: 4rem 0.75rem 1.5rem;
+  }
+  /* Phone: the card sits low and the upper part of each screen belongs to the city. */
+  .journey--scene .journey-chapter {
+    align-items: flex-end;
+    padding-top: 46vh;
+  }
   .journey-chapter__panel {
+    width: 100%;
     max-width: 100%;
-    padding: 1.25rem 1.25rem;
+    padding: 1.25rem 1.125rem;
   }
 }
 
@@ -193,10 +236,10 @@
 }
 .journey-built__title {
   font-family: var(--font-mono);
-  font-size: 0.65rem;
+  font-size: 0.8125rem;
   font-weight: 400;
   text-transform: uppercase;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.1em;
   color: var(--color-ink-faint);
 }
 .journey-built__list {
@@ -208,7 +251,7 @@
 }
 .journey-built__link {
   display: block;
-  padding: 0.55rem 0.75rem;
+  padding: 0.6rem 0.75rem;
   border-left: 2px solid var(--color-ink-faint);
   overflow-wrap: anywhere;
   transition: border-color 0.2s ease, background 0.2s ease;
@@ -230,7 +273,7 @@
 .journey-built__sub {
   display: block;
   margin-top: 0.15rem;
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   line-height: 1.45;
   color: var(--color-ink-muted);
 }
@@ -269,7 +312,7 @@
 }
 .landmark-card__sub {
   margin-top: 0.25rem !important;
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   line-height: 1.45;
   color: var(--color-ink-muted);
 }
@@ -284,7 +327,7 @@
 }
 .landmark-card__metric span {
   font-family: var(--font-mono);
-  font-size: 0.65rem;
+  font-size: 0.8125rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--color-ink-faint);
@@ -299,7 +342,7 @@
 }
 .landmark-card__tech li {
   font-family: var(--font-mono);
-  font-size: 0.65rem;
+  font-size: 0.8125rem;
   padding: 0.1rem 0.4rem;
   border: 1px solid var(--color-ink-faint);
   color: var(--color-ink-muted);
@@ -307,7 +350,7 @@
 .landmark-card__hint {
   margin-top: 0.7rem !important;
   font-family: var(--font-mono);
-  font-size: 0.65rem;
+  font-size: 0.8125rem;
   letter-spacing: 0.08em;
   color: var(--color-ink-faint);
 }

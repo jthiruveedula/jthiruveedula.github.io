@@ -12,6 +12,8 @@
         if (theme !== 'light' && theme !== 'dark') theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
         root.setAttribute('data-theme', theme)
         if (!matchMedia('(prefers-reduced-motion: reduce)').matches) root.classList.add('motion')
+        /* A slow or broken page script must not leave text blank. */
+        setTimeout(function () { if (!('ready' in root.dataset)) root.classList.remove('motion') }, 2500)
         /* If the page script cannot load, show everything instead of waiting for it. */
         addEventListener('error', function (e) { if (e.target && e.target.tagName === 'SCRIPT') root.classList.remove('motion', 'js') }, true)
       })()

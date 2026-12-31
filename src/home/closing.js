@@ -15,57 +15,35 @@ OP.scene('closing', function ({ gsap, ScrollTrigger, reduced, root }) {
 
   if (reduced) return function () { ac.abort(); };
 
+  /* one idea: the flagged answer leaves Learn, goes round and lands on Release as a pass */
   var ctx = gsap.context(function () {
-    var q = gsap.utils.selector(root);
-    function shown(el) { return el.getBoundingClientRect().width > 0; }
-    function drawn(paths, tl, dur, at) {
-      paths.forEach(function (p) {
-        var n = p.getTotalLength();
-        tl.fromTo(p, { strokeDasharray: n + ' ' + n, strokeDashoffset: n },
-          { strokeDashoffset: 0, duration: dur, ease: 'none', clearProps: 'strokeDasharray,strokeDashoffset', immediateRender: true }, at);
-      });
-    }
-
-    /* DRAW the pipe and the return last, SETTLE the arcs, TRACK the flagged answer */
-    q('.cz-lp').filter(shown).forEach(function (svg) {
-      var one = function (s) { return [svg.querySelector(s)]; };
-      var mover = svg.querySelector('.cz-mover'), green = one('.cz-tok--green');
-      var path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-      path.setAttribute('d', mover.getAttribute('data-path'));
-      var run = { t: 0 }, len = path.getTotalLength();
-      var tl = gsap.timeline({ paused: true });
-      drawn(one('.cz-lead'), tl, .4, 0);
-      drawn(one('.cz-ring'), tl, .8, .4);
-      drawn(one('.cz-back'), tl, .3, 1.2);
-      tl.from(svg.querySelectorAll('.cz-arc'), { opacity: 0, y: -8, duration: .35, stagger: .12 }, 1.3)
-        .from(green, { opacity: 0, duration: .01 }, 3.9)
-        .fromTo(run, { t: 0 }, { t: 1, duration: 1.6, ease: 'power1.inOut', onUpdate: function () {
-          var p = path.getPointAtLength(len * run.t);
-          mover.setAttribute('cx', p.x); mover.setAttribute('cy', p.y);
-          mover.style.opacity = run.t > 0 && run.t < 1 ? 1 : 0;
-          mover.style.fill = run.t > .8 ? 'var(--pass)' : '';
-        } }, 2.3);
-      ScrollTrigger.create({ trigger: svg, start: 'top 70%', once: true, onEnter: function () { tl.play(); } });
-    });
-
-    q('.cz-screen').forEach(function (screen) {
-      var tl = gsap.timeline();
-      drawn([].slice.call(screen.querySelectorAll('.cz-draw')), tl, .6, 0);
-      tl.from(screen.querySelectorAll('.cz-tile'), { y: 10, opacity: 0, duration: .3, stagger: .08 }, 0);
-      OP.once(screen, tl);
-    });
-
-    /* one token leaves the themes and travels up */
-    q('.cz-up').forEach(function (dot) {
-      var t = gsap.from(dot, { attr: { cy: 44 }, opacity: 0, duration: 1, ease: 'power1.inOut', paused: true });
-      ScrollTrigger.create({ trigger: dot.closest('.cz-hand'), start: 'top 90%', once: true, onEnter: function () { t.play(); } });
-    });
-
-    q('.cz-end').forEach(function (end) {
-      var tl = gsap.timeline();
-      drawn([].slice.call(end.querySelectorAll('.cz-thread path')), tl, .4, 0);
-      tl.from(end.querySelectorAll('.cz-ans, .cz-srcs li'), { y: 8, opacity: 0, duration: .3, stagger: .08 }, 0);
-      OP.once(end, tl);
+    gsap.utils.selector(root)('.cz-lp').forEach(function (svg) {
+      if (!svg.getBoundingClientRect().width) return;
+      var route = svg.querySelector('.cz-route'), mover = svg.querySelector('.cz-mover');
+      var red = svg.querySelector('.cz-tok--red'), green = svg.querySelector('.cz-tok--green'), pass = svg.querySelector('.cz-mg');
+      var len = route.getTotalLength(), run = { t: 0 };
+      function place() {
+        var p = route.getPointAtLength(len * run.t);
+        mover.setAttribute('transform', 'translate(' + p.x + ' ' + p.y + ')');
+      }
+      /* how far along the ring the Evaluate node sits, measured on this drawing's own path */
+      var node = svg.querySelectorAll('.cz-nd')[3], nx = node.cx.baseVal.value, ny = node.cy.baseVal.value, at = 0, near = Infinity;
+      for (var i = 0; i <= 400; i++) {
+        var q = route.getPointAtLength(len * i / 400), d = Math.hypot(q.x - nx, q.y - ny);
+        if (d < near) { near = d; at = i / 400; }
+      }
+      place();
+      gsap.set(green, { opacity: 0 });
+      gsap.set(pass, { opacity: 0 });
+      var tl = gsap.timeline({ paused: true })
+        .set(mover, { opacity: 1 })
+        .set(red, { opacity: 0 }, 0)
+        .to(run, { t: at, duration: 1.3, ease: 'power2.inOut', onUpdate: place }, 0)
+        .to(pass, { opacity: 1, duration: .3 }, 1.3)
+        .to(run, { t: 1, duration: .8, ease: 'power2.inOut', onUpdate: place }, 1.65)
+        .set([red, green], { opacity: 1 }, 2.45)
+        .set(mover, { opacity: 0 }, 2.45);
+      ScrollTrigger.create({ trigger: svg, start: 'top 60%', once: true, onEnter: function () { tl.play(); } });
     });
   }, root);
 

@@ -111,7 +111,7 @@ export class City implements LandmarkApi {
     this.spireRing = spire.ring
     this.spireLight = spire.light
     this.pulseMesh = this.buildBeams(ai)
-    this.labels = createLabels(this.scene, this.camera, this.labelSpecs(), (d, p) => this.growth(d, p))
+    this.labels = createLabels(this.scene, this.camera, canvas, this.labelSpecs(), (d, p) => this.growth(d, p))
     this.bloom = createBloom({ scene: this.scene, camera: this.camera, renderer: this.renderer })
 
     this.setProgress(0)
@@ -481,6 +481,7 @@ export class City implements LandmarkApi {
     }
 
     const aiG = smooth(this.growth(4, t))
+    this.spire.visible = aiG > 0.001 // a flattened spire otherwise shows as shards in the crossroads
     this.spire.scale.set(1, Math.max(0.0001, aiG), 1)
     const lit = clamp01((aiG - 0.8) / 0.2)
     this.spireGlow.scale.setScalar(0.0001 + lit * (1 + 0.2 * Math.sin(time * 3)))
@@ -541,6 +542,8 @@ export class City implements LandmarkApi {
     this.camera.fov = w / h < 1 ? Math.min(75, 38 * Math.pow(h / w, 0.75)) : 38 // portrait: keep the skyline in frame
     // Chapter text sits on the left on wide screens: frame the city to the right of it.
     if (w > 900) this.camera.setViewOffset(w, h, -w * 0.17, 0, w, h)
+    // Phone cards sit low: lift the city into the clear upper part of the screen.
+    else if (w <= 640) this.camera.setViewOffset(w, h, 0, h * 0.2, w, h)
     else this.camera.clearViewOffset()
     this.camera.updateProjectionMatrix()
     this.renderer.setSize(w, h, false)

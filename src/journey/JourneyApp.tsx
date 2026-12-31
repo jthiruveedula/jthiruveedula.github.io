@@ -20,7 +20,8 @@ function ChapterMetrics({ chapter }: { chapter: Chapter }) {
       {chapter.metrics.map((m) => (
         <div key={m.label} className="journey-metric">
           <dt>{m.label}</dt>
-          <dd style={{ color: ERA_COLOR[chapter.era] }}>{m.value}</dd>
+          {/* The legacy era grey is 3.6:1 as text, so it borrows the faint ink (AA). */}
+          <dd style={{ color: chapter.era === 'legacy' ? 'var(--color-ink-faint)' : ERA_COLOR[chapter.era] }}>{m.value}</dd>
         </div>
       ))}
     </dl>
@@ -218,10 +219,15 @@ function JourneyScene({ onFail }: { onFail: () => void }) {
         },
       })
 
-      const onVisibility = () => (document.hidden ? city.pause() : city.start())
+      // Returning to the tab must not restart a city that is scrolled off screen.
+      let onScreen = true
+      const onVisibility = () => (document.hidden || !onScreen ? city.pause() : city.start())
       document.addEventListener('visibilitychange', onVisibility)
       const io = new IntersectionObserver(
-        ([entry]) => (entry.isIntersecting ? city.start() : city.pause()),
+        ([entry]) => {
+          onScreen = entry.isIntersecting
+          onVisibility()
+        },
         { threshold: 0 },
       )
       io.observe(canvasRef.current)
