@@ -117,7 +117,7 @@ export const resumeRoles: Record<string, ResumeRole> = {
         text: "Embedded with mainframe operations; ran discovery across <b>12 COBOL/legacy workstreams</b> to prioritize migration sequencing by risk and value.",
       },
       {
-        text: "Designed an LLM pipeline that turns translated COBOL into <b>BigQuery SQL, Composer DAGs and Dataproc pipelines</b>, with a test that scores each translation for meaning before it ships.",
+        text: "Designed an LLM pipeline that turns COBOL into <b>BigQuery SQL, Composer DAGs and Dataproc pipelines</b>, with a test that scores each translation for meaning before it ships.",
       },
       {
         text: "Designed high-throughput <b>PySpark + BigQuery + Pub/Sub</b> pipelines for batch + real-time streaming; refactored legacy logic into modern, audit-ready, anomaly-resistant patterns.",
@@ -159,7 +159,7 @@ export const resumeRoles: Record<string, ResumeRole> = {
   "Charles Schwab": {
     bullets: [
       {
-        text: "Led multi-Petabyte <b>Hadoop/Teradata → GCP</b> migration; improved system speed &amp; efficiency <b>25%</b>; delivered <b>$1M+ annual</b> infra savings.",
+        text: "One engineer on a larger team for a multi-Petabyte <b>Hadoop/Teradata → GCP</b> migration; improved system speed &amp; efficiency <b>25%</b>; delivered <b>$1M+ annual</b> infra savings.",
       },
       {
         text: "Rewrote/optimized ETL with PySpark + Talend processing <b>1B+ daily records</b>, zero data loss; standardized CDC patterns cutting pipeline dev time <b>40%</b>.",
