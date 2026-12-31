@@ -3,7 +3,7 @@
 :root { --header-h: 90px; }
 @media (min-width: 768px) { :root { --header-h: 52px; } }
 
-html { overflow-x: clip; scroll-padding-top: calc(var(--header-h) + var(--s-4)); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html { overflow-x: clip; scroll-padding-top: var(--header-h); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body { margin: 0; overflow-x: clip; background: var(--paper-bg); color: var(--paper-ink); font: var(--w-regular) var(--t-body)/1.45 var(--font-sans); }
 img, svg { max-width: 100%; }
 
@@ -26,7 +26,7 @@ html:not(.js) .jsonly { display: none !important; }
 [hidden] { display: none !important; }
 .skip { position: absolute; left: -999px; top: 0; z-index: 100; padding: var(--s-4) var(--s-5); background: var(--paper-surface); color: var(--paper-on); --focus: var(--violet-ink); }
 .skip:focus, .skip:focus-visible { left: var(--s-3); top: var(--s-3); }
-header a, header button { scroll-margin-top: calc(-1 * (var(--header-h) + var(--s-4))); }
+header a, header button { scroll-margin-top: calc(-1 * var(--header-h)); }
 
 /* ---------- line geometry ----------
    <section class="frame" data-ground="..."><div class="lane">...</div></section>
@@ -61,16 +61,17 @@ header a, header button { scroll-margin-top: calc(-1 * (var(--header-h) + var(--
 .btn:active { transform: translateY(1px); }
 .btn:disabled, .btn[aria-disabled="true"] { opacity: .5; cursor: not-allowed; transform: none; }
 /* revealed email address: the one label allowed to break, at the @ */
-.btn--addr { display: inline-block; align-content: center; max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+.btn--addr { display: inline-block; align-content: center; max-width: 100%; white-space: normal; overflow-wrap: normal; }
+@media (max-width: 374.98px) { .btn.btn--addr { font-size: var(--t-label); padding-inline: var(--s-2); } }
 
 /* ---------- records ---------- */
 /* role line: Employer · Title, years */
 .slate { font-family: var(--font-mono); font-size: var(--t-label); line-height: 1.4; color: var(--ink-2); border-top: var(--rule-w) solid var(--rule); padding-top: var(--s-3); max-width: none; }
 .fig { display: block; font-size: var(--t-figure); font-weight: var(--w-bold); line-height: 1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--accent); }
-.fig small { font-size: .45em; letter-spacing: 0; }
+.fig small { font-size: max(var(--t-label), .45em); letter-spacing: 0; }
+/* the four era openers: one step above the sub-scenes */
+#lg-h, #cl-h, #ai-h, #ai-now-h { font-size: var(--t-poster); }
 .fig-cap { display: block; margin-top: var(--s-2); font-size: var(--t-small); line-height: 1.3; color: var(--ink-2); }
-.box { border: var(--box-w) solid var(--line); padding: var(--s-5); min-width: 0; }
-.box.surface { border-color: var(--surface); }
 .chips { display: flex; flex-wrap: wrap; gap: var(--s-3); margin: 0; padding: 0; list-style: none; }
 .chip { display: inline-flex; align-items: center; max-width: 100%; padding: var(--s-1) var(--s-3); border: var(--rule-w) solid var(--rule); border-radius: 0; font-family: var(--font-mono); font-size: var(--t-label); line-height: 1.4; }
 .tag-ill { display: inline-block; padding: 0 var(--s-2); border: var(--rule-w) dashed currentColor; font-family: var(--font-mono); font-size: var(--t-label); font-weight: var(--w-regular); line-height: 1.5; white-space: nowrap; }

@@ -20,3 +20,9 @@
 @media (min-width: 1024px) { .jr-nav ul { gap: var(--s-6); } }
 .jr-track { display: none; }
 @media print { .op-top { position: static; } }
+
+/* short screens (zoomed laptop, phone on its side): the header scrolls away */
+@media screen and (max-height: 500px) {
+  :root { --header-h: 0px; }
+  .op-top { position: static; }
+}

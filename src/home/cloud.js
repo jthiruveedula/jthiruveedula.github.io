@@ -11,7 +11,7 @@ OP.scene('cloud', function ({ gsap, reduced, root }) {
 
     /* DRAW: the merge */
     var merge = root.querySelector('.cl-merge');
-    onEnter(merge).from(merge.querySelector('.cl-join'), { scaleX: 0, duration: 0.6, ease: 'power2.out' });
+    onEnter(merge).from(merge.querySelector('.cl-join'), { scaleY: 0, transformOrigin: '50% 0%', duration: 0.6, ease: 'power2.out' });
 
     /* SETTLE: the HCA store */
     var vault = root.querySelector('.cl-vault');
@@ -30,7 +30,9 @@ OP.scene('cloud', function ({ gsap, reduced, root }) {
       var token = svg.querySelector('.cl-tok');
       onEnter(svg)
         .from(token, { x: Number(token.getAttribute('data-from')), duration: 0.9, ease: 'power1.inOut' })
-        .from(svg.querySelectorAll('.cl-grade'), { scale: 0.9, duration: 0.25, stagger: 0.2, ease: 'power2.out' });
+        .addLabel('verdict')
+        .from(svg.querySelectorAll('.cl-grade'), { opacity: 0, duration: 0.25, stagger: 0.2, ease: 'power2.out' }, 'verdict')
+        .from(svg.querySelectorAll('.cl-mark'), { scale: 0.9, transformOrigin: '50% 50%', duration: 0.25, stagger: 0.2, ease: 'power2.out' }, 'verdict');
     });
   }, root);
 

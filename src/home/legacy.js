@@ -27,7 +27,7 @@ OP.scene('legacy', function ({ gsap, ScrollTrigger, reduced, root }) {
       draw('.lg-bus', wide, 0.25)
       draw('.lg-out', !wide, 0.45)
       draw('.lg-link i', !wide, 0.65)
-      draw('.lg-drop', true, 0.85)
+      draw('.lg-drop, .lg-riser', true, 0.85)
       if (wide) draw('.lg-elbow', false, 1.05)
     })
 

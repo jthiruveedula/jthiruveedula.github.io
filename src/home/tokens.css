@@ -16,6 +16,7 @@
   --t-body: clamp(1.0625rem, 1rem + 0.25vw, 1.25rem);
   --t-h3: clamp(1.375rem, 1rem + 1.2vw, 2rem);
   --t-h2: clamp(2.25rem, 1rem + 4vw, 4.5rem);
+  --t-poster: clamp(2.5rem, 1rem + 5.6vw, 6.5rem);   /* the four era openers */
   --t-figure: clamp(2rem, 0.5rem + 6vw, 6.5rem);
 
   --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px;
@@ -37,8 +38,8 @@
 :root[data-theme="dark"] {
   color-scheme: dark;
   --violet-bg:#23095E; --violet-ink:#F4F0FF; --violet-ink2:#C7B8F5; --violet-line:#F4F0FF; --violet-accent:#FFB000; --violet-surface:#321582; --violet-on:#F4F0FF; --violet-on2:#CFC2F7; --violet-rule:#8E76DC; --violet-pass:#7BE0A6; --violet-stop:#FF9D94;
-  --marigold-bg:#2E1F00; --marigold-ink:#FFC342; --marigold-ink2:#EBD6A6; --marigold-line:#FFB000; --marigold-accent:#C4ADFF; --marigold-surface:#412D02; --marigold-on:#FFF0CC; --marigold-on2:#EBD6A6; --marigold-rule:#B08A35; --marigold-pass:#7BE0A6; --marigold-stop:#FF9D94;
-  --cobalt-bg:#07205F; --cobalt-ink:#EEF2FF; --cobalt-ink2:#B8C7F5; --cobalt-line:#EEF2FF; --cobalt-accent:#FFB000; --cobalt-surface:#0E2C7C; --cobalt-on:#EEF2FF; --cobalt-on2:#C3D0F8; --cobalt-rule:#6F8BDD; --cobalt-pass:#7BE0A6; --cobalt-stop:#FF9D94;
+  --marigold-bg:#573700; --marigold-ink:#FFC94D; --marigold-ink2:#F5E2B4; --marigold-line:#FFB000; --marigold-accent:#D9CBFF; --marigold-surface:#6B4600; --marigold-on:#FFF3D6; --marigold-on2:#F5E2B4; --marigold-rule:#C99F45; --marigold-pass:#8EE8B4; --marigold-stop:#FFB3AC;
+  --cobalt-bg:#06306E; --cobalt-ink:#EEF4FF; --cobalt-ink2:#BCD0F7; --cobalt-line:#EEF4FF; --cobalt-accent:#FFB000; --cobalt-surface:#0B3D88; --cobalt-on:#EEF4FF; --cobalt-on2:#CBDBFA; --cobalt-rule:#7FA0E0; --cobalt-pass:#7BE0A6; --cobalt-stop:#FFA8A0;
   --paper-bg:#151318; --paper-ink:#F2F0EA; --paper-ink2:#B9B5C2; --paper-line:#9D7BFF; --paper-accent:#B59CFF; --paper-surface:#201D25; --paper-on:#F2F0EA; --paper-on2:#B9B5C2; --paper-rule:#7A7584; --paper-pass:#7BE0A6; --paper-stop:#FF9D94;
   --night-bg:#08070A; --night-ink:#F2F0EA; --night-ink2:#B9B5C2; --night-line:#FFB000; --night-accent:#FFB000; --night-surface:#17151B; --night-on:#F2F0EA; --night-on2:#B9B5C2; --night-rule:#736E7D; --night-pass:#7BE0A6; --night-stop:#FF9D94;
 }
@@ -46,8 +47,8 @@
   :root:not([data-theme]) {
     color-scheme: dark;
     --violet-bg:#23095E; --violet-ink:#F4F0FF; --violet-ink2:#C7B8F5; --violet-line:#F4F0FF; --violet-accent:#FFB000; --violet-surface:#321582; --violet-on:#F4F0FF; --violet-on2:#CFC2F7; --violet-rule:#8E76DC; --violet-pass:#7BE0A6; --violet-stop:#FF9D94;
-    --marigold-bg:#2E1F00; --marigold-ink:#FFC342; --marigold-ink2:#EBD6A6; --marigold-line:#FFB000; --marigold-accent:#C4ADFF; --marigold-surface:#412D02; --marigold-on:#FFF0CC; --marigold-on2:#EBD6A6; --marigold-rule:#B08A35; --marigold-pass:#7BE0A6; --marigold-stop:#FF9D94;
-    --cobalt-bg:#07205F; --cobalt-ink:#EEF2FF; --cobalt-ink2:#B8C7F5; --cobalt-line:#EEF2FF; --cobalt-accent:#FFB000; --cobalt-surface:#0E2C7C; --cobalt-on:#EEF2FF; --cobalt-on2:#C3D0F8; --cobalt-rule:#6F8BDD; --cobalt-pass:#7BE0A6; --cobalt-stop:#FF9D94;
+    --marigold-bg:#573700; --marigold-ink:#FFC94D; --marigold-ink2:#F5E2B4; --marigold-line:#FFB000; --marigold-accent:#D9CBFF; --marigold-surface:#6B4600; --marigold-on:#FFF3D6; --marigold-on2:#F5E2B4; --marigold-rule:#C99F45; --marigold-pass:#8EE8B4; --marigold-stop:#FFB3AC;
+    --cobalt-bg:#06306E; --cobalt-ink:#EEF4FF; --cobalt-ink2:#BCD0F7; --cobalt-line:#EEF4FF; --cobalt-accent:#FFB000; --cobalt-surface:#0B3D88; --cobalt-on:#EEF4FF; --cobalt-on2:#CBDBFA; --cobalt-rule:#7FA0E0; --cobalt-pass:#7BE0A6; --cobalt-stop:#FFA8A0;
     --paper-bg:#151318; --paper-ink:#F2F0EA; --paper-ink2:#B9B5C2; --paper-line:#9D7BFF; --paper-accent:#B59CFF; --paper-surface:#201D25; --paper-on:#F2F0EA; --paper-on2:#B9B5C2; --paper-rule:#7A7584; --paper-pass:#7BE0A6; --paper-stop:#FF9D94;
     --night-bg:#08070A; --night-ink:#F2F0EA; --night-ink2:#B9B5C2; --night-line:#FFB000; --night-accent:#FFB000; --night-surface:#17151B; --night-on:#F2F0EA; --night-on2:#B9B5C2; --night-rule:#736E7D; --night-pass:#7BE0A6; --night-stop:#FF9D94;
   }

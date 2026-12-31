@@ -12,11 +12,11 @@ OP.scene('ai', function ({ gsap, ScrollTrigger, reduced, root }) {
     function all(s) { return Array.prototype.slice.call(root.querySelectorAll(s)) }
     var row = matchMedia('(min-width: 1024px)').matches
 
-    function play(key, el, build) {
+    function play(key, el, build, start) {
       if (!el || played[key]) return
       var tl = gsap.timeline({ paused: true, onComplete: function () { played[key] = true } })
       build(tl)
-      ScrollTrigger.create({ trigger: el, start: 'top 75%', once: true, onEnter: function () { tl.play() } })
+      ScrollTrigger.create({ trigger: el, start: start || (row ? 'top 90%' : 'top 95%'), once: true, onEnter: function () { tl.play() } })
     }
     function draw(tl, el, axis, at, time) {
       var from = { duration: time || 0.25, ease: 'none', clearProps: 'transform' }
@@ -45,6 +45,10 @@ OP.scene('ai', function ({ gsap, ScrollTrigger, reduced, root }) {
       settle(tl, [parts[2], parts[3]], 0.6, 0.1)
       draw(tl, links[2], row ? 'x' : 'y', 0.85, 0.15)
       grade(tl, parts[4], 1)
+      /* the fork and join rails are pseudo-elements: they wait with the agents */
+      var agents = one('.ai-agents')
+      agents.classList.add('is-wait'); waiting.push(agents)
+      tl.call(function () { agents.classList.remove('is-wait') }, null, 0.6)
     })
     play('test', one('.ai-test'), function (tl) {
       draw(tl, one('.ai-back__path'), row ? 'x' : 'y', 0, 0.5)
@@ -61,16 +65,23 @@ OP.scene('ai', function ({ gsap, ScrollTrigger, reduced, root }) {
       tl.set(marker, { opacity: 1, y: y(0) })
       stages.forEach(function (s, i) {
         if (!i) return
-        tl.to(marker, { y: y(i), duration: 0.35, ease: 'power1.inOut' })
+        tl.to(marker, { y: y(i), duration: 0.2, ease: 'power1.inOut' })
         tl.call(function () { s.classList.remove('is-wait') })
       })
       tl.set(marker, { opacity: 0 })
-      settle(tl, one('.ai-answer'), '>')
+      /* side by side, the block lands at the first gate and the answer follows the question; stacked, each waits for its own arrival */
+      if (row) { answer(tl, '>'); verdict(tl, 0.25) }
+    }, 'top 75%')
+    function answer(tl, at) {
+      settle(tl, one('.ai-answer'), at)
       grade(tl, all('.ai-card .chip'), '>', 0.12)
-      draw(tl, one('.ai-spur__stem'), 'y', '>0.1', 0.15)
-      settle(tl, one('.ai-blocked'), '<')
-      grade(tl, one('.ai-verdict'), '>0.1')
-    })
+    }
+    /* the blocked request is readable from the start; only its verdict lands */
+    function verdict(tl, at) { grade(tl, one('.ai-verdict'), at) }
+    if (!row) {
+      play('answer', one('.ai-answer'), function (tl) { answer(tl, 0) }, 'top 85%')
+      play('verdict', one('.ai-blocked'), function (tl) { verdict(tl, 0) }, 'top 90%')
+    }
 
     play('pick', one('.ai-y'), function (tl) {
       settle(tl, one('.ai-req'), 0)

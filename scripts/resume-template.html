@@ -283,6 +283,11 @@
   }
   @media screen {
     .page { border-left: 6px solid var(--accent); }
+    /* 13px floor and taller header links on screen only; print keeps its sizes */
+    header .thesis, header .contact, .grid, .role-head .dates, ul.bullets li .proj, .skills-line,
+    .item .meta, ul.cert li, .ach .card .lbl, .pod, .pod .label { font-size: 13px; }
+    header .contact { align-items: center; }
+    header .contact a { display: inline-flex; align-items: center; min-height: 32px; }
   }
   /* narrow screens only; the printed page keeps the layout above */
   @media screen and (max-width: 640px) {

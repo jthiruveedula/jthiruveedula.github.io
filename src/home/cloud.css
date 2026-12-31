@@ -16,36 +16,39 @@
   left: calc(var(--spine) - var(--lane-start)); width: calc(var(--lane-start) - var(--spine));
 }
 
-/* ---------- Schwab: two pipes, one tank ---------- */
-.cl-merge { display: grid; grid-template-columns: minmax(0, 6.5rem) minmax(24px, 3.5rem) minmax(0, 1fr); grid-template-rows: 1fr 1fr; height: 184px; }
-.cl-src { grid-column: 1; align-self: center; display: grid; place-items: center; height: 64px; border: var(--box-w) solid var(--line); font-size: var(--t-small); font-weight: var(--w-bold); }
-.cl-join { grid-column: 2; grid-row: 1 / 3; width: 100%; height: 100%; overflow: visible; transform-origin: 0 50%; }
+/* ---------- Schwab: two pipes down into one tank ---------- */
+.cl-merge { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: 44px 36px auto; }
+.cl-src { display: grid; place-items: center; min-width: 0; border: var(--box-w) solid var(--line); font-size: var(--t-small); font-weight: var(--w-bold); }
+.cl-src:first-child { margin-right: var(--s-2); }
+.cl-src + .cl-src { margin-left: var(--s-2); }
+.cl-join { grid-column: 1 / -1; width: 100%; height: 100%; overflow: visible; }
 .cl-join path, .cl-manifold path { fill: none; stroke: var(--line); vector-effect: non-scaling-stroke; }
-.cl-join path { stroke-width: calc(var(--line-w) * 1.5); }
-.cl-tank { grid-column: 3; grid-row: 1 / 3; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; min-width: 0; padding: var(--s-3); }
+.cl-join path { stroke-width: var(--line-w); }
+.cl-tank { grid-column: 1 / -1; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; min-width: 0; padding: var(--s-3); }
 .cl-tank b { font-size: var(--t-h3); line-height: 1.1; margin-bottom: var(--s-2); }
 .cl-tank .fig-cap { margin-top: var(--s-1); }
 
 /* ---------- HCA: many feeds, one locked store ---------- */
-.cl-vault { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); height: 184px; }
-.cl-many { display: flex; flex-direction: column; min-width: 0; padding-top: var(--s-6); }
-.cl-feeds { flex: 1; display: flex; min-height: 0; }
-.cl-nubs { display: flex; flex-direction: column; justify-content: space-around; }
-.cl-nubs i { width: 14px; height: 14px; background: var(--line); }
-.cl-manifold { flex: 1; min-width: 0; height: 100%; }
-.cl-manifold path { stroke-width: calc(var(--line-w) * .75); }
-.cl-tagline { margin-top: var(--s-2); font-family: var(--font-mono); font-size: var(--t-label); line-height: 1.3; white-space: nowrap; }
-.cl-lock { display: flex; flex-direction: column; align-items: center; min-width: 0; }
-.cl-shackle { flex: none; width: 46%; height: 44px; border: calc(var(--line-w) * 1.5) solid var(--line); border-bottom: 0; border-radius: var(--s-6) var(--s-6) 0 0; }
-.cl-store { flex: 1; align-self: stretch; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: var(--s-2); text-align: center; padding: var(--s-3); }
+.cl-vault { display: flex; flex-direction: column; }
+.cl-many { display: flex; flex-direction: column; min-width: 0; }
+.cl-tagline { align-self: center; font-family: var(--font-mono); font-size: var(--t-label); line-height: 20px; margin-bottom: var(--s-1); }
+.cl-nubs { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); justify-items: center; }
+.cl-nubs i { width: 10px; height: 10px; background: var(--line); }
+.cl-manifold { display: block; width: 100%; height: 32px; overflow: visible; }
+.cl-manifold path { stroke-width: calc(var(--line-w) * .5); }
+.cl-manifold .cl-main { stroke-width: var(--line-w); }
+.cl-lock { flex: 1; display: flex; flex-direction: column; align-items: center; min-width: 0; }
+.cl-shackle { flex: none; width: 30%; height: 24px; border: var(--line-w) solid var(--line); border-bottom: 0; border-radius: var(--s-6) var(--s-6) 0 0; }
+.cl-store { flex: 1; align-self: stretch; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: var(--s-1); text-align: center; padding: var(--s-2) var(--s-3); }
 .cl-store::before { content: ""; flex: none; width: 18px; height: 26px; background: var(--on-surface);
   clip-path: path("M9 0a9 9 0 0 1 4 17l2 9H3l2-9A9 9 0 0 1 9 0z"); }
 .cl-store b { font-size: var(--t-body); line-height: 1.15; }
 .cl-tb { font-size: var(--t-h3); font-weight: var(--w-bold); line-height: 1; white-space: nowrap; }
 .cl-chip { align-self: flex-start; margin-top: var(--s-2); }
+details.cl-more > summary { display: inline-flex; }
 
 /* ---------- NRG: a bridge with a way back ---------- */
-.cl-bridge { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.3fr) minmax(0, 1.7fr); height: 184px; grid-template-rows: auto minmax(0, 1fr) 112px; }
+.cl-bridge { container-type: inline-size; display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.3fr) minmax(0, 1.7fr); height: 184px; grid-template-rows: auto minmax(0, 1fr) 112px; }
 .cl-wayname { grid-area: 1 / 2; justify-self: center; font-family: var(--font-mono); font-size: var(--t-label); font-weight: var(--w-bold); line-height: 1.6; }
 .cl-way { grid-area: 2 / 1 / 3 / 4; position: relative; margin: var(--s-1) 16% 0 12%; border: calc(var(--line-w) / 2) solid var(--line); border-bottom: 0; border-radius: var(--line-w) var(--line-w) 0 0; transform-origin: 100% 50%; }
 .cl-way::after { content: ""; position: absolute; bottom: -2px; left: calc(var(--line-w) / -4); translate: -50% 0; border: 10px solid transparent; border-top: 14px solid var(--line); border-bottom: 0; }
@@ -84,7 +87,6 @@
 .cl-mark--pass { stroke: var(--pass); }
 .cl-mark--stop { stroke: var(--stop); }
 .cl-end { fill: none; stroke: var(--line); stroke-width: 12; }
-.cl-grade { transform-box: fill-box; transform-origin: center; }
 .cl-tok rect { fill: var(--surface); stroke: var(--on-surface); stroke-width: 2; }
 .cl-tok path { fill: none; stroke: var(--on-surface); stroke-width: 2; }
 .cl-fork--w .cl-t { font-size: 27px; }
@@ -94,51 +96,60 @@
 
 @media (min-width: 768px) {
   .cl-dg { max-width: 560px; }
-  .cl-merge, .cl-vault, .cl-bridge { height: 256px; }
-  .cl-src { height: 80px; }
-  .cl-shackle { height: 64px; }
-  .cl-bridge { grid-template-rows: auto minmax(0, 1fr) 160px; }
-  .cl-bank--from, .cl-bank--to { font-size: min(var(--t-h3), 1.5rem); }
+  .cl-merge, .cl-vault { min-height: 320px; }
+  .cl-merge { grid-template-rows: 72px 72px minmax(0, 1fr); }
+  .cl-tagline { margin-bottom: var(--s-2); }
+  .cl-nubs i { width: 14px; height: 14px; }
+  .cl-manifold { height: 80px; }
+  .cl-shackle { height: 48px; }
+  .cl-bridge { height: 320px; grid-template-rows: auto minmax(0, 1fr) 160px; }
+  .cl-bank--from, .cl-bank--to { font-size: min(var(--t-h3), 1.5rem, 6.5cqi); }
   .cl-phase::before { height: 62px; }
   .cl-deck { padding-top: 62px; }
   .cl-phase { width: 36px; height: 36px; }
   .cl-phase::after { left: 12px; top: 6px; width: 8px; height: 18px; }
   .cl-beam { top: calc(80px - var(--line-w) / 2); }
-  .cl-more { align-self: stretch; }
 }
 
 @media (min-width: 1024px) {
-  /* one branch leaves the spine and carries the employers side by side */
-  .cl-jobs { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s-6); padding-top: var(--s-7); }
+  /* one branch leaves the spine, and drops from each station into its own drawing */
+  .cl-jobs { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s-6); padding-top: var(--s-7); --rail: calc(var(--line-w) * 2 + var(--s-4)); }
   .cl-jobs::before { content: ""; position: absolute; top: 0; height: var(--line-w); background: var(--line);
-    left: calc(var(--spine) - var(--lane-start)); width: calc(var(--lane-start) - var(--spine) + 50% + var(--s-6) / 2 + var(--line-w)); }
-  .cl-job { grid-row: span 5; display: grid; grid-template-rows: subgrid; row-gap: var(--s-4); }
-  .cl-job::before { content: none; }
+    left: calc(var(--spine) - var(--lane-start)); width: calc(var(--lane-start) - var(--spine) + 50% + var(--s-6) / 2 + var(--rail) + var(--line-w) / 2); }
+  .cl-job { grid-row: span 5; display: grid; grid-template-columns: var(--rail) minmax(0, 1fr); grid-template-rows: subgrid; gap: var(--s-4) 0; }
+  .cl-job > * { grid-column: 2; }
+  /* --entry: where the drop turns into the drawing, measured down from the drawing's top */
+  #schwab { --entry: 36px; }
+  #hca { --entry: 87px; }
+  #nrg { --entry: 240px; }
+  .cl-job::before { grid-area: 1 / 1 / 4 / 3; box-sizing: border-box; height: auto; background: none;
+    top: calc(var(--s-7) * -1); bottom: calc(320px - var(--entry) - var(--line-w) / 2);
+    left: calc(var(--line-w) / 2); width: calc(var(--rail) - var(--line-w) / 2);
+    border: solid var(--line); border-width: 0 0 var(--line-w) var(--line-w); border-bottom-left-radius: var(--line-w); }
   .cl-job > .stop { left: 0; top: calc(var(--s-7) * -1 - var(--line-w) / 2); }
   .cl-job > .slate { grid-row: 1; }
   .cl-line { grid-row: 2; }
-  .cl-dg { grid-row: 3; align-self: end; }
+  .cl-dg { grid-row: 3; align-self: end; max-width: none; }
+  .cl-merge, .cl-vault { height: 320px; }
   .cl-chip { grid-row: 4; justify-self: start; }
   .cl-more { grid-row: 5; align-self: start; margin-top: 0; }
-  .cl-job--nrg { grid-column: 1 / -1; grid-row: auto; display: flex; }
-  .cl-job--nrg > .cl-dg { align-self: stretch; }
-  .cl-job--nrg > .stop { left: calc(var(--spine) - var(--lane-start) - var(--line-w)); top: calc(var(--line-w) * -1 + 1px); }
-  .cl-job--nrg::before { content: ""; }
+  /* two columns: the third employer takes its own full row, with its own stub */
+  .cl-job--nrg { grid-column: 1 / -1; grid-row: auto; grid-template-rows: auto auto auto auto auto; padding-top: var(--s-5); }
+  .cl-job--nrg::before { top: calc(var(--s-5) * -1); }
+  .cl-job--nrg > .stop { top: calc(var(--line-w) / -2); }
+  .cl-job--nrg::after { content: ""; position: absolute; top: 0; height: var(--line-w); background: var(--line);
+    left: calc(var(--spine) - var(--lane-start)); width: calc(var(--lane-start) - var(--spine) + var(--rail) + var(--line-w) / 2); }
   .cl-defhead { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--s-6); align-items: start; }
   .cl-defhead h2 { margin: 0; }
-  .cl-dg { max-width: none; }
-  .cl-job--nrg > .cl-more { align-self: flex-start; width: calc((100% - var(--s-6)) / 2); }
   .cl-fork--w { display: block; }
   .cl-fork--t { display: none; }
-  .cl-def > .cl-more { max-width: calc((100% - var(--s-6)) / 2); }
 }
 
 @media (min-width: 1200px) {
   .cl-jobs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .cl-jobs::before { width: calc(var(--lane-start) - var(--spine) + (100% - var(--s-6) * 2) * 2 / 3 + var(--s-6) * 2 + var(--line-w)); }
-  .cl-job--nrg { grid-column: auto; grid-row: span 5; display: grid; }
-  .cl-job--nrg > .cl-dg { align-self: end; }
-  .cl-job--nrg > .stop { left: 0; top: calc(var(--s-7) * -1 - var(--line-w) / 2); }
-  .cl-job--nrg::before { content: none; }
-  .cl-job--nrg > .cl-more { align-self: start; width: auto; justify-self: stretch; }
+  .cl-jobs::before { width: calc(var(--lane-start) - var(--spine) + (100% - var(--s-6) * 2) * 2 / 3 + var(--s-6) * 2 + var(--rail) + var(--line-w) / 2); }
+  .cl-job--nrg { grid-column: auto; grid-row: span 5; grid-template-rows: subgrid; padding-top: 0; }
+  .cl-job--nrg::before { top: calc(var(--s-7) * -1); }
+  .cl-job--nrg > .stop { top: calc(var(--s-7) * -1 - var(--line-w) / 2); }
+  .cl-job--nrg::after { content: none; }
 }

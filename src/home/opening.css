@@ -15,6 +15,8 @@
 .op-intro .op-lede { margin-top: var(--s-3); max-width: 46ch; }
 .op-intro .op-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3); margin-top: var(--s-4); max-width: none; }
 .op-actions .btn { padding-inline: var(--s-3); }
+.op-where { margin-top: var(--s-2); font-size: var(--t-small); font-weight: var(--w-bold); }
+@media (max-width: 767.98px) { .op-intro .op-actions .op-link { flex-basis: 100%; } }
 
 .op-figs { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, 1fr); gap: var(--s-3); }
 .op-figs li { min-width: 0; border-top: var(--box-w) solid var(--line); padding-top: var(--s-3); }
@@ -31,7 +33,7 @@
 
 /* ---------- employer strip ---------- */
 .op-past { padding-block: var(--s-4) var(--scene-pad); }
-.op-past__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: var(--s-5); margin-bottom: var(--s-4); }
+.op-past__head { margin-bottom: var(--s-4); }
 .op-past h2 { max-width: none; margin: 0; font-size: var(--t-h3); line-height: 1.1; }
 
 /* phone: one column newest first, dots on the spine, a short branch to each name */
@@ -43,14 +45,13 @@
 .op-stop__t { line-height: 1.25; font-size: var(--t-small); }
 .op-emp { display: block; font-weight: var(--w-bold); font-size: var(--t-body); }
 .op-meta { display: block; font-family: var(--font-mono); font-size: var(--t-label); }
-.op-here { display: inline-block; margin-top: var(--s-2); padding: 0 var(--s-2); background: var(--ink); color: var(--surface); font-family: var(--font-mono); font-size: var(--t-label); font-weight: var(--w-bold); white-space: nowrap; }
 .op-stop .stop { top: var(--s-4); left: calc(var(--spine) - var(--lane-start) - var(--line-w) - var(--s-3)); background: var(--violet-bg); border-color: var(--violet-line); }
 .op-stop .stop.is-current { background: var(--violet-accent); }
 .op-seg { position: absolute; top: calc(var(--s-4) + var(--line-w) - var(--rule-w)); height: var(--box-w); left: calc(var(--spine) - var(--lane-start) - var(--s-3)); width: calc(var(--lane-start) - var(--spine) - var(--s-1)); background: var(--violet-line); }
 
 /* 768 up: three blocks in a row, oldest first; stops stacked inside */
 @media (min-width: 768px) {
-  .op-strip { flex-direction: row-reverse; align-items: stretch; }
+  .op-strip { flex-direction: row-reverse; align-items: stretch; gap: 0; }
   .op-era { flex: 1 1 0; }
   .op-stops { flex-direction: column-reverse; justify-content: flex-end; }
   .op-stop { padding-left: calc(var(--line-w) * 2 + var(--s-3)); min-height: calc(var(--line-w) * 2 + var(--s-5)); }
@@ -71,10 +72,14 @@
 /* wide: each block lays its stops along one horizontal track */
 @media (min-width: 1200px) {
   .op-aside { grid-column: 9 / 13; }
-  .op-era { flex: var(--n) 1 0; }
+  .op-strip { gap: 0; }
+  .op-era { flex: var(--n) 1 0; padding-inline: 0; }
+  .op-era__h, .op-stop__t { padding-left: var(--s-3); }
+  .op-stop .stop { left: var(--s-3); width: calc(var(--line-w) * 2.5); height: calc(var(--line-w) * 2.5); margin-top: calc(var(--line-w) / -4); }
   .op-stops { flex-direction: row-reverse; justify-content: flex-start; }
   .op-stop { flex: 1 1 0; min-height: 0; padding: calc(var(--line-w) * 2 + var(--s-5)) var(--s-3) 0 0; }
   .op-stop:first-child { padding-right: 0; }
+  .op-emp { line-height: 1.2; }
   .op-stop:first-child .op-seg { display: block; }
   .op-seg { top: calc(var(--s-3) + var(--line-w) / 2); bottom: auto; height: var(--line-w); width: auto; left: 0; right: 0; transform: none; }
 }
@@ -99,3 +104,22 @@
 }
 
 @media print { .op-actions, .op-link { display: none; } }
+
+/* first screen: strip draws stop to stop, then the figures, then the sample answer. Plays once. */
+@media (prefers-reduced-motion: no-preference) {
+  html.motion .op-figs li { animation: op-settle .25s ease-out .1s backwards; }
+  html.motion .op-figs li:nth-child(2) { animation-delay: .18s; }
+  html.motion .op-figs li:nth-child(3) { animation-delay: .26s; }
+  html.motion .op-card { animation: op-settle .25s ease-out .4s backwards; }
+}
+@media (prefers-reduced-motion: no-preference) and (min-width: 1200px) {
+  html.motion .op-seg { transform-origin: left; animation: op-draw .1s linear calc(var(--i) * 70ms) backwards; }
+  html.motion .op-stop .stop,
+  html.motion .op-stop__t { animation: op-settle .25s ease-out calc(var(--i) * 30ms + .15s) backwards; }
+  html.motion .op-figs li { animation-delay: .55s; }
+  html.motion .op-figs li:nth-child(2) { animation-delay: .63s; }
+  html.motion .op-figs li:nth-child(3) { animation-delay: .71s; }
+  html.motion .op-card { animation-delay: .9s; }
+}
+@keyframes op-settle { from { opacity: 0; transform: translateY(16px); } }
+@keyframes op-draw { from { transform: scaleX(0); } }

@@ -2,8 +2,6 @@ import { OP } from './base.js'
 
 OP.scene('journey', function () {
   var links = Array.prototype.slice.call(document.querySelectorAll('.jr-nav a'));
-  /* the record-shape view is gone: hide any button that still asks for it */
-  Array.prototype.forEach.call(document.querySelectorAll('[data-open-compare]'), function (b) { b.hidden = true; });
   if (!('IntersectionObserver' in window)) return function () {};
   var targets = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
 
@@ -20,7 +18,8 @@ OP.scene('journey', function () {
       targets.forEach(function (t, i) {
         if (t && (t === x.target || x.target.contains(t) || t.compareDocumentPosition(x.target) & Node.DOCUMENT_POSITION_FOLLOWING)) cur = i;
       });
-      set(cur);
+      /* toolkit and credentials sit under no header link */
+      set(x.target.id === 'toolkit' || x.target.id === 'credentials' ? -1 : cur);
       end();
     });
   }, { rootMargin: '-40% 0px -59% 0px' });

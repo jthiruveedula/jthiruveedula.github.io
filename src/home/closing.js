@@ -18,40 +18,48 @@ OP.scene('closing', function (env) {
         var t = track.getBoundingClientRect();
         return { x: r.left + r.width / 2 - t.left, y: r.top + r.height / 2 - t.top };
       };
-      /* stops in travel order, offsets measured from Release, where the marker rests */
+      /* stops in travel order, offsets measured from Release, where the marker rests.
+         Improve goes back to Evaluate along the half-weight return, not on to Frame. */
+      var seg = function (n) {
+        var r = track.querySelector('.cz-b' + n).getBoundingClientRect();
+        var t = track.getBoundingClientRect();
+        return { x: r.left + r.width / 2 - t.left, y: r.top + r.height / 2 - t.top };
+      };
+      var ladder = window.matchMedia('(max-width: 767px)').matches;
       var route = function () {
         var w = track.offsetWidth, h = track.offsetHeight;
         var half = parseFloat(getComputedStyle(rail).strokeWidth) / 2;
-        var tl = { x: half, y: half }, tr = { x: w - half, y: half };
-        var bl = { x: half, y: h - half }, br = { x: w - half, y: h - half };
-        var ladder = window.matchMedia('(max-width: 767px)').matches;
-        var pts = [centre('watch'), centre('learn')].concat(
-          ladder ? [centre('improve'), bl, br, tr, tl] : [bl, centre('improve'), tl],
-          ['frame', 'prepare', 'build', 'evaluate'].map(centre),
-          ladder ? [centre('release')] : [tr, br, centre('release')]);
+        var tr = { x: w - half, y: half }, bl = { x: half, y: h - half }, br = { x: w - half, y: h - half };
+        var improve = centre('improve'), evaluate = centre('evaluate'), side = seg(2).x;
+        var back = ladder
+          ? [{ x: side, y: improve.y }, { x: side, y: evaluate.y }, evaluate]
+          : [{ x: side, y: improve.y }, { x: side, y: seg(3).y }, { x: evaluate.x, y: seg(3).y }, evaluate, tr, br];
+        var pts = [centre('watch'), centre('learn')].concat(ladder ? [] : [bl], [improve], back, [centre('release')]);
         var end = pts[pts.length - 1];
         return pts.map(function (p) { return { x: p.x - end.x, y: p.y - end.y }; });
       };
 
       var loop = gsap.timeline({ paused: true, onComplete: function () { looped = true; } });
       timelines.push(loop);
-      var draw = gsap.fromTo(rail, { strokeDasharray: 100, strokeDashoffset: 100 },
-        { strokeDashoffset: 0, duration: .6, ease: 'power2.out', clearProps: 'strokeDasharray,strokeDashoffset' });
-      loop.add(draw, 0).from(ring.querySelector('.cz-fail'), { scale: .9, opacity: 0, duration: .25 }, .4);
+      /* rail and return branch are static lines: only the flagged answer travels */
+      loop.from(ring.querySelector('.cz-fail'), { scale: .9, opacity: 0, duration: .25 }, .2);
       var pts = route();
       loop.set(mark, { x: pts[0].x, y: pts[0].y }, 0);
       pts.slice(1).forEach(function (p) { loop.to(mark, { x: p.x, y: p.y, duration: .2, ease: 'none' }); });
       loop.from(ring.querySelector('.cz-pass'), { scale: .9, opacity: 0, duration: .25 })
         .set(mark, { clearProps: 'transform' });
-      ScrollTrigger.create({ trigger: ring, start: 'top 60%', once: true, onEnter: function () { loop.play(); } });
+      ScrollTrigger.create({ trigger: ring, start: 'top 70%', once: true, onEnter: function () { loop.play(); } });
     }
 
     var board = root.querySelector('.cz-board');
     if (board && !settled) {
       var bars = gsap.timeline({ paused: true, onComplete: function () { settled = true; } });
       timelines.push(bars);
-      bars.from(board.querySelectorAll('.cz-chart i, .cz-hbars i, .cz-cap i'),
-        { y: 16, opacity: 0, duration: .25, stagger: .03, ease: 'power2.out', clearProps: 'transform,opacity' });
+      /* no opacity on the silhouette: the chart's name is set inside it */
+      bars.from(board.querySelectorAll('.cz-chart i'),
+        { y: 16, duration: .25, stagger: .03, ease: 'power2.out', clearProps: 'transform' })
+        .from(board.querySelectorAll('.cz-hbars i, .cz-cap i'),
+          { y: 16, opacity: 0, duration: .25, stagger: .03, ease: 'power2.out', clearProps: 'transform,opacity' }, 0);
       ScrollTrigger.create({ trigger: board, start: 'top 80%', once: true, onEnter: function () { bars.play(); } });
     }
   }, root);

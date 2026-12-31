@@ -1,5 +1,5 @@
 /* 2015: three machines merge into one line, and one fixed-width record is cut into fields. */
-.lg { --drop: var(--s-7); --half: calc(var(--line-w) / 2); }
+.lg { --half: calc(var(--line-w) / 2); }
 .lg-top { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-6); }
 .lg-head { position: relative; }
 .lg-head > .stop { top: calc(.7em - var(--line-w)); font-size: var(--t-h3); }
@@ -34,13 +34,13 @@
 .lg-drum { fill: var(--surface); stroke: var(--line); stroke-width: var(--line-w); vector-effect: non-scaling-stroke; }
 .lg-band { fill: none; stroke: var(--line); stroke-width: var(--half); vector-effect: non-scaling-stroke; }
 .lg-store p { position: absolute; inset: 28% var(--s-3) 14%; display: flex; align-items: center; justify-content: center; margin: 0; color: var(--on-surface); font-size: var(--t-h3); font-weight: var(--w-bold); line-height: 1.05; text-align: center; }
-/* the platform's output runs down into the record */
-.lg-drop { width: var(--line-w); left: calc(50% - var(--line-w) / 2); top: 90%; bottom: calc(-1 * var(--drop) - 24px); transform-origin: top; }
+/* the platform's output runs down into the record: drawn only where the record is one line */
+.lg-end .lg-drop { display: none; }
 
 /* ---------- the record: 29 cells, cut at its field boundaries ---------- */
-.lg-gate { position: relative; container-type: inline-size; padding-top: var(--drop); }
-.lg-elbow { display: none; }
-.lg-rec { --cell: min(22px, (100cqi - 56px) / 13); font-family: var(--font-mono); font-weight: var(--w-bold); }
+.lg-gate { position: relative; container-type: inline-size; display: grid; grid-template-columns: minmax(0, 1fr); }
+.lg-riser, .lg-elbow, .lg-span { display: none; }
+.lg-rec { position: relative; --cell: min(22px, (100cqi - 56px) / 13); font-family: var(--font-mono); font-weight: var(--w-bold); }
 .lg-f { position: relative; display: grid; grid-template-columns: max-content max-content; justify-content: start; align-items: center; column-gap: var(--s-2); }
 .lg-f + .lg-f { margin-top: var(--s-4); padding-top: var(--s-4); }
 .lg-cut { position: absolute; left: 0; right: 0; top: 0; border-top: var(--box-w) dashed var(--line); }
@@ -52,15 +52,18 @@
 .lg-k b { grid-row: 1; grid-column: 1 / -1; }
 .lg-k span { grid-row: 2; grid-column: 2; font-size: var(--t-label); white-space: nowrap; }
 
-.lg-cap { position: relative; margin-top: var(--s-6); }
-.lg-cap > .stop { top: calc(.55em - var(--line-w)); font-size: var(--t-h3); }
-.lg-note { margin: var(--s-4) 0 0; max-width: none; font-weight: var(--w-bold); }
-.lg-note .tag-ill { display: table; margin-top: var(--s-3); }
+/* the title of the cut sits above the record; the sample tag sits on the record's edge */
+.lg-cap { position: relative; grid-row: 1; grid-column: 1; margin: var(--s-6) 0 var(--s-5); }
+.lg-cap > .stop { top: calc(var(--t-h2) * .49 - var(--line-w)); font-size: var(--t-h3); }
+.lg-cap h3 { margin: 0; max-width: 16ch; font-size: var(--t-h2); line-height: .98; letter-spacing: -.02em; overflow-wrap: anywhere; }
+.lg-note { margin: var(--s-4) 0 0; font-size: var(--t-h3); line-height: 1.3; font-weight: var(--w-bold); }
+.lg-rec { grid-row: 2; }
+.lg-rec > .tag-ill { position: absolute; top: 0; right: 0; }
 .lg-more { max-width: 40rem; margin-top: var(--s-6); }
 
 /* ---------- from 768: the machines stack and the line runs left to right ---------- */
 @media (min-width: 768px) {
-  .lg { --row: 88px; --rg: var(--s-5); --drop: var(--s-7); }
+  .lg { --row: 88px; --rg: var(--s-5); }
   .lg-flow { grid-template-columns: max-content minmax(32px, 1fr) max-content 32px max-content; grid-template-rows: calc(var(--row) * 3 + var(--rg) * 2); align-items: center; justify-items: stretch; }
   .lg-src { grid-template-columns: max-content; grid-template-rows: repeat(3, var(--row)); gap: var(--rg); }
   .lg-src li { flex-direction: row; gap: var(--s-3); font-size: var(--t-h3); text-align: left; white-space: nowrap; }
@@ -77,9 +80,14 @@
   .lg-link i { transform-origin: left; }
   .lg-end { align-self: stretch; align-items: center; }
   .lg-store { width: 160px; height: 224px; }
-  .lg-drop { top: calc(50% + 104px); bottom: calc(-16px - var(--line-w)); }
-  /* the platform's line turns back and enters the record in the middle, not on one field */
-  .lg-elbow { display: block; position: absolute; top: var(--s-4); height: var(--s-6); --mid: calc(var(--span) * 18.5 + var(--box-w) * 3 + var(--cut)); left: calc(var(--mid) - var(--half)); width: calc(100% - var(--mid) - 80px + var(--line-w)); border: solid var(--line); border-width: var(--line-w) 0 0 var(--line-w); border-top-left-radius: var(--line-w); transform-origin: right; }
+  .lg-end .lg-drop { display: block; width: var(--line-w); left: calc(50% - var(--half)); top: calc(50% + 104px); bottom: -2px; transform-origin: top; }
+  /* the platform's line comes down beside the title, turns, and lands on the middle of the whole record */
+  .lg-riser, .lg-elbow { display: block; position: absolute; grid-row: 1 / 2; grid-column: 1 / 2; }
+  .lg-riser { top: 0; bottom: calc(var(--s-6) - var(--line-w)); right: calc(80px - var(--half)); width: var(--line-w); background: var(--line); transform-origin: top; }
+  .lg-elbow { bottom: 0; height: var(--s-6); left: calc(50% - var(--half)); right: calc(80px - var(--half)); border: solid var(--line); border-width: var(--line-w) 0 0 var(--line-w); border-top-left-radius: var(--line-w); transform-origin: right; }
+  .lg-cap { max-width: min(40rem, calc(100% - 160px - var(--s-5))); margin-bottom: var(--s-6); }
+  .lg-span { display: block; grid-column: 1 / -1; height: var(--s-4); margin-bottom: var(--s-5); border: var(--box-w) solid var(--line); border-bottom: 0; }
+  .lg-rec > .tag-ill { top: 0; right: auto; left: var(--s-5); translate: 0 calc(-50% + var(--box-w) / 2); background: var(--bg); }
 
   .lg-gate { --cut: var(--s-4); --span: calc((100cqi - var(--cut) * 2 - var(--box-w) * 6) / 29); }
   .lg-rec { display: grid; grid-template-columns: calc(var(--span) * 12 + var(--box-w) * 2) calc(var(--span) * 13 + var(--box-w) * 2) minmax(0, 1fr); column-gap: var(--cut); }
@@ -91,6 +99,10 @@
   .lg-br { display: block; height: var(--s-4); margin: var(--s-2) var(--box-w) 0; border: var(--box-w) solid var(--line); border-top: 0; }
   .lg-k { display: block; margin-top: var(--s-2); text-align: center; font-size: var(--t-body); white-space: nowrap; }
   .lg-k span { font-size: inherit; font-weight: var(--w-regular); }
+}
+/* narrow record: the year column is four cells wide, so the labels step down to stay inside it */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .lg-k { font-size: var(--t-small); }
 }
 @media (min-width: 1024px) {
   .lg-gate { --cut: var(--s-5); }

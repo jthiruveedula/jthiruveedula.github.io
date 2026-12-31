@@ -46,6 +46,9 @@ export const OP = (function () {
         b.removeAttribute('aria-pressed');
         b.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
       });
+      /* the browser bar follows the page, not only the system setting */
+      var ground = getComputedStyle(html).getPropertyValue('--violet-bg').trim();
+      if (ground) all('meta[name="theme-color"]').forEach(function (m) { m.content = ground; });
     }
     buttons.forEach(function (b) {
       b.addEventListener('click', function () {
@@ -126,6 +129,8 @@ export const OP = (function () {
       addEventListener('beforeprint', function () {
         showAll();
         all('details').forEach(function (d) { d.open = true; });
+        /* paper gets the finished drawing, including scenes not scrolled to yet */
+        gsap.globalTimeline.getChildren(false, true, true).forEach(function (t) { t.progress(1); });
       });
     } catch (e) {
       console.error(e);
