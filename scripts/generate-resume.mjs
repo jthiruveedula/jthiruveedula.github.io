@@ -40,6 +40,10 @@ const bullet = ({ project, text }) =>
 const role = (job) => {
   const extra = resumeRoles[job.company]
   if (!extra) throw new Error(`resume.ts has no bullets for ${job.company}`)
+  const omit = extra.omitTech ?? []
+  const stale = omit.filter((t) => !job.tech.includes(t))
+  if (stale.length) throw new Error(`omitTech for ${job.company} is not in portfolio.ts: ${stale.join(', ')}`)
+  const tech = job.tech.filter((t) => !omit.includes(t))
   const when = [`${month(job.start)} – ${month(job.end)}`, job.location].filter(Boolean).join(' · ')
   return [
     '    <div class="role">',
@@ -52,7 +56,7 @@ const role = (job) => {
     '      <ul class="bullets">',
     ...extra.bullets.map(bullet),
     '      </ul>',
-    `      <div class="skills-line"><b>Stack:</b> ${esc(job.tech.join(', '))}</div>`,
+    `      <div class="skills-line"><b>Stack:</b> ${esc(tech.join(', '))}</div>`,
     '    </div>',
   ]
     .filter(Boolean)

@@ -7,6 +7,8 @@ export interface ResumeRole {
   /** Employer line, when it differs from the company name in portfolio.ts */
   org?: string
   pod?: { label: string; text: string }
+  /** Entries of the portfolio.ts `tech` list to leave off the Stack line */
+  omitTech?: string[]
   bullets: { project?: string; text: string }[]
 }
 
@@ -80,6 +82,8 @@ export const resumeRoles: Record<string, ResumeRole> = {
     ],
   },
   "John Wiley & Sons": {
+    // Model names: not on the home page, and some postdate this role.
+    omitTech: ["GPT-5", "Gemini 3.5 Flash", "Gemini 3.5 Pro", "Claude Sonnet 5", "Claude Opus 5"],
     pod: {
       label: "Consulting Engagement",
       text: "Embedded with Wiley platform &amp; editorial leadership to architect and deliver a 500+ TiB Snowflake→BigQuery modernization with GenAI-accelerated tooling.",
