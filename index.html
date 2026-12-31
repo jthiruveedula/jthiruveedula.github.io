@@ -12,6 +12,8 @@
         if (theme !== 'light' && theme !== 'dark') theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
         root.setAttribute('data-theme', theme)
         if (!matchMedia('(prefers-reduced-motion: reduce)').matches) root.classList.add('motion')
+        /* A slow or broken page script must not leave text blank. */
+        setTimeout(function () { if (!('ready' in root.dataset)) root.classList.remove('motion') }, 2500)
         /* If the page script cannot load, show everything instead of waiting for it. */
         addEventListener('error', function (e) { if (e.target && e.target.tagName === 'SCRIPT') root.classList.remove('motion', 'js') }, true)
       })()
@@ -19,10 +21,10 @@
     <title>Jagadeesh Thiruveedula — Forward Deployed AI Architect · Legacy → Cloud → AI</title>
     <meta
       name="description"
-      content="Forward Deployed AI Architect. Pipeline work since 2015, from legacy systems to cloud to enterprise AI: 50M+ documents and 500+ TiB Snowflake to BigQuery at Wiley, 1B+ daily records at Schwab."
+      content="Forward Deployed AI Architect with 11+ years designing enterprise data platforms — 500+ TiB cloud migrations, $2M+ cost savings, and production GenAI systems on GCP, BigQuery, and beyond."
     />
-    <meta name="theme-color" content="#4512C2" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#23095E" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#F4F6F7" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0B1116" media="(prefers-color-scheme: dark)" />
     <meta name="author" content="Jagadeesh Thiruveedula" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
@@ -39,31 +41,31 @@
     <meta property="og:title" content="Jagadeesh Thiruveedula — Forward Deployed AI Architect" />
     <meta
       property="og:description"
-      content="Forward Deployed AI Architect. Pipeline work since 2015, from legacy systems to cloud to enterprise AI: 50M+ documents and 500+ TiB Snowflake to BigQuery at Wiley, 1B+ daily records at Schwab."
+      content="11+ years from legacy systems to cloud to enterprise AI. The model is never the hard part; proving the answer is grounded is the work."
     />
     <meta property="og:url" content="https://jthiruveedula.github.io/" />
     <!-- PNG, not SVG. LinkedIn, X, Slack, WhatsApp and Facebook do not render SVG in link
          previews, so pointing these at an SVG produced a blank card everywhere this URL
          actually gets shared. Captured from public/og-image.source.html at exactly 1200x630. -->
-    <meta property="og:image" content="https://jthiruveedula.github.io/og-image.png" />
+    <meta property="og:image" content="https://jthiruveedula.github.io/og-image-v2.png" />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta
       property="og:image:alt"
-      content="Jagadeesh Thiruveedula, Forward Deployed AI Architect. 50M+ documents, Wiley. 500+ TiB Snowflake to BigQuery, Wiley. 1B+ daily records, Schwab."
+      content="Jagadeesh Thiruveedula, Forward Deployed AI Architect. An illustrative cited answer and three figures: 50M+ documents, 500+ TiB moved, 1B+ daily records."
     />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Jagadeesh Thiruveedula — Forward Deployed AI Architect" />
     <meta
       name="twitter:description"
-      content="Forward Deployed AI Architect. Pipeline work since 2015, from legacy systems to cloud to enterprise AI: 50M+ documents and 500+ TiB Snowflake to BigQuery at Wiley, 1B+ daily records at Schwab."
+      content="From legacy systems to cloud to enterprise AI — 11+ years of data & AI architecture."
     />
-    <meta name="twitter:image" content="https://jthiruveedula.github.io/og-image.png" />
+    <meta name="twitter:image" content="https://jthiruveedula.github.io/og-image-v2.png" />
     <meta
       name="twitter:image:alt"
-      content="Jagadeesh Thiruveedula, Forward Deployed AI Architect. 50M+ documents, Wiley. 500+ TiB Snowflake to BigQuery, Wiley. 1B+ daily records, Schwab."
+      content="Jagadeesh Thiruveedula, Forward Deployed AI Architect. An illustrative cited answer and three figures: 50M+ documents, 500+ TiB moved, 1B+ daily records."
     />
     <link rel="me" href="https://www.linkedin.com/in/jagadeesh-thiruveedula" />
 
@@ -76,9 +78,9 @@
             "@id": "https://jthiruveedula.github.io/#person",
             "name": "Jagadeesh Thiruveedula",
             "jobTitle": "Forward Deployed AI Architect",
-            "description": "Forward Deployed AI Architect, mid-2026 to now, building cited customer care answers at one of the largest US healthcare companies. Pipeline work since 2015. At Wiley: 500+ TiB Snowflake to BigQuery, then search and agents over 50M+ documents with 95% answer accuracy on stratified evaluation. At Schwab: 1B+ daily records.",
+            "description": "Forward Deployed AI Architect with 11+ years taking Fortune 500 enterprises from legacy systems through cloud modernization to production GenAI. Delivered $2M+ in cost savings, 500+ TiB of cloud migrations, and 1B+ daily events at 99.9% uptime — then shipped private LLM applications serving 50M+ documents at 95% grounded accuracy. Strong on evaluation, guardrails, and governance: the work that turns a demo into a production system.",
             "url": "https://jthiruveedula.github.io/",
-            "image": "https://jthiruveedula.github.io/og-image.png",
+            "image": "https://jthiruveedula.github.io/og-image-v2.png",
             "address": {
               "@type": "PostalAddress",
               "addressLocality": "Dallas–Fort Worth",

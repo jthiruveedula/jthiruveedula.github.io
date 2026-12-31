@@ -1,0 +1,16 @@
+/* nav: brand, six links, theme */
+.jr-nav { margin-left:auto; min-width:0; }
+.jr-nav ul { list-style:none; display:flex; }
+.jr-nav a { display:flex; align-items:center; justify-content:center; min-height:44px; min-width:44px; padding:0 12px; text-decoration:none;
+  font-size:var(--fs-label); font-weight:var(--fw-label); color:var(--ink-2); border-bottom:var(--w-line) solid transparent; }
+.jr-nav a:hover { color:var(--ink); }
+.jr-nav a[aria-current] { color:var(--ink); border-bottom-color:var(--ai); }
+@media (max-width:699.98px) {
+  .jr-nav { order:3; flex:0 0 100%; margin:0; }
+  .jr-nav ul { justify-content:space-between; }
+  .jr-nav li { flex:1; }
+  .jr-nav a { padding:0; font-size:var(--fs-small); }
+}
+/* the spine is complete at rest: nothing waits for scroll */
+html.motion .frame::before { background:var(--c); }
+.jr-track { display:none; }

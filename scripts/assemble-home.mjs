@@ -3,14 +3,14 @@ import { readFileSync } from 'node:fs'
 const dir = new URL('../src/home/', import.meta.url)
 const MARKER = '<!-- home -->'
 
-const read = (file) => readFileSync(new URL(`${file}.html`, dir), 'utf8').trim()
+const read = (file) => readFileSync(new URL(`${file}/${file}.html`, dir), 'utf8').trim()
 
 /** Named blocks of one scene file: <!-- region:NAME --> … <!-- /region:NAME --> */
 function regions(file) {
   const found = {}
   for (const [, name, body] of read(file).matchAll(/<!-- region:(\w+) -->([\s\S]*?)<!-- \/region:\1 -->/g)) found[name] = body.trim()
   return (name) => {
-    if (!found[name]) throw new Error(`src/home/${file}.html has no region "${name}"`)
+    if (!found[name]) throw new Error(`src/home/${file}/${file}.html has no region "${name}"`)
     return found[name]
   }
 }

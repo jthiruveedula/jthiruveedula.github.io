@@ -24,13 +24,13 @@
   content="11+ years designing enterprise data platforms — 500+ TiB cloud migrations, $2M+ cost savings, and production GenAI systems on GCP, BigQuery, and beyond."
 />
 <meta property="og:url" content="https://jthiruveedula.github.io/resume.html">
-<meta property="og:image" content="https://jthiruveedula.github.io/og-image.png">
+<meta property="og:image" content="https://jthiruveedula.github.io/og-image-v2.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta
   property="og:image:alt"
-  content="Jagadeesh Thiruveedula — Forward Deployed AI Architect: legacy systems to cloud to enterprise AI."
+  content="Jagadeesh Thiruveedula, Forward Deployed AI Architect. An illustrative cited answer and three figures: 50M+ documents, 500+ TiB moved, 1B+ daily records."
 />
 
 <meta name="twitter:card" content="summary_large_image">
@@ -39,7 +39,8 @@
   name="twitter:description"
   content="11+ years designing enterprise data platforms — 500+ TiB cloud migrations, $2M+ cost savings, production GenAI systems."
 />
-<meta name="twitter:image" content="https://jthiruveedula.github.io/og-image.png">
+<meta name="twitter:image" content="https://jthiruveedula.github.io/og-image-v2.png">
+<meta name="twitter:image:alt" content="Jagadeesh Thiruveedula, Forward Deployed AI Architect. An illustrative cited answer and three figures: 50M+ documents, 500+ TiB moved, 1B+ daily records.">
 
 <script type="application/ld+json">
 {
@@ -52,7 +53,7 @@
       "jobTitle": "Forward Deployed AI Architect",
       "description": "Forward Deployed AI Architect with 11+ years designing enterprise data platforms and leading large-scale cloud modernization on GCP. $2M+ cost savings, 500+ TiB migrations, and 1B+ daily events at 99.9% uptime.",
       "url": "https://jthiruveedula.github.io/",
-      "image": "https://jthiruveedula.github.io/og-image.png",
+      "image": "https://jthiruveedula.github.io/og-image-v2.png",
       "email": "mailto:jagadeeshthiruveedula77@gmail.com",
       "telephone": "+1-945-400-2650",
       "address": {
@@ -76,21 +77,21 @@
 </script>
 <style>
   :root {
-    --ink: #121015;
-    --slate: #4A4652;
-    --muted: #4A4652;
-    --accent: #4512C2;
-    --accent2: #4512C2;
-    --rule: #77727F;
-    --bg: #fff;
-    --chip: #F2F0EA;
-    --chip2: #F2F0EA;
+    --ink: #0f172a;
+    --slate: #334155;
+    --muted: #64748b;
+    --accent: #1e3a8a;
+    --accent2: #0f766e;
+    --rule: #cbd5e1;
+    --bg: #ffffff;
+    --chip: #eef2ff;
+    --chip2: #ecfdf5;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body {
-    background: #F2F0EA;
+    background: #e9edf3;
     color: var(--ink);
-    font-family: "Helvetica Neue", Helvetica, Arial, "Liberation Sans", Roboto, sans-serif;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     font-size: 10.3pt;
     line-height: 1.4;
     -webkit-font-smoothing: antialiased;
@@ -101,7 +102,7 @@
     min-height: 11in;
     margin: 24px auto;
     padding: 0.5in 0.6in;
-    box-shadow: 0 10px 40px rgba(18, 16, 21, 0.12);
+    box-shadow: 0 10px 40px rgba(15, 23, 42, 0.12);
   }
   header h1 {
     font-size: 23pt;
@@ -281,29 +282,11 @@
     letter-spacing: 0.06em;
     margin-right: 6px;
   }
-  @media screen {
-    .page { border-left: 6px solid var(--accent); }
-    /* 13px floor and taller header links on screen only; print keeps its sizes */
-    header .thesis, header .contact, .grid, .role-head .dates, ul.bullets li .proj, .skills-line,
-    .item .meta, ul.cert li, .ach .card .lbl, .pod, .pod .label { font-size: 13px; }
-    header .contact { align-items: center; }
-    header .contact a { display: inline-flex; align-items: center; min-height: 32px; }
-  }
-  /* narrow screens only; the printed page keeps the layout above */
-  @media screen and (max-width: 640px) {
-    html, body { overflow-wrap: break-word; }
-    .page { margin: 0; padding: 24px 16px; min-height: 0; }
-    .grid, .two-col { grid-template-columns: minmax(0, 1fr); }
-    .ach { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .grid .row .k { flex-basis: 104px; }
-    .role-head { flex-wrap: wrap; row-gap: 2px; }
-    header .contact { flex-direction: column; align-items: flex-start; gap: 0; }
-    header .contact span.sep { display: none; }
-    header .headline .pipe { margin: 0 3px; }
-    header .contact a { display: inline-flex; align-items: center; min-height: 44px; }
-  }
+  .back { display: inline-flex; align-items: center; min-height: 44px; font-size: 0.9rem; }
+
   @media print {
     @page { size: letter; margin: 0.35in; }
+    .back { display: none !important; }
     body { background: #fff; font-size: 10pt; line-height: 1.28; }
     .page { box-shadow: none; margin: 0; max-width: none; min-height: 0; padding: 0; }
     .role, .item { break-inside: avoid; }
@@ -315,6 +298,7 @@
 <body>
 <main class="page">
 
+  <a class="back" href="/">Portfolio</a>
   <header>
     <h1>Jagadeesh Thiruveedula</h1>
     <div class="headline">
@@ -431,7 +415,7 @@
       </div>
       <ul class="bullets">
         <li>Embedded with mainframe operations; ran discovery across <b>12 COBOL/legacy workstreams</b> to prioritize migration sequencing by risk and value.</li>
-        <li>Designed an LLM pipeline that turns COBOL into <b>BigQuery SQL, Composer DAGs and Dataproc pipelines</b>, with a test that scores each translation for meaning before it ships.</li>
+        <li>Designed an LLM pipeline that turns translated COBOL into <b>BigQuery SQL, Composer DAGs and Dataproc pipelines</b>, with a test that scores each translation for meaning before it ships.</li>
         <li>Designed high-throughput <b>PySpark + BigQuery + Pub/Sub</b> pipelines for batch + real-time streaming; refactored legacy logic into modern, audit-ready, anomaly-resistant patterns.</li>
         <li>Mentored customer engineering team on AI-assisted modernization; codified <b>5 reusable transformation patterns</b> into the internal platform playbook.</li>
       </ul>
@@ -471,7 +455,7 @@
         <div class="dates">Apr 2019 – Aug 2022 · Austin, TX</div>
       </div>
       <ul class="bullets">
-        <li>One engineer on a larger team for a multi-Petabyte <b>Hadoop/Teradata → GCP</b> migration; improved system speed &amp; efficiency <b>25%</b>; delivered <b>$1M+ annual</b> infra savings.</li>
+        <li>Led multi-Petabyte <b>Hadoop/Teradata → GCP</b> migration; improved system speed &amp; efficiency <b>25%</b>; delivered <b>$1M+ annual</b> infra savings.</li>
         <li>Rewrote/optimized ETL with PySpark + Talend processing <b>1B+ daily records</b>, zero data loss; standardized CDC patterns cutting pipeline dev time <b>40%</b>.</li>
         <li>Built high-throughput transactional framework (PySpark + Qlik Replicate) processing <b>30M records/day</b> at <b>99.5% SLA</b>; automated monitoring cut data errors <b>15%</b>.</li>
         <li>Established IaC (Terraform + Bitbucket + Bamboo) for metadata-driven BigQuery deployments, cutting release cycles <b>50%</b>; featured in <b>Free Press Journal (May 2025)</b> for cloud-native frameworks adopted across 10+ enterprise programs.</li>

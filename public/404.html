@@ -7,154 +7,90 @@
     <meta name="robots" content="noindex" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <style>
-      :root {
-        color-scheme: dark;
-        --bg: #0e0d10;
-        --ink: #f2f0ea;
-        --ink2: #b9b5c2;
-        --marigold: #ffb000;
-        --line: clamp(16px, 3vw, 44px);
-        --pad: clamp(20px, 6vw, 96px);
-      }
-      *,
-      *::before,
-      *::after {
-        box-sizing: border-box;
-      }
       html,
       body {
         margin: 0;
-        background: var(--bg);
-        color: var(--ink);
-        font-family: 'Helvetica Neue', Helvetica, Arial, 'Liberation Sans', Roboto, sans-serif;
+        background: #0a0d15;
+        color: #e6edf7;
+        font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
       }
-      main {
-        min-height: 100vh;
+      .wrap {
         min-height: 100dvh;
         display: flex;
         flex-direction: column;
-        padding: 0 var(--pad) 48px;
-        /* the tight line-height on 404 must not add scroll below the fold */
-        overflow: clip;
-      }
-      /* the pipeline comes in from the top and ends at one stop */
-      .track {
-        flex: 1 0 120px;
-        position: relative;
-        width: calc(var(--line) * 3);
-      }
-      .track::before {
-        content: '';
-        position: absolute;
-        top: 0;
-        bottom: calc(var(--line) * 2.7);
-        left: var(--line);
-        width: var(--line);
-        background: var(--marigold);
-      }
-      .track::after {
-        content: '';
-        position: absolute;
-        bottom: 0;
-        left: 0;
-        width: calc(var(--line) * 3);
-        height: calc(var(--line) * 3);
-        border: calc(var(--line) * 0.6) solid var(--marigold);
-        border-radius: 50%;
+        align-items: center;
+        justify-content: center;
+        gap: 1rem;
+        padding: 2rem;
+        text-align: center;
+        background:
+          radial-gradient(38rem 24rem at 14% 62%, oklch(68% 0.16 18 / 0.09), transparent 65%),
+          radial-gradient(46rem 28rem at 50% 42%, oklch(76% 0.17 215 / 0.1), transparent 65%),
+          radial-gradient(40rem 26rem at 86% 34%, oklch(76% 0.17 215 / 0.11), transparent 65%);
       }
       .code {
-        margin: 32px 0 0;
-        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
-        font-size: 14px;
-        font-weight: 700;
-        letter-spacing: 0.12em;
+        font-family: ui-monospace, 'JetBrains Mono', monospace;
+        font-size: 0.7rem;
+        letter-spacing: 0.3em;
         text-transform: uppercase;
-        color: var(--marigold);
+        color: oklch(76% 0.17 215);
       }
       h1 {
-        margin: 8px 0 16px;
-        font-size: clamp(132px, min(44vw, 48vh), 560px);
-        font-weight: 700;
-        line-height: 0.82;
-        letter-spacing: -0.04em;
-        margin-left: -0.04em;
-      }
-      p.lede {
         margin: 0;
-        max-width: 34ch;
-        font-size: clamp(18px, 2vw, 26px);
-        line-height: 1.4;
-        color: var(--ink2);
+        font-size: clamp(2.5rem, 9vw, 5rem);
+        font-weight: 600;
+        letter-spacing: -0.02em;
+      }
+      p {
+        margin: 0;
+        max-width: 44ch;
+        color: #9aa7bd;
+        line-height: 1.6;
       }
       .actions {
         display: flex;
         flex-wrap: wrap;
-        gap: 12px;
-        margin-top: 32px;
+        gap: 0.75rem;
+        justify-content: center;
+        margin-top: 0.5rem;
       }
       a {
-        min-height: 48px;
+        min-height: 44px;
         display: inline-flex;
         align-items: center;
-        justify-content: center;
-        padding: 8px 24px;
-        border: 3px solid var(--ink);
-        font-size: 16px;
-        font-weight: 700;
+        padding: 0 1.25rem;
+        border-radius: 0.5rem;
+        font-size: 0.8rem;
         text-decoration: none;
-        white-space: nowrap;
-      }
-      a:hover {
-        transform: translateY(-2px);
-      }
-      a:focus-visible {
-        outline: 3px solid var(--marigold);
-        outline-offset: 3px;
-      }
-      /* wide screens: words beside the figure, so the page is not half empty */
-      @media (min-width: 900px) {
-        .end {
-          display: grid;
-          grid-template-columns: auto minmax(0, 1fr);
-          column-gap: 64px;
-          align-items: end;
-        }
-        .code,
-        h1 {
-          grid-column: 1;
-        }
-        h1 {
-          margin-bottom: 0;
-        }
-        .say {
-          grid-column: 2;
-          grid-row: 2;
-          padding-bottom: 8px;
-        }
+        border: 1px solid #1e2a45;
       }
       .primary {
-        background: var(--ink);
-        color: var(--bg);
+        background: oklch(76% 0.17 215);
+        color: #020617;
+        border-color: oklch(76% 0.17 215);
+        font-weight: 600;
+      }
+      .primary:hover {
+        background: oklch(68% 0.16 215);
       }
       .ghost {
-        color: var(--ink);
+        color: #e6edf7;
+      }
+      .ghost:hover {
+        border-color: oklch(76% 0.17 215);
+        color: oklch(76% 0.17 215);
       }
     </style>
   </head>
   <body>
-    <main>
-      <div class="track" aria-hidden="true"></div>
-      <div class="end">
-        <p class="code">signal lost</p>
-        <h1>404</h1>
-        <div class="say">
-          <p class="lede">This page drifted out of the data landscape. Let's route you back to the story.</p>
-          <div class="actions">
-            <a class="primary" href="/">Return home</a>
-            <a class="ghost" href="/resume.html">View resume</a>
-          </div>
-        </div>
+    <div class="wrap">
+      <p class="code">signal lost</p>
+      <h1>404</h1>
+      <p>This page drifted out of the data landscape. Let's route you back to the story.</p>
+      <div class="actions">
+        <a class="primary" href="/">Return home</a>
+        <a class="ghost" href="/resume.html">View resume</a>
       </div>
-    </main>
+    </div>
   </body>
 </html>

@@ -20,7 +20,8 @@ function ChapterMetrics({ chapter }: { chapter: Chapter }) {
       {chapter.metrics.map((m) => (
         <div key={m.label} className="journey-metric">
           <dt>{m.label}</dt>
-          <dd style={{ color: ERA_COLOR[chapter.era] }}>{m.value}</dd>
+          {/* The legacy era grey is 3.6:1 as text, so it borrows the faint ink (AA). */}
+          <dd style={{ color: chapter.era === 'legacy' ? 'var(--color-ink-faint)' : ERA_COLOR[chapter.era] }}>{m.value}</dd>
         </div>
       ))}
     </dl>
@@ -102,8 +103,8 @@ function ChapterSection({
             <a href={LINKEDIN_URL} target="_blank" rel="noreferrer" className="chip">
               LinkedIn
             </a>
-            <a href="/" className="chip">
-              Back to portfolio
+            <a href="/resume.html" className="chip">
+              Resume
             </a>
           </div>
         )}
@@ -195,6 +196,8 @@ function JourneyScene({ onFail }: { onFail: () => void }) {
       if (cancelled || !canvasRef.current || !containerRef.current) return
       const city = new City(canvasRef.current)
       cityRef.current = city
+      const panels = containerRef.current.querySelectorAll('.journey-chapter__panel')
+      city.setCovers(() => Array.from(panels, (p) => p.getBoundingClientRect()))
       city.start()
       // Two frames: the first paints the city, the second is safe to cross-fade onto.
       requestAnimationFrame(() => requestAnimationFrame(() => !cancelled && setReady(true)))
@@ -218,10 +221,15 @@ function JourneyScene({ onFail }: { onFail: () => void }) {
         },
       })
 
-      const onVisibility = () => (document.hidden ? city.pause() : city.start())
+      // Returning to the tab must not restart a city that is scrolled off screen.
+      let onScreen = true
+      const onVisibility = () => (document.hidden || !onScreen ? city.pause() : city.start())
       document.addEventListener('visibilitychange', onVisibility)
       const io = new IntersectionObserver(
-        ([entry]) => (entry.isIntersecting ? city.start() : city.pause()),
+        ([entry]) => {
+          onScreen = entry.isIntersecting
+          onVisibility()
+        },
         { threshold: 0 },
       )
       io.observe(canvasRef.current)
@@ -244,7 +252,7 @@ function JourneyScene({ onFail }: { onFail: () => void }) {
 
   return (
     <div className={`journey journey--scene${ready ? ' is-ready' : ''}`}>
-      <div ref={containerRef} className="journey-scroller" style={{ height: `${chapters.length * 100}vh` }}>
+      <div ref={containerRef} className="journey-scroller" style={{ minHeight: `${chapters.length * 100}vh` }}>
         <canvas
           ref={canvasRef}
           className="journey-canvas"
@@ -297,6 +305,12 @@ export default function JourneyApp() {
       <header className="journey-header">
         <a href="/" className="journey-header__mark">
           JT
+        </a>
+        <a href="/" className="journey-header__back">
+          <span className="journey-header__back-arrow" aria-hidden="true">
+            ←
+          </span>
+          <span className="journey-header__back-text">Back to portfolio</span>
         </a>
         <h1 className="journey-header__title">Career journey — a skyline built from eleven years of work</h1>
       </header>

@@ -1,0 +1,192 @@
+/* header */
+.op-top { position:sticky; top:0; z-index:var(--z-header); background:var(--bg); border-bottom:var(--w-hair) solid var(--hair); }
+.op-top__row { display:flex; flex-wrap:wrap; align-items:center; column-gap:var(--s3); width:min(100%, var(--page-max)); min-height:55px; margin-inline:auto; padding-inline:var(--gutter-r); }
+.op-mark { display:inline-flex; align-items:center; min-height:44px; font-weight:var(--fw-display); text-decoration:none; white-space:nowrap; }
+.op-theme { flex:none; display:inline-flex; align-items:center; justify-content:center; width:44px; height:44px; background:none; border:0; color:var(--ink); cursor:pointer; }
+.op-theme__sun { display:none; }
+:root[data-theme="dark"] .op-theme__sun { display:block; }
+:root[data-theme="dark"] .op-theme__moon { display:none; }
+@media (min-width:700px) and (max-width:1023.98px) { :root { --header-h:56px; } }
+@media (max-width:699.98px) {
+  :root { --header-h:93px; }
+  .op-top__row { padding-inline:12px; }
+  .op-mark { font-size:var(--fs-label); }
+  .op-theme { margin-left:auto; order:2; }
+}
+
+/* scene 1 */
+.op-open { --op-end-w:132px; --op-end-cx:calc(var(--w-hair) + var(--s4) + (var(--op-end-w) - var(--s2)) / 2); --op-hb:var(--s2); }
+.op-hero .frame, .op-past .frame { padding-left:var(--gutter-r); }
+.op-hero .frame { display:grid; grid-template-columns:minmax(0,1fr); grid-template-areas:"head" "stage" "proofs"; gap:var(--s5); padding-bottom:var(--s6); }
+.op-head { grid-area:head; align-self:end; }
+.op-name { font-size:clamp(2.25rem,6.2vw,5rem); line-height:1; }
+.op-title { margin-top:var(--s2); font-size:var(--fs-h3); font-weight:var(--fw-label); line-height:var(--lh-snug); color:var(--ai); }
+.op-lede { margin-top:var(--s3); font-size:var(--fs-lede); line-height:var(--lh-snug); color:var(--ink-2); max-width:36ch; text-wrap:balance; }
+.op-stage { grid-area:stage; min-width:0; display:flex; flex-direction:column; }
+.op-card { position:relative; background:var(--surface); border:var(--w-line) solid var(--ai); border-radius:var(--r-ai); padding:var(--s4) var(--s5) var(--s5); box-shadow:var(--shadow-2); }
+:root[data-theme="dark"] .op-card { box-shadow:0 0 70px -18px var(--ai), var(--shadow-2); background-image:linear-gradient(165deg, color-mix(in srgb, var(--ai) 16%, transparent), transparent 60%); }
+.op-card__tag { display:flex; justify-content:flex-end; margin-bottom:var(--s3); }
+.op-card .ai-lane { display:block; margin:0; padding:0; border:0; background:none; box-shadow:none; }
+.op-card .ai-lane::before, .op-card .ai-lane::after { content:none; }
+.op-card .ai-lane--q .ai-say { display:table; margin-left:auto; padding:10px 18px; background:var(--surface-2); border-radius:var(--r-ai) var(--r-ai) 4px var(--r-ai); font-size:var(--fs-lede); font-weight:var(--fw-label); }
+.op-thread { display:block; height:var(--w-pipe); margin:var(--s5) 0; border-radius:var(--r-pill); background:var(--pass); transform-origin:left; }
+.op-card .ai-lane--a .ai-say { font-size:clamp(1.5rem,3vw,2.5rem); font-weight:var(--fw-display); line-height:var(--lh-tight); letter-spacing:var(--tr-display); }
+.op-ans { display:block; }
+.op-cites { display:flex; gap:var(--s3); margin-top:var(--s4); }
+.op-card .ai-cite { display:inline-flex; align-items:center; justify-content:center; width:52px; height:44px; margin:0; padding:0; font:var(--fw-label) var(--fs-label)/1 var(--font-mono); letter-spacing:0; text-decoration:none; color:var(--ai); background:var(--ai-tint); border:var(--w-hair) solid var(--ai); border-radius:var(--r-ui); }
+/* the drop: card to the button (narrow), or card straight down to today's card on the career strip (wide) */
+.op-down { display:flex; flex-direction:column; align-items:center; }
+.op-drop { width:var(--w-pipe); height:calc(32px - var(--ah-l) + 1px); margin-bottom:calc(var(--ah-l) - 1px); background:var(--ai); position:relative; }
+.op-drop::after { content:""; position:absolute; top:calc(100% - 1px); left:50%; width:var(--ah-w); height:var(--ah-l); transform:translateX(-50%); background:var(--ai); clip-path:polygon(0 0,100% 0,50% 100%); }
+.op-proofs { grid-area:proofs; list-style:none; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--s3); align-self:start; }
+.op-proofs li { border-top:var(--w-pipe) solid var(--c); padding-top:var(--s2); min-width:0; }
+.op-proofs b { display:block; font-size:clamp(1.375rem,2.6vw,2.25rem); font-weight:var(--fw-display); line-height:var(--lh-tight); color:var(--c); }
+.op-proofs span { display:block; margin-top:2px; font-size:1rem; line-height:var(--lh-snug); color:var(--ink-2); }
+@media (min-width:900px) {
+  .op-hero .frame { grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); grid-template-areas:"head stage" "proofs stage"; column-gap:var(--s7); row-gap:var(--s5); padding-top:clamp(16px, 3.5vh, 48px); }
+}
+@media (max-width:699.98px) {
+  .op-hero .frame { padding-top:var(--s4); gap:var(--s4); padding-bottom:var(--s2); }
+  .op-title { font-size:var(--fs-lede); }
+  .op-lede { font-size:var(--fs-body); }
+  .op-card { padding:var(--s3) var(--s4) var(--s4); }
+  .op-thread { margin:var(--s3) 0; }
+}
+
+/* scene 2: the whole line */
+.op-past { position:relative; overflow:clip; }
+.op-past .frame { padding-block:var(--s6) var(--s6); }
+/* the spine starts where the career strip ends, in the first era's colour */
+.op-past .frame::after { content:""; position:absolute; bottom:0; height:var(--s6); left:calc(var(--spine-x) - var(--w-rail) / 2); width:var(--w-rail); background:var(--legacy); box-shadow:inset 1px 0 0 var(--hair), inset -1px 0 0 var(--hair); }
+.op-h2 { max-width:22ch; margin-bottom:var(--s3); }
+.op-map { display:flex; align-items:stretch; border:var(--w-hair) solid var(--hair); border-radius:14px; padding:var(--s5) var(--s4); background:linear-gradient(90deg, var(--legacy-tint), var(--cloud-tint) 40%, var(--ai-tint)); }
+.op-year { align-self:flex-start; font:var(--fw-display) var(--fs-h3)/1 var(--font-mono); color:var(--c); writing-mode:horizontal-tb; }
+.op-line { list-style:none; display:flex; flex:1; min-width:0; }
+.op-era { flex:var(--n) 1 0; min-width:0; display:flex; flex-direction:column; }
+.op-era__h { font:var(--fw-label) var(--fs-label)/var(--lh-snug) var(--font-mono); color:var(--c); padding:0 var(--s2) var(--s2); margin:0 3px; border-bottom:var(--w-line) solid var(--c); text-align:center; }
+.op-era ol { list-style:none; display:flex; flex:1; }
+.op-stop { flex:1 1 0; min-width:0; display:flex; flex-direction:column; align-items:center; text-align:center; color:var(--c); }
+.op-ic { width:52px; height:52px; margin:var(--s6) 0 var(--s5); }
+.op-stop--gate .op-ic { width:68px; height:68px; margin:calc(var(--s6) - 8px) 0 calc(var(--s5) - 8px); }
+.op-pipe { position:relative; display:block; align-self:stretch; height:14px; background:var(--c); }
+.op-pipe::before { content:""; position:absolute; left:0; right:0; top:3px; height:2px; background:var(--surface); opacity:.4; }
+.op-pipe::after { content:""; position:absolute; left:50%; top:50%; width:26px; height:26px; transform:translate(-50%,-50%); background:var(--surface); border:5px solid var(--c); border-radius:var(--r-node); }
+.op-stop .op-emp { display:block; margin-top:var(--s5); padding:0 4px; font-size:var(--fs-label); font-weight:var(--fw-label); line-height:var(--lh-snug); color:var(--ink); }
+.op-flag { position:relative; margin-top:var(--s5); padding:6px 8px; font-size:var(--fs-lede); font-weight:var(--fw-display); line-height:var(--lh-tight); background:var(--surface); border:var(--w-line) solid var(--c); border-radius:var(--r-ui); }
+.op-flag::before { content:""; position:absolute; bottom:100%; left:50%; width:2px; height:var(--s5); background:var(--c); }
+.op-end { flex:0 0 var(--op-end-w); display:flex; flex-direction:column; align-items:center; color:var(--c); padding-left:var(--s2); }
+.op-mini { position:relative; width:112px; margin-top:61px; padding:10px; display:grid; gap:7px; background:var(--surface); border:var(--w-line) solid var(--c); border-radius:14px; box-shadow:var(--glow); }
+.op-mini > i { height:7px; width:70%; border-radius:4px; background:var(--hair); justify-self:end; }
+.op-mini > i.op-mini__t { width:100%; height:3px; background:var(--pass); }
+.op-mini > i:nth-child(3) { justify-self:start; width:90%; background:var(--ink-2); }
+.op-mini span { display:flex; gap:5px; }
+.op-mini span i { width:16px; height:12px; border-radius:3px; background:var(--ai-tint); border:1px solid var(--c); }
+.op-back { width:44px; height:44px; margin-top:var(--s3); }
+.op-today { display:inline-flex; align-items:center; justify-content:center; min-height:44px; min-width:64px; font-weight:var(--fw-display); color:var(--ink); }
+
+@media (max-width:1023.98px) {
+  .op-map { flex-direction:column; padding:var(--s4) var(--s3); background:linear-gradient(180deg, var(--legacy-tint), var(--cloud-tint) 40%, var(--ai-tint)); }
+  :root[data-theme="dark"] .op-past .op-map { background:linear-gradient(180deg, var(--legacy-tint), var(--cloud-tint) 45%, var(--ai-tint)); }
+  .op-year { margin-bottom:var(--s3); }
+  .op-line, .op-era ol { flex-direction:column; }
+  .op-era { flex:none; }
+  .op-era__h { text-align:left; border:0; margin:0; padding:var(--s2) 0 var(--s2) 40px; position:relative; }
+  .op-era__h::before { content:""; position:absolute; left:9px; top:0; bottom:0; width:10px; background:var(--c); }
+  .op-stop { flex:none; display:grid; grid-template-columns:28px 32px minmax(0,1fr) auto; align-items:center; column-gap:var(--s3); min-height:44px; text-align:left; }
+  .op-pipe { grid-column:1; grid-row:1; align-self:stretch; justify-self:center; width:10px; height:auto; }
+  .op-pipe::before { left:2px; right:auto; top:0; bottom:0; width:2px; height:auto; }
+  .op-pipe::after { width:20px; height:20px; border-width:4px; }
+  .op-ic, .op-stop--gate .op-ic { grid-column:2; grid-row:1; width:32px; height:32px; margin:0; }
+  .op-stop .op-emp { grid-column:3; grid-row:1; margin:0; padding:0; }
+  .op-flag { grid-column:4; grid-row:1; margin:0; font-size:var(--fs-label); }
+  .op-flag::before { bottom:50%; left:auto; right:100%; width:var(--s2); height:2px; }
+  .op-end { flex:none; flex-direction:row; align-items:center; gap:var(--s3); padding:0; }
+  .op-mini { margin:0; }
+}
+@media (max-width:359.98px) {
+  .op-stop { grid-template-columns:20px 26px minmax(0,1fr); }
+  .op-flag { grid-column:3; grid-row:2; justify-self:start; margin-bottom:var(--s2); }
+  .op-flag::before { content:none; }
+  .op-pipe { grid-row:1 / span 2; }
+  .op-proofs { grid-template-columns:minmax(0,1fr); }
+}
+
+/* wide: a compact horizontal strip, and one line from the answer card to today's card */
+@media (min-width:1024px) {
+  .op-map { padding-block:var(--s4); }
+  .op-ic { width:44px; height:44px; margin:var(--s3) 0; }
+  .op-stop--gate .op-ic { width:56px; height:56px; margin:6px 0; }
+  .op-stop .op-emp { margin-top:var(--s4); }
+  .op-flag { margin-top:var(--s4); }
+  .op-flag::before { height:var(--s4); }
+  .op-mini { margin-top:var(--s5); }
+  .op-mini::before { content:""; position:absolute; left:calc(50% - var(--w-pipe) / 2); bottom:calc(100% + var(--ah-l) + 1px); width:var(--w-pipe); height:640px; background:var(--ai); }
+  .op-mini::after { content:""; position:absolute; left:calc(50% - var(--ah-w) / 2); bottom:calc(100% + 2px); width:var(--ah-w); height:var(--ah-l); background:var(--ai); clip-path:polygon(0 0,100% 0,50% 100%); }
+  .op-hero .frame { padding-bottom:var(--op-hb); }
+  .op-down { position:relative; flex:1; min-height:60px; flex-direction:row; justify-content:flex-end; align-items:flex-start; padding-right:calc(var(--op-end-cx) + var(--w-pipe) / 2 + var(--s4)); }
+  .op-drop { position:absolute; top:0; bottom:calc(-1 * var(--op-hb)); right:calc(var(--op-end-cx) - var(--w-pipe) / 2); height:auto; margin:0; }
+  .op-drop::after { content:none; }
+  .op-down .btn { position:relative; margin-top:var(--s4); }
+}/* short wide windows (about 1290x800): the whole career strip fits the first screen */
+@media (min-width:1024px) and (max-height:860px) {
+  .op-hero .frame { gap:var(--s4); }
+  .op-past .frame { padding-top:var(--s2); }
+  .op-past h2 { margin-bottom:var(--s2); }
+}
+/* phone: the spine sits left of the strip, so it leaves from under the career line and elbows across */
+@media (max-width:767.98px) {
+  .op-past .frame::after { left:calc(var(--spine-x) - var(--w-rail) / 2); height:calc(var(--s6) - var(--s4)); }
+  .op-past .frame::before, .scene[data-spine="none"].op-past .frame::before { content:""; position:absolute; top:auto; bottom:calc(var(--s6) - var(--s4) - var(--w-rail)); left:calc(var(--spine-x) - var(--w-rail) / 2); width:37px; height:calc(var(--s4) + var(--w-rail)); background:none; box-shadow:none; border:solid var(--legacy); border-width:0 var(--w-rail) var(--w-rail) 0; border-radius:0 0 var(--elbow) 0; }
+}
+
+/* one glow only, on the answer card */
+
+/* motion: one thread, then the answer and its sources. The career strip is drawn finished. */
+@media screen {
+  html.motion .op-thread { animation:op-draw-x .5s var(--e-inout) .15s backwards; }
+  html.motion .op-ans { animation:op-settle .35s var(--e-out) .65s backwards; }
+  html.motion .op-cites a:nth-child(1) { animation:op-settle .3s var(--e-out) .95s backwards; }
+  html.motion .op-cites a:nth-child(2) { animation:op-settle .3s var(--e-out) 1.15s backwards; }
+}
+@keyframes op-draw-x { from { transform:scaleX(0); } }
+@keyframes op-settle { from { opacity:0; transform:translateY(8px); } }
+/* the card keeps one clean face in both themes, whatever the lane styles elsewhere say */
+:root[data-theme] .op-hero .op-card .ai-lane, .op-hero .op-card .ai-lane { background:none; border:0; box-shadow:none; }
+.op-hero .op-card .ai-say { font-family:var(--font-sans); }
+.op-hero .op-card .ai-lane--q .ai-say { background:var(--surface-2); }
+.op-flag { white-space:nowrap; }
+@media (min-width:1024px) { .op-flag { font-size:var(--fs-body); } .op-stop--gate { flex-grow:1.2; } }
+@media (min-width:1024px) and (max-width:1199.98px) {
+  .op-open { --op-end-w:116px; }
+  .op-flag { font-size:var(--fs-micro); padding-inline:5px; }
+  .op-stop .op-emp { font-size:var(--fs-small); }
+  .op-mini { width:100px; margin-top:36px; }
+}
+@media (max-width:359.98px) { .op-era__h::before { left:5px; } }
+/* dark: carry the warm room light from scene 1 into the map, then settle to neutral */
+:root[data-theme="dark"] .op-past { background:linear-gradient(180deg, var(--room-legacy, var(--bg)), var(--bg) 280px); }
+
+/* The era labels share one row, so a label that wraps cannot push its part of the pipeline out of line. */
+@media (min-width:1024px) {
+  .op-line { display:grid; grid-template-columns:repeat(8, minmax(0, 1fr)); grid-template-rows:auto 1fr; }
+  .op-era { grid-column:span var(--n); grid-row:span 2; display:grid; grid-template-rows:subgrid; }
+  .op-era__h { display:flex; align-items:flex-end; justify-content:center; text-wrap:balance; }
+}
+
+/* The line runs into the side of the Today card, and every figure hangs from one level. */
+@media (min-width:1024px) {
+  .op-end { position:relative; }
+  .op-end .op-mini { margin-top:calc(var(--s5) + 28px); z-index:1; }
+  .op-stop:last-child .op-pipe { box-shadow:16px 0 0 var(--c); }
+  .op-stop .op-emp { min-height:2lh; }
+}
+
+.op-resume { flex:none; display:inline-flex; align-items:center; justify-content:center; min-width:44px; min-height:44px; padding:0 12px;
+  margin-left:calc(-1 * var(--s3)); border-bottom:var(--w-line) solid transparent; font-size:var(--fs-label); font-weight:var(--fw-label); text-decoration:none; }
+.op-resume, .op-resume:visited { color:var(--ink-2); }
+.op-resume:hover { color:var(--ink); text-decoration:underline; text-underline-offset:4px; }
+@media (min-width:700px) and (max-width:899.98px) { .jr-nav a, .op-resume { padding:0 8px; } }
+@media (max-width:699.98px) {
+  .op-resume { order:1; margin-left:auto; padding:0; font-size:var(--fs-small); }
+  .op-theme { margin-left:0; }
+}
