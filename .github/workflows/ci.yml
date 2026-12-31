@@ -160,8 +160,9 @@ jobs:
             specs=$(node scripts/affected-specs.mjs "origin/$BASE_REF") || specs=""
           fi
           echo "Specs: ${specs:-all}" | tee -a "$GITHUB_STEP_SUMMARY"
-          # Unquoted on purpose: one argument per spec, none means the full suite.
-          npm run test:e2e:all -- --reporter=line $specs
+          # One argument per spec; an empty list means the full suite.
+          read -ra selected <<< "$specs"
+          npm run test:e2e:all -- --reporter=line "${selected[@]}"
         continue-on-error: true
         timeout-minutes: 8
 
