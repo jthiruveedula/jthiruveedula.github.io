@@ -103,8 +103,8 @@ function ChapterSection({
             <a href={LINKEDIN_URL} target="_blank" rel="noreferrer" className="chip">
               LinkedIn
             </a>
-            <a href="/" className="chip">
-              Back to portfolio
+            <a href="/resume.html" className="chip">
+              Resume
             </a>
           </div>
         )}
@@ -196,6 +196,8 @@ function JourneyScene({ onFail }: { onFail: () => void }) {
       if (cancelled || !canvasRef.current || !containerRef.current) return
       const city = new City(canvasRef.current)
       cityRef.current = city
+      const panels = containerRef.current.querySelectorAll('.journey-chapter__panel')
+      city.setCovers(() => Array.from(panels, (p) => p.getBoundingClientRect()))
       city.start()
       // Two frames: the first paints the city, the second is safe to cross-fade onto.
       requestAnimationFrame(() => requestAnimationFrame(() => !cancelled && setReady(true)))
@@ -250,7 +252,7 @@ function JourneyScene({ onFail }: { onFail: () => void }) {
 
   return (
     <div className={`journey journey--scene${ready ? ' is-ready' : ''}`}>
-      <div ref={containerRef} className="journey-scroller" style={{ height: `${chapters.length * 100}vh` }}>
+      <div ref={containerRef} className="journey-scroller" style={{ minHeight: `${chapters.length * 100}vh` }}>
         <canvas
           ref={canvasRef}
           className="journey-canvas"
@@ -303,6 +305,12 @@ export default function JourneyApp() {
       <header className="journey-header">
         <a href="/" className="journey-header__mark">
           JT
+        </a>
+        <a href="/" className="journey-header__back">
+          <span className="journey-header__back-arrow" aria-hidden="true">
+            ←
+          </span>
+          <span className="journey-header__back-text">Back to portfolio</span>
         </a>
         <h1 className="journey-header__title">Career journey — a skyline built from eleven years of work</h1>
       </header>

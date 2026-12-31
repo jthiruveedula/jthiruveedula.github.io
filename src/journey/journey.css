@@ -54,6 +54,59 @@
   color: var(--color-ink-faint);
 }
 
+.journey-header__back {
+  order: 1; /* right edge on wide screens */
+  margin-left: auto;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  height: 44px;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  color: var(--color-ink-faint);
+  pointer-events: auto;
+}
+.journey-header__back:hover {
+  color: var(--color-ink);
+}
+.journey-header__back-arrow {
+  display: none;
+}
+
+/* Narrow: an arrow beside JT, so the title keeps its two lines. */
+@media (max-width: 800px) {
+  .journey-header {
+    gap: 0.375rem;
+    padding: 0 0.25rem;
+  }
+  .journey-header__back {
+    order: -1;
+    margin: 0 -0.375rem 0 0;
+  }
+  .journey-header__back-arrow {
+    display: inline;
+    font-size: 1.125rem;
+  }
+  .journey-header__back-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+#journey-root .skip-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
 /* ---- Scrubbed 3D scene ---- */
 .journey-scroller {
   position: relative;
@@ -203,6 +256,29 @@
   z-index: 1;
   padding-top: 3rem; /* clears the fixed header */
 }
+/* The resting silhouette never runs behind a card: beside them on wide screens,
+ * a band after the last chapter on narrower ones. */
+.journey.journey--static .journey-skyline {
+  left: 36rem; /* chapter padding + card width */
+  padding-left: 1rem;
+}
+@media (max-width: 900px) {
+  .journey--static {
+    display: flex;
+    flex-direction: column;
+  }
+  .journey.journey--static .journey-skyline {
+    position: static;
+    order: 1;
+    flex: none;
+    height: 30vh;
+    padding-inline: 0.75rem;
+  }
+  .journey--static .journey-skyline__district {
+    height: 100%;
+  }
+}
+
 /* No camera to wait for: the chapters simply follow one another. */
 .journey--static .journey-chapter {
   min-height: 0;
@@ -225,6 +301,25 @@
     width: 100%;
     max-width: 100%;
     padding: 1.25rem 1.125rem;
+  }
+}
+
+/* Small phones: figures as rows, value left and caption right. */
+@media (max-width: 479.98px) {
+  .journey-metrics {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .journey-metric {
+    flex-direction: row-reverse;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .journey-metric dt {
+    flex: 1;
+  }
+  .journey-metric dd {
+    flex: 0 0 6rem;
   }
 }
 
