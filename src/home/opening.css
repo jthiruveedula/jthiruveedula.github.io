@@ -172,3 +172,21 @@
   .op-era { grid-column:span var(--n); grid-row:span 2; display:grid; grid-template-rows:subgrid; }
   .op-era__h { display:flex; align-items:flex-end; justify-content:center; text-wrap:balance; }
 }
+
+/* The line runs into the side of the Today card, and every figure hangs from one level. */
+@media (min-width:1024px) {
+  .op-end { position:relative; }
+  .op-end .op-mini { margin-top:calc(var(--s5) + 28px); z-index:1; }
+  .op-stop:last-child .op-pipe { box-shadow:16px 0 0 var(--c); }
+  .op-stop .op-emp { min-height:2lh; }
+}
+
+.op-resume { flex:none; display:inline-flex; align-items:center; justify-content:center; min-width:44px; min-height:44px; padding:0 12px;
+  margin-left:calc(-1 * var(--s3)); border-bottom:var(--w-line) solid transparent; font-size:var(--fs-label); font-weight:var(--fw-label); text-decoration:none; }
+.op-resume, .op-resume:visited { color:var(--ink-2); }
+.op-resume:hover { color:var(--ink); text-decoration:underline; text-underline-offset:4px; }
+@media (min-width:700px) and (max-width:899.98px) { .jr-nav a, .op-resume { padding:0 8px; } }
+@media (max-width:699.98px) {
+  .op-resume { order:1; margin-left:auto; padding:0; font-size:var(--fs-small); }
+  .op-theme { margin-left:0; }
+}
