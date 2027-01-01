@@ -1061,7 +1061,7 @@ export const portfolio: PortfolioData = {
       "summary": "GenAI-powered mainframe modernization for an insurance carrier — translating COBOL-era logic into governed cloud pipelines.",
       "highlights": [
         "Ran discovery across 12 COBOL/legacy workstreams to prioritize migration sequencing by risk and value.",
-        "Designed an LLM pipeline that turns translated COBOL into BigQuery SQL, Composer DAGs and Dataproc pipelines, with a test that scores each translation for meaning before it ships.",
+        "Designed an LLM pipeline that turns COBOL into BigQuery SQL, Composer DAGs and Dataproc pipelines, with a test that scores each translation for meaning before it ships.",
         "Designed high-throughput PySpark + BigQuery + Pub/Sub pipelines for batch and real-time streaming; refactored legacy logic into modern, audit-ready, anomaly-resistant patterns with data-quality gates.",
         "Mentored the customer engineering team on AI-assisted modernization; codified 5 reusable transformation patterns into the internal platform playbook."
       ],
@@ -1311,7 +1311,7 @@ export const portfolio: PortfolioData = {
       "name": "GenAI COBOL → Cloud Code Translation",
       "client": "Definity",
       "era": "legacy",
-      "tagline": "Decades of mainframe business logic, translated to governed cloud pipelines by LLMs",
+      "tagline": "Design for an LLM pipeline that translates decades of mainframe business logic to governed cloud pipelines",
       "description": "GenAI-powered code-translation pipeline converting Mainframe/COBOL into BigQuery SQL and PySpark, measured by a semantic-fidelity eval harness and deployed inside the customer's GCP VPC behind their IAM. Discovery across 12 legacy workstreams sequenced the migration by risk and value.",
       "before": "12 COBOL/legacy workstreams with decades of business logic locked in mainframe code that no modern team could safely rewrite by hand.",
       "after": "Automated COBOL → BigQuery SQL + PySpark translation with semantic-fidelity evals, audit-ready refactored pipelines, and 5 reusable transformation patterns codified into the platform playbook.",

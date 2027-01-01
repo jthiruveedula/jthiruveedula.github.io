@@ -30,7 +30,7 @@ export const chapters: Chapter[] = [
     id: 'foundations',
     era: 'legacy',
     years: '2015 – 2019',
-    roles: 'Data Engineer · InnoMinds (CROMA, Hyderabad) → Data Engineer · DSO MCS Group (Mauritius)',
+    roles: 'Data & ETL Engineer · InnoMinds (CROMA, Hyderabad) → Data & ETL Engineer · DSO MCS Group (Mauritius)',
     title: 'Data foundations',
     body: 'Twenty-plus ETL pipelines for the CROMA retail warehouse, then Mainframe, Teradata and NAS sources unified into a mortgage-recovery analytics platform. The low warehouse blocks of the skyline rise first — everything after is built on this substrate.',
     metrics: [
@@ -67,10 +67,10 @@ export const chapters: Chapter[] = [
   {
     id: 'forward-deployed',
     era: 'cloud',
-    years: '2024',
+    years: '2024 – 2025',
     roles: 'Forward Deployed Data Architect · NRG Energy  →  Definity',
     title: 'Forward deployed',
-    body: 'A phased AWS → GCP Databricks cutover at NRG Energy landed in under 30 minutes of downtime. At Definity, the work was designing a GenAI pipeline that translates COBOL into governed BigQuery SQL and PySpark, with 12 workstreams triaged. Bridges now reach out to other districts — the customers.',
+    body: 'A phased AWS → GCP Databricks cutover at NRG Energy landed in under 30 minutes of downtime. At Definity, the work was designing a GenAI pipeline that turns COBOL into BigQuery SQL, Composer DAGs and Dataproc pipelines, with 12 workstreams triaged. Bridges now reach out to other districts — the customers.',
     metrics: [
       { label: 'Cutover downtime', value: '<30 min' },
       { label: 'Legacy workstreams triaged', value: '12' },
