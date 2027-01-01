@@ -6,7 +6,7 @@ export const portfolio: PortfolioData = {
   "profile": {
     "name": "Jagadeesh Thiruveedula",
     "title": "Forward Deployed AI Architect | GCP · BigQuery · Vertex AI · RAG · Agents | Legacy → Cloud → Enterprise AI",
-    "summary": "Forward Deployed AI Architect with 11+ years taking Fortune 500 enterprises from legacy systems through cloud modernization to production GenAI. Delivered $2M+ in cost savings, 500+ TiB of cloud migrations, and 1B+ daily events at 99.9% uptime — then shipped private LLM applications serving 50M+ documents at 95% grounded accuracy. Strong on evaluation, guardrails, and governance: the work that turns a demo into a production system.",
+    "summary": "Forward Deployed AI Architect with 11+ years taking Fortune 500 enterprises from legacy systems through cloud modernization to production GenAI. Delivered $2M+ in cost savings, 750+ TB of cloud migrations, and streaming platforms handling millions of events a day — then shipped private LLM applications serving 50M+ documents at 95% answer accuracy. Strong on evaluation, guardrails, and governance: the work that turns a demo into a production system.",
     "email": "jagadeeshthiruveedula77@gmail.com",
     "linkedin": "https://www.linkedin.com/in/jagadeesh-thiruveedula",
     "github": "https://github.com/jthiruveedula",
@@ -621,7 +621,7 @@ export const portfolio: PortfolioData = {
       "tier": 1
     },
     {
-      "name": "High-throughput streaming (1B+ events/day)",
+      "name": "High-throughput streaming (millions of events/day)",
       "domain": "Streaming & Realtime",
       "years": 4,
       "tier": 1
@@ -997,7 +997,7 @@ export const portfolio: PortfolioData = {
           "value": "50M+"
         },
         {
-          "label": "Grounded answer accuracy",
+          "label": "Answer accuracy",
           "value": "95%"
         },
         {
@@ -1192,10 +1192,10 @@ export const portfolio: PortfolioData = {
       "start": "2019-04",
       "end": "2022-08",
       "era": "cloud",
-      "summary": "Led a 250 TB Hadoop/Teradata → GCP migration processing 1B+ daily records with zero data loss, delivering $1M+ annual savings.",
+      "summary": "Led a 250 TB Hadoop/Teradata → GCP migration processing millions of daily records with zero data loss, delivering $1M+ annual savings.",
       "highlights": [
         "Led a 250 TB migration from legacy Hadoop/Teradata to GCP, improving system speed and operational efficiency 25%; delivered $1M+ annual infrastructure savings via FinOps cost optimization.",
-        "Rewrote and optimized ETL workflows with PySpark and Talend processing 1B+ daily records with zero data loss; standardized CDC patterns cutting pipeline dev time 40%.",
+        "Rewrote and optimized ETL workflows with PySpark and Talend processing millions of daily records with zero data loss; standardized CDC patterns cutting pipeline dev time 40%.",
         "Built high-throughput transactional framework (PySpark + Qlik Replicate) processing 30M records/day at 99.5% SLA adherence; automated monitoring cut data errors 15%.",
         "Established IaC with Terraform + Bitbucket + Bamboo for metadata-driven BigQuery deployments, cutting release cycles 50%; featured in Free Press Journal (May 2025) for cloud-native frameworks adopted across 10+ enterprise programs."
       ],
@@ -1206,7 +1206,7 @@ export const portfolio: PortfolioData = {
         },
         {
           "label": "Daily records, zero data loss",
-          "value": "1B+"
+          "value": "Millions"
         },
         {
           "label": "Speed & efficiency improvement",
@@ -1351,11 +1351,11 @@ export const portfolio: PortfolioData = {
       "name": "250 TB Hadoop/Teradata → GCP Migration",
       "client": "Charles Schwab",
       "era": "cloud",
-      "tagline": "1B+ daily records moved to cloud with zero data loss at a Fortune 500 brokerage",
+      "tagline": "Millions of daily records, billions in total, moved to cloud with zero data loss at a Fortune 500 brokerage",
       "description": "Led a 250 TB migration from legacy Hadoop/Teradata to GCP with rewritten PySpark/Talend ETL, standardized CDC patterns, a 30M records/day transactional framework, and metadata-driven IaC deployments — later featured in Free Press Journal for frameworks adopted across 10+ enterprise programs.",
-      "before": "Legacy Hadoop/Teradata estate with slow, costly ETL, hand-rolled deployments, and no standardized CDC — 1B+ daily records at risk during any change.",
-      "after": "25% faster and more efficient on GCP, $1M+ annual savings, zero data loss on 1B+ daily records, 99.5% SLA on 30M/day transactions, release cycles cut 50% via Terraform IaC.",
-      "tradeoff": "The $1M+ in annual savings was driven mainly by infrastructure cost — compute, storage, and licensing — rather than headcount, the direct payoff of moving 1B+ daily records off Hadoop/Teradata's cost structure onto GCP.",
+      "before": "Legacy Hadoop/Teradata estate with slow, costly ETL, hand-rolled deployments, and no standardized CDC — millions of daily records at risk during any change.",
+      "after": "25% faster and more efficient on GCP, $1M+ annual savings, zero data loss on millions of daily records, 99.5% SLA on 30M/day transactions, release cycles cut 50% via Terraform IaC.",
+      "tradeoff": "The $1M+ in annual savings was driven mainly by infrastructure cost — compute, storage, and licensing — rather than headcount, the direct payoff of moving billions of records off Hadoop/Teradata's cost structure onto GCP.",
       "ownership": "Individual contributor on this migration's core engineering build — the title of record is Senior Data Engineer — hands-on within a larger Schwab delivery team, not sole owner of the migration.",
       "metrics": [
         {
@@ -1364,7 +1364,7 @@ export const portfolio: PortfolioData = {
         },
         {
           "label": "Daily records, zero loss",
-          "value": "1B+"
+          "value": "Millions"
         },
         {
           "label": "Efficiency improvement",
@@ -1389,7 +1389,7 @@ export const portfolio: PortfolioData = {
       "stages": [
         { "step": 1, "kind": "Source", "title": "Hadoop + Teradata", "detail": "250 TB legacy estate" },
         { "step": 2, "kind": "Capture", "title": "Qlik Replicate CDC", "detail": "Standardized change-capture" },
-        { "step": 3, "kind": "Transform", "title": "PySpark + Talend rewrite", "detail": "1B+ daily records, zero loss" },
+        { "step": 3, "kind": "Transform", "title": "PySpark + Talend rewrite", "detail": "Millions of daily records, zero loss" },
         { "step": 4, "kind": "Process", "title": "Dataproc + Dataflow", "detail": "30M records/day at 99.5% SLA" },
         { "step": 5, "kind": "Target", "title": "BigQuery", "detail": "Metadata-driven deployments" }
       ]
@@ -1496,7 +1496,7 @@ export const portfolio: PortfolioData = {
       "tagline": "GenAI-accelerated schema mapping and SQL translation across ~150 TB",
       "description": "Discovery-led modernization of a ~150 TB Snowflake estate onto BigQuery using a GenAI-accelerated schema-mapping and SQL-translation pipeline, with redesigned dimensional models, SCD2 and CDC standardization, and event-driven Pub/Sub + Dataflow telemetry pipelines.",
       "before": "~150 TB Snowflake estate with 200+ ETL workflows facing months of manual schema and SQL refactoring, with no tolerance for data loss.",
-      "after": "Manual refactoring cut 40% by GenAI tooling; zero data loss across 200+ workflows on Cloud Composer + Dataflow; 99.9% uptime with audit-ready lineage and 3x analyst throughput.",
+      "after": "Manual refactoring cut 40% by GenAI tooling; zero data loss across 200+ workflows on Cloud Composer + Dataflow; 99.9% uptime with audit-ready lineage and 3x analyst productivity.",
       "tradeoff": "TODO(jagadeesh): what was rejected and why — see issue #206 (one schema-mapping case the GenAI tooling got wrong and how it was caught? verification method behind \"zero data loss across 200+ workflows\"?)",
       "ownership": "Engaged as Wiley's Forward Deployed AI Architect for this modernization — designed the migration and GenAI-accelerated schema-mapping pipeline; delivery execution ran alongside Wiley's own engineering team.",
       "metrics": [
@@ -1542,10 +1542,10 @@ export const portfolio: PortfolioData = {
       "name": "Private LLM Research Assistant & Agent Platform",
       "client": "John Wiley & Sons",
       "era": "ai",
-      "tagline": "RAG over 50M+ documents at 95% grounded accuracy, plus agents deflecting 60% of tier-1 tickets",
+      "tagline": "RAG over 50M+ documents at 95% answer accuracy, plus agents deflecting 60% of tier-1 tickets",
       "description": "Production RAG over 50M+ enterprise documents (Vertex AI Vector Search + Pinecone, hybrid retrieval + cross-encoder reranking, grounded citations, MCP-based multi-agent orchestration) shipped for CXO reporting — paired with a multi-turn customer service agent with PI-redaction guardrails and A/B routing across GPT-5 / Gemini 3.5 Flash / Gemini 3.5 Pro / Claude Sonnet 5 / Claude Opus 5, all governed by an LLMOps platform (LangSmith, RAGAS, LLM-as-judge, Langfuse, Arize Phoenix) behind VPC-SC and CMEK.",
       "before": "Analysts manually searched a 50M+ document corpus and tier-1 support ran fully manual — days-long research with no verifiable citations and slow ticket resolution.",
-      "after": "95% grounded answer accuracy and 3x analyst productivity at p95 <1.5s; 60% tier-1 ticket deflection at p95 <2s and >4.3/5 CSAT — in-VPC, behind SSO/SAML, with full audit logging.",
+      "after": "95% answer accuracy and 3x analyst productivity at p95 <1.5s; 60% tier-1 ticket deflection at p95 <2s and >4.3/5 CSAT — in-VPC, behind SSO/SAML, with full audit logging.",
       "tradeoff": "TODO(jagadeesh): what was rejected and why — see issue #206 (what did the first retrieval approach get wrong before reaching 95%? a concrete caught-hallucination example? why two vector stores?)",
       "ownership": "Engaged as Wiley's Forward Deployed AI Architect for this platform — designed the RAG and agent architecture; delivery execution ran alongside Wiley's own engineering team.",
       "metrics": [
@@ -1554,7 +1554,7 @@ export const portfolio: PortfolioData = {
           "value": "50M+"
         },
         {
-          "label": "Grounded answer accuracy",
+          "label": "Answer accuracy",
           "value": "95%"
         },
         {
@@ -1604,13 +1604,13 @@ export const portfolio: PortfolioData = {
   ],
   "headlineMetrics": [
     { "label": "Cost savings delivered", "value": "$2M+", "source": "Schwab, HCA, NRG, Wiley", "groups": ["Cost"] },
-    { "label": "Cloud migration orchestrated", "value": "500+ TiB", "source": "HCA, Schwab and Wiley", "groups": ["Scale"] },
-    { "label": "Events streamed daily", "value": "1B+", "source": "Charles Schwab", "groups": ["Scale"] },
+    { "label": "Cloud migration orchestrated", "value": "750+ TB", "source": "HCA and Schwab", "groups": ["Scale"] },
+    { "label": "Records processed daily", "value": "30M", "source": "Charles Schwab", "groups": ["Scale"] },
     { "label": "Documents in production RAG", "value": "50M+", "source": "John Wiley & Sons", "groups": ["Scale", "AI"] },
-    { "label": "System uptime", "value": "99.9%", "source": "Production platforms", "groups": ["Reliability"] },
+    { "label": "System uptime", "value": "99.9%", "source": "John Wiley & Sons", "groups": ["Reliability"] },
     { "label": "Data accuracy under HIPAA", "value": "100%", "source": "HCA Healthcare", "groups": ["Reliability"] },
     { "label": "Cross-cloud cutover downtime", "value": "<30 min", "source": "NRG Energy", "groups": ["Reliability"] },
-    { "label": "Grounded RAG accuracy", "value": "95%", "source": "RAGAS + human review", "groups": ["AI"] },
+    { "label": "RAG answer accuracy", "value": "95%", "source": "RAGAS + human review", "groups": ["AI"] },
     { "label": "Tier-1 ticket deflection", "value": "60%", "source": "Multi-turn agent", "groups": ["AI"] },
     { "label": "Analyst productivity", "value": "3×", "source": "Research assistant", "groups": ["AI"] },
     { "label": "Manual refactoring cut", "value": "40%", "source": "GenAI schema mapping", "groups": ["AI", "Cost"] },

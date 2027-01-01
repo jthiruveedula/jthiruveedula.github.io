@@ -5,9 +5,9 @@
 
 Forward Deployed AI Architect with 11+ years taking Fortune 500 enterprises from legacy
 systems through cloud modernization to production GenAI. Delivered $2M+ in
-cost savings, 500+ TiB of cloud migrations, and 1B+ daily events at 99.9%
-uptime — then shipped private LLM applications serving 50M+ documents at 95%
-grounded accuracy. Strong on evaluation, guardrails, and governance: the work
+cost savings, 750+ TB of cloud migrations, and streaming platforms handling
+millions of events a day — then shipped private LLM applications serving 50M+ documents at 95%
+answer accuracy. Strong on evaluation, guardrails, and governance: the work
 that turns a demo into a production system.
 
 Site: https://jthiruveedula.github.io/
@@ -28,8 +28,8 @@ Design for an LLM pipeline that translates decades of mainframe business logic t
 Metrics: 12 legacy workstreams triaged · 5 reusable patterns codified
 
 ### 250 TB Hadoop/Teradata → GCP Migration (Charles Schwab)
-1B+ daily records moved to cloud with zero data loss at a Fortune 500 brokerage.
-Metrics: $1M+ annual infra savings · 1B+ daily records, zero loss · 25% efficiency improvement · 50% release cycles cut
+Millions of daily records, billions in total, moved to cloud with zero data loss at a Fortune 500 brokerage.
+Metrics: $1M+ annual infra savings · millions of daily records, zero loss · 25% efficiency improvement · 50% release cycles cut
 
 ### HIPAA Real-Time Streaming & GenAI Accelerators (HCA Healthcare)
 50+ healthcare data sources streaming in real time under full audit governance.
@@ -44,5 +44,5 @@ GenAI-accelerated schema mapping and SQL translation across ~150 TB.
 Metrics: ~150 TB data migrated · 200+ ETL workflows, zero loss · 40% manual refactoring cut · 99.9% uptime
 
 ### Private LLM Research Assistant & Agent Platform (John Wiley & Sons)
-RAG over 50M+ documents at 95% grounded accuracy, plus agents deflecting 60% of tier-1 tickets.
-Metrics: 50M+ documents in production RAG · 95% grounded answer accuracy · 60% tier-1 ticket deflection · 3x analyst productivity
+RAG over 50M+ documents at 95% answer accuracy, plus agents deflecting 60% of tier-1 tickets.
+Metrics: 50M+ documents in production RAG · 95% answer accuracy · 60% tier-1 ticket deflection · 3x analyst productivity

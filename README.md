@@ -16,9 +16,9 @@ flowchart LR
   A["Legacy systems<br/>COBOL, Hadoop, Teradata"] --> B["Cloud platforms<br/>GCP, AWS, BigQuery"] --> C["Enterprise AI<br/>RAG, agents, evaluation"]
 ```
 
-| 500+ TiB | $2M+ | 1B+ | 50M+ |
+| 750+ TB | $2M+ | 30M | 50M+ |
 | :---: | :---: | :---: | :---: |
-| migrated to the cloud across HCA, Schwab and Wiley | cost savings delivered | daily events at 99.9% uptime | documents behind private LLM apps |
+| migrated to the cloud at HCA and Schwab | cost savings delivered | records a day at Schwab | documents behind private LLM apps |
 
 ### Current work
 
@@ -36,12 +36,12 @@ An agent built with Google's Agent Development Kit (ADK) also calls RAG pipeline
 
 | Project | Client | Result |
 | --- | --- | --- |
-| Private LLM research assistant and agent platform | John Wiley & Sons | RAG over 50M+ documents at 95% grounded accuracy, 60% tier-1 ticket deflection |
+| Private LLM research assistant and agent platform | John Wiley & Sons | RAG over 50M+ documents at 95% answer accuracy, 60% tier-1 ticket deflection |
 | Snowflake to BigQuery modernization | John Wiley & Sons | ~150 TB migrated, zero data loss across 200+ ETL workflows |
 | COBOL to cloud code translation with GenAI | Definity | 12 legacy workstreams triaged, 5 reusable transformation patterns |
 | AWS to GCP migration | NRG Energy | Under 30 minutes of cutover downtime, reporting latency down 40% |
 | HIPAA real-time streaming and GenAI accelerators | HCA Healthcare | 50+ sources streaming in real time, delivery timelines cut 50% |
-| Hadoop and Teradata to GCP migration | Charles Schwab | $1M+ annual savings, 1B+ daily records with zero data loss |
+| Hadoop and Teradata to GCP migration | Charles Schwab | $1M+ annual savings, millions of daily records with zero data loss |
 
 Full details live in [`src/data/portfolio.ts`](src/data/portfolio.ts).
 
