@@ -14,13 +14,13 @@ export interface ResumeRole {
 
 export const resume = {
   phone: { href: "+19454002650", label: "+1 (945) 400-2650" },
-  headline: "<span class=\"pipe\">|</span> BigQuery <span class=\"pipe\">·</span> Cloud Modernization <span class=\"pipe\">·</span> Data Platform <span class=\"pipe\">·</span> Databricks <span class=\"pipe\">|</span> 500+ TiB Migrations <span class=\"pipe\">·</span> $2M+ Savings <span class=\"pipe\">·</span> 11+ yrs",
+  headline: "<span class=\"pipe\">|</span> BigQuery <span class=\"pipe\">·</span> Cloud Modernization <span class=\"pipe\">·</span> Data Platform <span class=\"pipe\">·</span> Databricks <span class=\"pipe\">|</span> 750+ TB Migrations <span class=\"pipe\">·</span> $2M+ Savings <span class=\"pipe\">·</span> 11+ yrs",
   thesis: "The model is never the hard part — proving the answer is grounded is the work.",
-  summary: "Forward Deployed AI Architect with <b>11+ years</b> designing enterprise data platforms and leading large-scale cloud modernization on GCP. Deep expertise in <b>Snowflake→BigQuery, Teradata→BigQuery, Hadoop→GCP, and Couchbase→Spanner/Bigtable</b> migrations, enterprise warehouse design, SCD2, SQL optimization, and streaming architectures. Delivered <b>$2M+ cost savings</b> via FinOps practices, <b>500+ TiB migrations</b>, and <b>1B+ daily events at 99.9% uptime</b>. Combines architecture governance, stakeholder communication, and hands-on delivery with GenAI-accelerated migration tooling to cut delivery timelines and de-risk enterprise cutovers. Customer-facing architect with discovery workshops, pre-sales, and RFP/RFI experience across healthcare, insurance, energy, and publishing sectors.",
+  summary: "Forward Deployed AI Architect with <b>11+ years</b> designing enterprise data platforms and leading large-scale cloud modernization on GCP. Deep expertise in <b>Snowflake→BigQuery, Teradata→BigQuery, Hadoop→GCP, and Couchbase→Spanner/Bigtable</b> migrations, enterprise warehouse design, SCD2, SQL optimization, and streaming architectures. Delivered <b>$2M+ cost savings</b> via FinOps practices, <b>750+ TB migrations</b>, and streaming platforms handling <b>millions of events a day</b>. Combines architecture governance, stakeholder communication, and hands-on delivery with GenAI-accelerated migration tooling to cut delivery timelines and de-risk enterprise cutovers. Customer-facing architect with discovery workshops, pre-sales, and RFP/RFI experience across healthcare, insurance, energy, and publishing sectors.",
   highlights: [
     { value: "$2M+", label: "Cost savings delivered" },
-    { value: "500+ TiB", label: "Cloud migrations orchestrated" },
-    { value: "1B+/day", label: "Events streamed · 99.9% uptime", alt: true },
+    { value: "750+ TB", label: "Cloud migrations orchestrated" },
+    { value: "30M/day", label: "Records processed · 99.5% SLA", alt: true },
     { value: "200+", label: "ETL workflows cutover · zero loss", alt: true },
     { value: "40%", label: "Manual refactoring cut (GenAI)" },
     { value: "50%", label: "Release cycles cut via IaC" },
@@ -99,7 +99,7 @@ export const resumeRoles: Record<string, ResumeRole> = {
       },
       {
         project: "Enterprise Warehouse Redesign · BigQuery",
-        text: "Redesigned dimensional model and partitioning strategy for 50M+ document corpus; implemented SCD2 patterns and SQL optimization reducing query cost and improving analyst throughput <b>3x</b>.",
+        text: "Redesigned dimensional model and partitioning strategy for 50M+ document corpus; implemented SCD2 patterns and SQL optimization reducing query cost and improving analyst productivity <b>3x</b>.",
       },
       {
         project: "Streaming &amp; Real-Time Analytics · Pub/Sub + Dataflow",
@@ -162,7 +162,7 @@ export const resumeRoles: Record<string, ResumeRole> = {
         text: "Led a <b>250 TB</b> <b>Hadoop/Teradata → GCP</b> migration; improved system speed &amp; efficiency <b>25%</b>; delivered <b>$1M+ annual</b> infra savings.",
       },
       {
-        text: "Rewrote/optimized ETL with PySpark + Talend processing <b>1B+ daily records</b>, zero data loss; standardized CDC patterns cutting pipeline dev time <b>40%</b>.",
+        text: "Rewrote/optimized ETL with PySpark + Talend processing <b>millions of daily records</b>, zero data loss; standardized CDC patterns cutting pipeline dev time <b>40%</b>.",
       },
       {
         text: "Built high-throughput transactional framework (PySpark + Qlik Replicate) processing <b>30M records/day</b> at <b>99.5% SLA</b>; automated monitoring cut data errors <b>15%</b>.",
